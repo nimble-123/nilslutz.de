@@ -53,15 +53,16 @@ const education = [
     devgree: 'Master of Science (M.Sc.)',
     field: 'Business Informatics',
     school: 'Carl von Ossietzky University Oldenburg',
-    period: '2015 - 2018',
-    description: 'Focus on Workflow Management and Business Intelligence.',
+    period: '2015 - 2019',
+    description: 'Thesis on batch traceability in the meat processing industry.',
   },
   {
     devgree: 'Bachelor of Science (B.Sc.)',
     field: 'Business Informatics',
     school: 'Jade University of Applied Sciences',
     period: '2011 - 2015',
-    description: 'Thesis on SAP UI5 prototyping and efficient UI object usage.',
+    description:
+      'Focus on workflow management and business intelligence. Thesis on SAP UI5 prototyping and efficient UI object usage.',
   },
 ]
 
