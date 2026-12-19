@@ -26,7 +26,7 @@ export default function OpengraphImage() {
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
         <div style={{ fontSize: 34, lineHeight: 1.35, maxWidth: 980 }}>
-          Clean Core target architectures, development standards and Side-by-Side Extensions on SAP BTP.
+          Clean Core target architectures, development standards and extensions on SAP S/4HANA and BTP.
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: 28, color: '#166534' }}>
           <div style={{ width: 48, height: 6, background: '#166534', borderRadius: 3 }} />

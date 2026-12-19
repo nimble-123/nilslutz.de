@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: '%s | Nils Lutz',
   },
   description:
-    'SAP Solution Architect specializing in Clean Core architecture, Side-by-Side Extensions with CAP, RAP, and Fiori on SAP BTP. Expert in event-driven architectures and enterprise integration patterns.',
+    'SAP Solution Architect specializing in Clean Core architecture, extensions with RAP, CAP, and Fiori on SAP S/4HANA and SAP BTP. API-first by design, agent-first in delivery.',
   keywords: [
     'SAP BTP',
     'SAP CAP',
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     siteName: 'Nils Lutz - SAP Solution Architect',
     title: 'Nils Lutz - SAP Solution Architect & Lead Developer',
     description:
-      'SAP Solution Architect specializing in Clean Core architecture, Side-by-Side Extensions with CAP, RAP, and Fiori on SAP BTP.',
+      'SAP Solution Architect specializing in Clean Core architecture, extensions with RAP, CAP, and Fiori on SAP S/4HANA and SAP BTP.',
   },
   twitter: {
     card: 'summary_large_image',

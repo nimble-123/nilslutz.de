@@ -12,7 +12,7 @@ const experience = [
     company: 'Netze BW GmbH',
     period: 'Dec 2024 - Present',
     description:
-      'Shaping the target architecture and development standards (Clean Core, API-first, event-driven integration) for the SAP landscape. Leading the Clean Core initiative and contributing to cross-team architecture governance.',
+      'Shaping the target architecture and development standards (Clean Core, API-first, event-driven integration) for the SAP landscape. Leading the Clean Core initiative and contributing to cross-team architecture governance. Building the ABAP AI Factory, an inner-source dark factory framework for agent-driven ABAP development, shipped as a Claude Code plugin.',
   },
   {
     role: 'Senior Software Engineer',
@@ -23,19 +23,25 @@ const experience = [
   {
     role: 'Senior Software Engineer',
     company: 'BTC - Business Technology Consulting AG',
-    period: 'Jun 2020 - Aug 2023',
+    period: 'Apr 2023 - Jul 2023',
+    description: 'Solution architecture and development for SAP Fiori projects on S/4HANA and BTP.',
+  },
+  {
+    role: 'Software Engineer',
+    company: 'BTC - Business Technology Consulting AG',
+    period: 'Jun 2020 - Apr 2023',
     description:
       'Technical consulting and solution architecture for SAP Fiori projects. Development of Cloud and On-Premise apps (S/4HANA, BTP). Fiori Launchpad configuration and SAP Gateway integration.',
   },
   {
-    role: 'Team Lead Backend Development',
+    role: 'SAP Developer & Team Lead Backend',
     company: 'ZEIT GmbH & Co. KG',
     period: 'Apr 2016 - Jan 2020',
     description:
       'Coordinating ABAP development. Training and support for SAP UI5 frontend development. System administration for SAP Dev systems in the cloud (AWS).',
   },
   {
-    role: 'IT Consultant (Freelance)',
+    role: 'SAP Consultant (Freelance)',
     company: 'Freelancer',
     period: 'Mar 2015 - Mar 2016',
     description: 'Consulting and software development in the SAP environment for the energy sector.',
@@ -53,22 +59,27 @@ const education = [
     devgree: 'Master of Science (M.Sc.)',
     field: 'Business Informatics',
     school: 'Carl von Ossietzky University Oldenburg',
-    period: '2015 - 2018',
-    description: 'Focus on Workflow Management and Business Intelligence.',
+    period: '2015 - 2019',
+    description: 'Thesis on batch traceability in the meat processing industry.',
   },
   {
     devgree: 'Bachelor of Science (B.Sc.)',
     field: 'Business Informatics',
     school: 'Jade University of Applied Sciences',
     period: '2011 - 2015',
-    description: 'Thesis on SAP UI5 prototyping and efficient UI object usage.',
+    description:
+      'Focus on workflow management and business intelligence. Thesis on SAP UI5 prototyping and efficient UI object usage.',
   },
 ]
 
 const principles = [
   {
     name: 'Clean Core',
-    text: 'Standard and custom code stay apart. Extensions run side by side on BTP or through released APIs.',
+    text: 'Standard and custom code stay apart. Extensions use released APIs, on stack with RAP on S/4HANA or side by side on BTP.',
+  },
+  {
+    name: 'Agent-first delivery',
+    text: 'AI agents write most of the code. Codebases, tests and evals are shaped so that quality holds anyway.',
   },
   {
     name: 'Docs as code',
@@ -99,9 +110,15 @@ export default function AboutPage() {
       <section className="flex max-w-[720px] flex-col gap-4 text-[16px] leading-relaxed">
         <h1 className="text-[34px] leading-tight font-semibold tracking-tight">About</h1>
         <p>
-          I have worked with SAP for more than ten years, from ABAP and UI5 to CAP, RAP and SAP BTP. Today I spend less
-          time building single applications and more time on the decisions around them: the target architecture, the
-          Clean Core rules, and the development standards a whole landscape is built on.
+          I have worked with SAP for twelve years, from ABAP and UI5 to CAP, RAP and SAP BTP. Today I spend less time
+          building single applications and more time on the decisions around them: the target architecture, the Clean
+          Core rules, and the development standards a whole landscape is built on.
+        </p>
+        <p>
+          How the code gets written has changed. I build with AI agents, and at Netze BW I built the ABAP AI Factory, an
+          inner-source dark factory framework for agent-driven ABAP development. What used to be developer experience is
+          now about agents: codebases, tests and evals have to be shaped so that quality holds when agents write the
+          code. Writing code matters less, checking it matters more.
         </p>
         <p>
           I prefer pragmatic answers to fashionable ones. Software in large companies has to be robust and maintainable

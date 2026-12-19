@@ -6,7 +6,7 @@ export function StructuredData() {
     url: 'https://nilslutz.de',
     jobTitle: 'SAP Solution Architect',
     description:
-      'SAP Solution Architect specializing in Clean Core target architecture, development standards, and Side-by-Side Extensions with CAP, RAP, and Fiori on SAP BTP.',
+      'SAP Solution Architect specializing in Clean Core target architecture, development standards, and extensions with RAP, CAP, and Fiori on SAP S/4HANA and SAP BTP. API-first by design, agent-first in delivery.',
     worksFor: {
       '@type': 'Organization',
       name: 'Netze BW GmbH',
