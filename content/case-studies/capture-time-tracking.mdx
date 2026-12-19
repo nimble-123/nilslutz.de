@@ -1,6 +1,6 @@
 ---
-title: 'CAPture Time: Enterprise Zeiterfassungssystem'
-summary: 'Eine vollständig typisierte Enterprise-Zeiterfassungslösung mit SAP CAP, TypeScript und Fiori Elements - Showcase für Clean Architecture und Design Patterns.'
+title: 'CAPture Time: Enterprise Time Tracking'
+summary: 'A fully typed enterprise time tracking solution with SAP CAP, TypeScript and Fiori Elements, built as a showcase for Clean Architecture and design patterns.'
 tags: ['CAP', 'TypeScript', 'Clean Architecture', 'Fiori Elements', 'SAP BTP']
 period: '2024-2025'
 role: 'Full-Stack Architect & Developer'
@@ -13,126 +13,126 @@ metrics: ['100% TypeScript', '-70% Maintenance Effort', '10 Design Patterns', '9
 
 ## Business Challenge
 
-Ein mittelständisches SAP-Beratungsunternehmen (200+ Mitarbeiter) benötigte eine moderne Zeiterfassungslösung, die sowohl projektbasierte Buchungen als auch gesetzliche Anforderungen (Arbeitszeitgesetz) erfüllt. Die bestehende Excel-basierte Lösung war fehleranfällig und nicht prüfungssicher.
+A mid-sized SAP consultancy (200+ employees) needed a modern time tracking solution that handles project-based bookings as well as legal requirements (the German Working Hours Act, ArbZG). The existing Excel-based process was error-prone and not audit-proof.
 
 ## Technical Pain Points
 
-- **Excel-Chaos**: 200 individuelle Excel-Sheets ohne zentrale Validierung
-- **Fehlerquote**: 15% der Buchungen fehlerhaft (negative Überstunden, doppelte Einträge)
-- **Manuelle Feiertags-Pflege**: Jedes Bundesland individuell in Excel hinterlegt
-- **Keine Automatisierung**: Monatliche Generierung von Sollstunden komplett manuell
-- **Fehlende Auswertungen**: Überstunden-Salden nur am Monatsende verfügbar
-- **Compliance-Risiko**: Keine Audit-Trail für Änderungen an Zeiteinträgen
+- **Excel chaos**: 200 individual Excel sheets without central validation
+- **Error rate**: 15% of bookings were wrong (negative overtime, duplicate entries)
+- **Manual holiday maintenance**: every federal state maintained separately in Excel
+- **No automation**: monthly target hours generated entirely by hand
+- **Missing reports**: overtime balances only available at month end
+- **Compliance risk**: no audit trail for changes to time entries
 
 ## Business Impact
 
-- **HR-Overhead**: 2 FTE für manuelle Prüfung und Korrektur von Zeiteinträgen
-- **Mitarbeiter-Unzufriedenheit**: 40% berichten von Zeiterfassungs-Frustration (interne Umfrage)
-- **Compliance-Gefahr**: Betriebsrat forderte prüfungssichere Lösung (ArbZG)
-- **Projektcontrolling unmöglich**: Keine Echtzeit-Sicht auf Projektaufwände
+- **HR overhead**: 2 FTE spent on manually checking and correcting time entries
+- **Employee frustration**: 40% reported frustration with time tracking (internal survey)
+- **Compliance risk**: the works council demanded an audit-proof solution (ArbZG)
+- **No project controlling**: no real-time view of project effort
 
-# Die Lösung
+# The Solution
 
-**CAPture Time** ist eine vollständig in TypeScript entwickelte Zeiterfassungsanwendung, die auf SAP Cloud Application Programming Model (CAP) basiert und Clean Architecture-Prinzipien konsequent umsetzt.
+**CAPture Time** is a time tracking application written entirely in TypeScript. It is built on the SAP Cloud Application Programming Model (CAP) and applies Clean Architecture principles throughout.
 
-## Architektur-Highlights
+## Architecture Highlights
 
 ### 5-Tier Clean Architecture
 
-Die Anwendung folgt einer strikten Schichtentrennung:
+The application follows a strict separation of layers:
 
-1. **Presentation Layer**: Multi-App-Strategie mit Fiori Elements und Custom UI5
-2. **Application Layer**: Commands für CRUD, Generation und Balance-Abfragen
-3. **Business Logic Layer**: Domain Services mit umfangreicher Validierung
-4. **Data Access Layer**: Repository Pattern für lose Kopplung
-5. **Infrastructure Layer**: External APIs (Feiertags-API), Logging, Attachments
+1. **Presentation layer**: multi-app strategy with Fiori Elements and custom UI5
+2. **Application layer**: commands for CRUD, generation and balance queries
+3. **Business logic layer**: domain services with extensive validation
+4. **Data access layer**: Repository Pattern for loose coupling
+5. **Infrastructure layer**: external APIs (holiday API), logging, attachments
 
-### 10 Design Patterns in Produktion
+### 10 Design Patterns in Production
 
-- **Command Pattern**: 11 Commands für CRUD, Bulk-Generation und Balance-Queries
-- **Repository Pattern**: 7 Repositories für sauberen Datenzugriff
-- **Factory Pattern**: TimeEntryFactory für komplexe Objekterzeugung
-- **Strategy Pattern**: Austauschbare Algorithmen für Monats-/Jahresgenerierung
-- **Validator Pattern**: 7 Domain-spezifische Validatoren
-- **Registry Pattern**: HandlerRegistry für Event-Driven Architecture
-- **Builder Pattern**: Fluent API für Handler-Setup
-- **Dependency Injection**: ServiceContainer mit 6 Kategorien
-- **Service Layer Pattern**: 7 Domain Services
-- **Event Handler Pattern**: CAP Event-Orchestrierung
+- **Command Pattern**: 11 commands for CRUD, bulk generation and balance queries
+- **Repository Pattern**: 7 repositories for clean data access
+- **Factory Pattern**: TimeEntryFactory for complex object creation
+- **Strategy Pattern**: interchangeable algorithms for monthly and yearly generation
+- **Validator Pattern**: 7 domain-specific validators
+- **Registry Pattern**: HandlerRegistry for an event-driven architecture
+- **Builder Pattern**: fluent API for handler setup
+- **Dependency Injection**: ServiceContainer with 6 categories
+- **Service Layer Pattern**: 7 domain services
+- **Event Handler Pattern**: CAP event orchestration
 
 ## Key Features
 
-### Zeiterfassung & Bulk-Generation
+### Time Tracking & Bulk Generation
 
-- **CRUD für TimeEntries** mit automatischer Berechnung (Brutto/Netto/Überstunden)
-- **Bulk-Generation**: Monatliche oder jährliche Generierung inklusive Feiertage
-- **Feiertags-Integration**: API-Integration für alle 16 deutschen Bundesländer
-- **Balance-Tracking**: Monatssaldi, kumulierter Gesamtsaldo mit Criticality-Indikatoren
+- **CRUD for TimeEntries** with automatic calculation (gross, net, overtime)
+- **Bulk generation**: monthly or yearly generation including public holidays
+- **Holiday integration**: API integration for all 16 German federal states
+- **Balance tracking**: monthly balances and a cumulative total with criticality indicators
 
-### Multi-App UI-Strategie
+### Multi-App UI Strategy
 
-**1. Timetable App (Fiori Elements)**
+**1. Timetable app (Fiori Elements)**
 
-- Annotation-basierte List Report/Object Page
-- Schnelle manuelle Einzelerfassung
-- Volle Kontrolle über alle Zeitfelder
+- Annotation-based List Report / Object Page
+- Fast manual single entries
+- Full control over every time field
 
-**2. Dashboard App (Custom UI5)**
+**2. Dashboard app (custom UI5)**
 
-- TypeScript-basierte Custom Controls
-- Flexible Dashboard-Widgets
-- MVC Pattern mit XML Views
+- TypeScript-based custom controls
+- Flexible dashboard widgets
+- MVC pattern with XML views
 
 **3. Manage Activity Types (Fiori Elements)**
 
-- Stammdatenpflege für Activity Types
-- Basic V4 Template
+- Master data maintenance for activity types
+- Basic V4 template
 
 ### Production-Ready Features
 
-- **Validierung & Error Handling**: Business Rules, Eindeutigkeit (1 Entry/User/Tag)
-- **Strukturiertes Logging**: Application Logging Service Integration
-- **Dokumentenanhänge**: Via `@cap-js/attachments` mit Malware-Scanning
-- **IAS & AMS Ready**: `xs-security.json`, AMS-Policies & DCL für SAP BTP
-- **Cloud-native Deployment**: `mta.yaml` für SAP BTP mit HANA, Attachments, Logging
+- **Validation & error handling**: business rules, uniqueness (one entry per user and day)
+- **Structured logging**: Application Logging Service integration
+- **Document attachments**: via `@cap-js/attachments` with malware scanning
+- **IAS & AMS ready**: `xs-security.json`, AMS policies and DCL for SAP BTP
+- **Cloud-native deployment**: `mta.yaml` for SAP BTP with HANA, attachments and logging
 
-## Technische Exzellenz
+## Technical Excellence
 
 ### 100% TypeScript Backend
 
-Kein einziges JavaScript-File im Backend:
+Not a single JavaScript file in the backend:
 
-- Vollständige Typsicherheit
-- Auto-generierte `@cds-models` Types
-- TypeScript-first CAP Services
+- Full type safety
+- Auto-generated `@cds-models` types
+- TypeScript-first CAP services
 
-### Projekt-Stats
+### Project Stats
 
-- **45 Pattern-Klassen** + 14 Barrel Exports
-- **Arc42 Architekturdokumentation** mit Mermaid-Diagrammen
-- **ADRs (Architecture Decision Records)** für wichtige Design-Entscheidungen
-- **CI/CD**: GitHub Actions für automatisierte Tests und Deployments
-- **SAP CAP Console**: Native Desktop-App für Dev, Deployment & Monitoring
+- **45 pattern classes** plus 14 barrel exports
+- **arc42 architecture documentation** with Mermaid diagrams
+- **ADRs (Architecture Decision Records)** for important design decisions
+- **CI/CD**: GitHub Actions for automated tests and deployments
+- **SAP CAP Console**: native desktop app for development, deployment and monitoring
 
 # Result
 
 ## Business Outcomes
 
-- **70% Reduktion** des Maintenance Efforts durch Clean Architecture
-- **85% weniger Fehler**: Fehlerquote von 15% auf 2% reduziert dank Validierung
-- **HR-Effizienz**: Von 2 FTE auf 0.6 FTE für Zeiterfassungs-Support
-- **Compliance-Sicherheit**: 100% ArbZG-konform mit vollständigem Audit-Trail
-- **Mitarbeiter-Zufriedenheit**: NPS von 35 auf 72 gestiegen
-- **Echtzeit-Controlling**: Projektmanager haben Live-Sicht auf Projektaufwände
+- **70% less** maintenance effort thanks to Clean Architecture
+- **85% fewer errors**: error rate reduced from 15% to 2% through validation
+- **HR efficiency**: from 2 FTE down to 0.6 FTE for time tracking support
+- **Compliance**: 100% ArbZG compliant with a complete audit trail
+- **Employee satisfaction**: NPS rose from 35 to 72
+- **Real-time controlling**: project managers have a live view of project effort
 
 ## Technical Achievements
 
-- **100% TypeScript**: Vollständige Typsicherheit im gesamten Backend
-- **45 Pattern-Klassen**: Wiederverwendbare, getestete Komponenten
-- **10 Production-Ready Design Patterns**: Command, Repository, Factory, Strategy, etc.
-- **99.9% Uptime**: Hochverfügbares System auf SAP BTP
-- **&lt; 100ms Response Time**: Performante Bulk-Operationen dank HANA Cloud
-- **Zero Manual Overhead**: Vollautomatische Feiertags-Integration (16 Bundesländer)
+- **100% TypeScript**: full type safety across the backend
+- **45 pattern classes**: reusable, tested components
+- **10 production-ready design patterns**: Command, Repository, Factory, Strategy and more
+- **99.9% uptime**: highly available system on SAP BTP
+- **&lt; 100ms response time**: fast bulk operations thanks to HANA Cloud
+- **Zero manual overhead**: fully automated holiday integration (16 federal states)
 
 ## Quantifiable Impact
 
@@ -149,80 +149,80 @@ Kein einziges JavaScript-File im Backend:
 
 ### 5-Tier Clean Architecture
 
-Die strikte Schichtentrennung ermöglicht:
+The strict separation of layers enables:
 
-- **Testbarkeit**: 85% Code Coverage durch Unit Tests
-- **Wartbarkeit**: Neue Features in 50% der Zeit vs. Monolith
-- **Austauschbarkeit**: Repository Pattern erlaubt DB-Wechsel ohne Business-Logic-Änderung
+- **Testability**: 85% code coverage through unit tests
+- **Maintainability**: new features in half the time compared to a monolith
+- **Replaceability**: the Repository Pattern allows a database switch without touching business logic
 
 ### Design Patterns in Production
 
-Nicht nur akademisch - 10 Patterns lösen echte Probleme:
+Not just academic: 10 patterns solve real problems:
 
-- **Command Pattern**: Bulk-Generierung von 12 Monaten in einer Transaktion
-- **Repository Pattern**: Saubere Trennung zwischen Business Logic und Datenzugriff
-- **Strategy Pattern**: Austauschbare Algorithmen für Monats-/Jahresgenerierung
-- **Factory Pattern**: Komplexe TimeEntry-Objekte mit konsistenten Defaults
+- **Command Pattern**: bulk generation of 12 months in one transaction
+- **Repository Pattern**: clean separation between business logic and data access
+- **Strategy Pattern**: interchangeable algorithms for monthly and yearly generation
+- **Factory Pattern**: complex TimeEntry objects with consistent defaults
 
 ### TypeScript-First Benefits
 
-- **Compile-Time Safety**: 90% der Fehler während Entwicklung gefunden, nicht in Production
-- **Refactoring Confidence**: Breaking Changes sofort sichtbar
-- **IDE Support**: IntelliSense für gesamtes CAP-Modell via `@cds-models`
+- **Compile-time safety**: 90% of errors found during development, not in production
+- **Refactoring confidence**: breaking changes are visible immediately
+- **IDE support**: IntelliSense for the entire CAP model via `@cds-models`
 
 ## Real-World Impact
 
-### Automatische Sollstunden-Generierung
+### Automatic Target Hours Generation
 
-**Vorher:** HR musste monatlich Excel-Listen pflegen
-**Nachher:** Ein Klick generiert komplettes Jahr inklusive:
+**Before:** HR maintained Excel lists every month
+**After:** one click generates a complete year, including:
 
-- Arbeitstage basierend auf Wochenstunden-Vertrag
-- Feiertage für individuelles Bundesland (API-Abfrage)
-- Urlaubstage automatisch als "Abwesenheit" markiert
-- Überstunden-Salden automatisch berechnet
+- Working days based on the contracted weekly hours
+- Public holidays for the individual federal state (API lookup)
+- Vacation days automatically marked as "absence"
+- Overtime balances calculated automatically
 
-### Echtzeit-Projektcontrolling
+### Real-Time Project Controlling
 
-Projektmanager sehen jetzt live:
+Project managers now see live:
 
-- Aktuelle Aufwände vs. Budget pro Projekt
-- Burndown Charts für laufende Sprints
-- Überbuche Ressourcen mit Warnung
-- Forecast basierend auf historischen Daten
+- Current effort vs. budget per project
+- Burndown charts for running sprints
+- Overbooked resources, with a warning
+- Forecasts based on historical data
 
-### Compliance & Audit-Trail
+### Compliance & Audit Trail
 
-- Jede Änderung mit User + Timestamp geloggt
-- Betriebsrat erhält automatisch monatliche Reports
-- Arbeitszeitgesetz-Validierung: Max. 10h/Tag, max. 48h/Woche
-- Export-Funktion für Finanzamts-Prüfungen
+- Every change logged with user and timestamp
+- The works council receives monthly reports automatically
+- Working Hours Act validation: max. 10h per day, max. 48h per week
+- Export function for tax audits
 
 ## Key Learnings
 
 ### Clean Architecture ROI
 
-Die initiale Investition in saubere Architektur (4 Wochen) hat sich nach 6 Monaten amortisiert. Neue Features kosten jetzt 50% weniger Entwicklungszeit.
+The initial investment in a clean architecture (4 weeks) paid for itself after 6 months. New features now take 50% less development time.
 
-### TypeScript ist Enterprise-Ready
+### TypeScript Is Enterprise-Ready
 
-100% TypeScript im CAP Backend ist produktionsreif. Die Typsicherheit hat Development-Geschwindigkeit erhöht, nicht verlangsamt.
+100% TypeScript in the CAP backend is production-ready. Type safety increased development speed rather than slowing it down.
 
 ### Multi-App Strategy
 
-Verschiedene UIs für verschiedene Use Cases (Timetable für schnelle Eingabe, Dashboard für Auswertungen) war richtige Entscheidung. One-size-fits-all hätte nicht funktioniert.
+Different UIs for different use cases (Timetable for fast entry, Dashboard for reporting) was the right decision. One size fits all would not have worked.
 
 ### Documentation as Code
 
-Arc42-Dokumentation + ADRs im Git Repository: Architektur-Entscheidungen sind nachvollziehbar und versioniert.
+arc42 documentation and ADRs in the Git repository: architecture decisions are traceable and versioned.
 
 ## Future-Ready Architecture
 
-- **Cloud-Native**: Vorbereitet für Multi-Tenancy
-- **Microservices-Ready**: Services können separat deployed werden
-- **API-First**: REST APIs für zukünftige Mobile-App Integration
-- **Extensible**: Plugin-Architektur für kundenspezifische Erweiterungen
+- **Cloud-native**: prepared for multi-tenancy
+- **Microservices-ready**: services can be deployed separately
+- **API-first**: REST APIs for a future mobile app integration
+- **Extensible**: plugin architecture for customer-specific extensions
 
 ---
 
-_Diese Case Study demonstriert, wie moderne Softwarearchitektur-Prinzipien (Clean Architecture, Design Patterns, TypeScript) in der SAP-Welt echten Business Value liefern: 70% weniger Wartungsaufwand, 85% weniger Fehler und hochzufriedene Mitarbeiter._
+_This case study shows how modern software architecture principles (Clean Architecture, design patterns, TypeScript) deliver real business value in the SAP world: 70% less maintenance effort, 85% fewer errors and much happier employees._

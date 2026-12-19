@@ -1,55 +1,55 @@
 ---
-title: 'Strategy Pattern für Algorithmen in SAP CAP'
-summary: 'Austauschbare Algorithmen mit dem Strategy Pattern - am Beispiel von Bulk-Generierungslogik in SAP CAP.'
+title: 'Strategy Pattern for Algorithms in SAP CAP'
+summary: 'Interchangeable algorithms with the Strategy Pattern, using bulk generation logic in SAP CAP as the example.'
 tags: ['Design Pattern', 'CAP', 'TypeScript', 'Algorithms']
 date: '2025-12-17'
 ---
 
 # Strategy Pattern in SAP CAP
 
-Das **Strategy Pattern** kapselt Algorithmen als austauschbare Objekte. In SAP CAP ist es ideal für verschiedene Berechnungslogiken oder Generierungsstrategien.
+The **Strategy Pattern** encapsulates algorithms as interchangeable objects. In SAP CAP it is ideal for different calculation logic or generation strategies.
 
 ## Problem
 
-Unterschiedliche Algorithmen werden oft mit Conditional Logic implementiert:
+Different algorithms are often implemented with conditional logic:
 
 ```typescript
-// ❌ Anti-Pattern: If/Else-Kaskaden
+// ❌ Anti-pattern: if/else cascades
 export class GenerateTimeEntriesCommand {
   async execute(req: Request, params: any) {
     if (params.period === 'monthly') {
-      // 50 Zeilen Monats-Logik
+      // 50 lines of monthly logic
       const startDate = `${params.year}-${params.month}-01`
       const endDate = this.getLastDayOfMonth(params.year, params.month)
       const workingDays = this.getWorkingDays(startDate, endDate)
 
       for (const day of workingDays) {
-        // Feiertage checken
-        // Wochenenden überspringen
-        // Entry erstellen
+        // Check holidays
+        // Skip weekends
+        // Create entry
       }
     } else if (params.period === 'yearly') {
-      // 80 Zeilen Jahres-Logik
+      // 80 lines of yearly logic
       for (let month = 1; month <= 12; month++) {
         const startDate = `${params.year}-${month}-01`
-        // ...mehr Logik
+        // ...more logic
       }
     } else if (params.period === 'quarterly') {
-      // 60 Zeilen Quartals-Logik
+      // 60 lines of quarterly logic
       // ...
     }
   }
 }
 ```
 
-**Probleme:**
+**Problems:**
 
-- ❌ God Class (200+ Zeilen in einer Methode)
-- ❌ Schwer testbar (alle Szenarien in einem Test)
-- ❌ Keine Wiederverwendung einzelner Algorithmen
-- ❌ Violation von Open/Closed Principle
+- ❌ God class (200+ lines in one method)
+- ❌ Hard to test (every scenario in one test)
+- ❌ No reuse of individual algorithms
+- ❌ Violates the open/closed principle
 
-## Lösung: Strategy Pattern
+## Solution: Strategy Pattern
 
 ### Strategy Interface
 
@@ -67,7 +67,7 @@ export interface GenerationParams {
 }
 ```
 
-### Konkrete Strategien
+### Concrete Strategies
 
 #### MonthlyGenerationStrategy
 
@@ -81,27 +81,27 @@ export class MonthlyGenerationStrategy implements GenerationStrategy {
   async generate(tx: Transaction, params: GenerationParams, holidayMap: Map<string, string>): Promise<TimeEntry[]> {
     const { user_ID, year, month } = params
 
-    // 1. Monatsgrenzen berechnen
+    // 1. Calculate month boundaries
     const startDate = new Date(year, month! - 1, 1)
     const endDate = this.dateUtils.getLastDayOfMonth(year, month!)
 
-    // 2. Alle Tage im Monat
+    // 2. Every day of the month
     const entries: TimeEntry[] = []
     let currentDate = new Date(startDate)
 
     while (currentDate <= endDate) {
       const dateStr = this.dateUtils.toISODate(currentDate)
 
-      // 3. Wochenende überspringen
+      // 3. Skip weekends
       if (this.dateUtils.isWeekend(currentDate)) {
         currentDate.setDate(currentDate.getDate() + 1)
         continue
       }
 
-      // 4. Feiertag?
+      // 4. Holiday?
       const entryType = holidayMap.has(dateStr) ? 'H' : 'W'
 
-      // 5. Entry erstellen
+      // 5. Create entry
       entries.push(this.factory.createGenerated(user_ID, dateStr, entryType))
 
       currentDate.setDate(currentDate.getDate() + 1)
@@ -122,7 +122,7 @@ export class YearlyGenerationStrategy implements GenerationStrategy {
     const { user_ID, year } = params
     const allEntries: TimeEntry[] = []
 
-    // Strategie: Wiederverwendung der MonthlyStrategy
+    // Strategy: reuse the MonthlyStrategy
     for (let month = 1; month <= 12; month++) {
       const monthlyEntries = await this.monthlyStrategy.generate(tx, { ...params, month }, holidayMap)
 
@@ -134,7 +134,7 @@ export class YearlyGenerationStrategy implements GenerationStrategy {
 }
 ```
 
-### Context (Command) nutzt Strategy
+### The Context (Command) Uses the Strategy
 
 ```typescript
 export class GenerateTimeEntriesCommand {
@@ -145,7 +145,7 @@ export class GenerateTimeEntriesCommand {
   ) {}
 
   async execute(req: Request, params: GenerationParams): Promise<TimeEntry[]> {
-    // 1. Strategy auswählen
+    // 1. Select the strategy
     const period = params.month ? 'monthly' : 'yearly'
     const strategy = this.strategies.get(period)
 
@@ -153,13 +153,13 @@ export class GenerateTimeEntriesCommand {
       throw new Error(`Unknown generation period: ${period}`)
     }
 
-    // 2. Feiertage laden
+    // 2. Load holidays
     const holidayMap = await this.holidayService.getHolidays(params.year, params.stateCode)
 
-    // 3. Strategy ausführen
+    // 3. Run the strategy
     const entries = await strategy.generate(req, params, holidayMap)
 
-    // 4. Validieren
+    // 4. Validate
     await this.validator.validateGenerated(entries)
 
     return entries
@@ -167,17 +167,17 @@ export class GenerateTimeEntriesCommand {
 }
 ```
 
-## Vorteile
+## Benefits
 
 ### 1. Open/Closed Principle
 
-Neue Strategien ohne Änderung bestehenden Codes:
+New strategies without changing existing code:
 
 ```typescript
-// Neue Strategy hinzufügen
+// Add a new strategy
 export class QuarterlyGenerationStrategy implements GenerationStrategy {
   async generate(tx, params, holidayMap): Promise<TimeEntry[]> {
-    // Quartals-Logik
+    // Quarterly logic
     const startMonth = (params.quarter! - 1) * 3 + 1
     const endMonth = startMonth + 2
 
@@ -185,30 +185,30 @@ export class QuarterlyGenerationStrategy implements GenerationStrategy {
   }
 }
 
-// Im Container registrieren
+// Register it in the container
 container.strategies.set('quarterly', new QuarterlyGenerationStrategy(dateUtils, factory))
 ```
 
 ### 2. Single Responsibility
 
-Jede Strategy hat **eine** Verantwortung:
+Each strategy has **one** responsibility:
 
 ```typescript
-MonthlyGenerationStrategy  → Generiert 1 Monat
-YearlyGenerationStrategy   → Generiert 12 Monate (nutzt Monthly)
-QuarterlyGenerationStrategy → Generiert 3 Monate
-CustomRangeStrategy        → Generiert beliebigen Zeitraum
+MonthlyGenerationStrategy  → generates 1 month
+YearlyGenerationStrategy   → generates 12 months (uses Monthly)
+QuarterlyGenerationStrategy → generates 3 months
+CustomRangeStrategy        → generates any range
 ```
 
-### 3. Komposition statt Vererbung
+### 3. Composition over Inheritance
 
 ```typescript
-// Yearly Strategy nutzt Monthly Strategy
+// The yearly strategy uses the monthly strategy
 export class YearlyGenerationStrategy {
   constructor(private monthlyStrategy: MonthlyGenerationStrategy) {}
 
   async generate(...) {
-    // Wiederverwendung statt Duplikation
+    // Reuse instead of duplication
     for (let month = 1; month <= 12; month++) {
       const entries = await this.monthlyStrategy.generate(...);
       allEntries.push(...entries);
@@ -217,7 +217,7 @@ export class YearlyGenerationStrategy {
 }
 ```
 
-### 4. Einfaches Testing
+### 4. Easy Testing
 
 ```typescript
 describe('MonthlyGenerationStrategy', () => {
@@ -234,26 +234,26 @@ describe('MonthlyGenerationStrategy', () => {
       new Map()
     )
 
-    // Prüfe: Keine Samstage/Sonntage
+    // Check: no Saturdays or Sundays
     const weekendEntries = entries.filter((e) => dateUtils.isWeekend(new Date(e.workDate)))
 
     expect(weekendEntries).toHaveLength(0)
   })
 
   it('should mark holidays correctly', async () => {
-    const holidays = new Map([['2025-01-01', 'Neujahr']])
+    const holidays = new Map([['2025-01-01', "New Year's Day"]])
 
     const entries = await strategy.generate(tx, params, holidays)
 
-    const neujahr = entries.find((e) => e.workDate === '2025-01-01')
-    expect(neujahr?.entryType_code).toBe('H')
+    const newYear = entries.find((e) => e.workDate === '2025-01-01')
+    expect(newYear?.entryType_code).toBe('H')
   })
 })
 ```
 
-## Implementierung in CAPture Time
+## Implementation in CAPture Time
 
-### Strategy-Hierarchie
+### Strategy Hierarchy
 
 ```
 srv/track-service/handler/strategies/
@@ -274,7 +274,7 @@ class ServiceContainer {
     const monthlyStrategy = new MonthlyGenerationStrategy(dateUtils, factory)
     this.strategies.set('monthly', monthlyStrategy)
 
-    // Yearly Strategy (nutzt Monthly)
+    // Yearly Strategy (uses Monthly)
     const yearlyStrategy = new YearlyGenerationStrategy(monthlyStrategy)
     this.strategies.set('yearly', yearlyStrategy)
   }
@@ -288,7 +288,7 @@ class ServiceContainer {
 }
 ```
 
-### Nutzung in Command
+### Usage in a Command
 
 ```typescript
 export class GenerateMonthlyCommand {
@@ -299,13 +299,13 @@ export class GenerateMonthlyCommand {
   ) {}
 
   async execute(req: Request, params: GenerationParams): Promise<Result> {
-    // 1. Feiertage laden
+    // 1. Load holidays
     const holidays = await this.holidayService.getHolidays(params.year, params.stateCode)
 
-    // 2. Strategy ausführen
+    // 2. Run the strategy
     const newEntries = await this.strategy.generate(req, params, holidays)
 
-    // 3. Persistieren
+    // 3. Persist
     for (const entry of newEntries) {
       await this.repo.create(req, entry)
     }
@@ -328,7 +328,7 @@ class StrategySelector {
   }
 }
 
-// Im Command
+// In the command
 const strategyName = this.selector.select(params)
 const strategy = this.container.getStrategy(strategyName)
 ```
@@ -353,7 +353,7 @@ class GenerationCommand {
 ### 3. Strategy Composition
 
 ```typescript
-// Decorator für Logging
+// Decorator for logging
 class LoggingGenerationStrategy implements GenerationStrategy {
   constructor(private inner: GenerationStrategy) {}
 
@@ -388,9 +388,9 @@ class GenerationStrategyFactory {
 }
 ```
 
-## Weitere Anwendungsfälle
+## Further Use Cases
 
-### Berechnungsstrategien
+### Calculation Strategies
 
 ```typescript
 interface TimeCalculationStrategy {
@@ -407,13 +407,13 @@ class StandardTimeCalculation implements TimeCalculationStrategy {
 
 class FlexTimeCalculation implements TimeCalculationStrategy {
   calculate(entry: TimeEntryInput): TimeCalculationResult {
-    // Flexible Arbeitszeit ohne feste 8h
+    // Flexible working hours without a fixed 8h
     // ...
   }
 }
 ```
 
-### Validierungsstrategien
+### Validation Strategies
 
 ```typescript
 interface ValidationStrategy {
@@ -422,74 +422,74 @@ interface ValidationStrategy {
 
 class StrictValidation implements ValidationStrategy {
   validate(entry: TimeEntry): ValidationResult {
-    // Strenge Regeln: Pausenzeiten, Min/Max Arbeitszeit
+    // Strict rules: breaks, min/max working time
   }
 }
 
 class LenientValidation implements ValidationStrategy {
   validate(entry: TimeEntry): ValidationResult {
-    // Lockere Regeln für spezielle User-Gruppen
+    // Relaxed rules for special user groups
   }
 }
 ```
 
-## Alternativen
+## Alternatives
 
-### Option 1: If/Else in Command
+### Option 1: If/Else in the Command
 
-❌ Violates Open/Closed, nicht erweiterbar
+❌ Violates open/closed, not extensible
 
 ### Option 2: Subclassing
 
-⚠️ Führt zu tiefen Vererbungshierarchien
+⚠️ Leads to deep inheritance hierarchies
 
-### Option 3: Strategy Pattern (gewählt)
+### Option 3: Strategy Pattern (chosen)
 
-✅ Flexibel, testbar, komposierbar
+✅ Flexible, testable, composable
 
 ## Trade-offs
 
-**Vorteile:**
+**Pros:**
 
-- ✅ Open/Closed Principle (neue Strategies ohne Änderung)
-- ✅ Single Responsibility (eine Strategy = ein Algorithmus)
-- ✅ Testbar (jede Strategy isoliert testbar)
-- ✅ Komposition (Strategies nutzen andere Strategies)
+- ✅ Open/closed principle (new strategies without changes)
+- ✅ Single responsibility (one strategy = one algorithm)
+- ✅ Testable (each strategy tested in isolation)
+- ✅ Composition (strategies use other strategies)
 
-**Nachteile:**
+**Cons:**
 
-- ⚠️ Mehr Klassen (2 Strategies in CAPture Time)
-- ⚠️ Indirektion (Command → Strategy)
-- ⚠️ Strategy-Selection-Logik nötig
+- ⚠️ More classes (2 strategies in CAPture Time)
+- ⚠️ Indirection (command → strategy)
+- ⚠️ Strategy selection logic needed
 
-## Wann Strategy Pattern nutzen?
+## When to Use the Strategy Pattern
 
-**✅ Nutzen wenn:**
+**✅ Use it when:**
 
-- Mehrere Varianten eines Algorithmus existieren
-- Conditional Logic zu komplex wird (> 3 Branches)
-- Algorithmen austauschbar sein sollen
-- Algorithmen wiederverwendet werden
+- Several variants of an algorithm exist
+- Conditional logic gets too complex (> 3 branches)
+- Algorithms should be interchangeable
+- Algorithms are reused
 
-**❌ Nicht nutzen wenn:**
+**❌ Skip it when:**
 
-- Nur ein Algorithmus existiert
-- Algorithmus trivial ist (< 10 Zeilen)
-- Keine Variation erwartet wird
+- There is only one algorithm
+- The algorithm is trivial (< 10 lines)
+- No variation is expected
 
-## Fazit
+## Conclusion
 
-Das **Strategy Pattern** ist ideal für austauschbare Algorithmen in SAP CAP. Es ermöglicht:
+The **Strategy Pattern** is ideal for interchangeable algorithms in SAP CAP. It enables:
 
-- **Flexible Berechnungslogik** ohne If/Else-Kaskaden
-- **Wiederverwendbare Algorithmen** durch Komposition
-- **Testbare Business-Logik** durch isolierte Strategies
-- **Erweiterbarkeit** ohne bestehenden Code zu ändern
+- **Flexible calculation logic** without if/else cascades
+- **Reusable algorithms** through composition
+- **Testable business logic** through isolated strategies
+- **Extensibility** without changing existing code
 
-In Kombination mit [Command Pattern](/notes/command-pattern-cap) und [Repository Pattern](/notes/repository-pattern-cap) entsteht eine Clean Architecture.
+Combined with the [Command Pattern](/notes/command-pattern-cap) and the [Repository Pattern](/notes/repository-pattern-cap), it results in a clean architecture.
 
-## Siehe auch
+## See Also
 
-- [Command Pattern](/notes/command-pattern-cap) für Business-Operationen
-- [Factory Pattern](https://refactoring.guru/design-patterns/factory-method) für Objekterzeugung
-- [ADR 0003: Zeitberechnung](https://github.com/nimble-123/cap-fiori-timetracking/blob/main/docs/ADR/0003-zeitberechnung-und-factories.md) im Original-Projekt
+- [Command Pattern](/notes/command-pattern-cap) for business operations
+- [Factory Pattern](https://refactoring.guru/design-patterns/factory-method) for object creation
+- [ADR 0003: Time calculation](https://github.com/nimble-123/cap-fiori-timetracking/blob/main/docs/ADR/0003-zeitberechnung-und-factories.md) in the original project

@@ -1,6 +1,6 @@
 ---
 title: 'UI5 Boilerplate Generator'
-summary: 'Yeoman-basierter Generator für schnelles Scaffolding von SAP UI5-Projekten mit Best Practices, TypeScript-Support und modernem Tooling.'
+summary: 'Yeoman generator for fast scaffolding of SAP UI5 projects with best practices, TypeScript support and modern tooling.'
 tags: ['UI5', 'Fiori', 'Tooling', 'Open Source', 'Yeoman', 'DevEx']
 period: '2020-2023'
 role: 'Creator & Maintainer'
@@ -13,45 +13,45 @@ metrics: ['-90% Project Setup Time', '7 GitHub Stars', 'Open Source Community To
 
 ## Developer Experience Challenge
 
-Bei einem SAP-Beratungsunternehmen mit 50+ UI5-Entwicklern zeigte sich ein wiederkehrendes Problem: Jedes neue UI5-Projekt startete mit 4-6 Stunden manuellem Setup-Aufwand. Dies führte zu:
+At an SAP consultancy with 50+ UI5 developers, the same problem kept coming back: every new UI5 project started with 4-6 hours of manual setup. This led to:
 
 ## Pain Points
 
-- **Inkonsistente Projektstrukturen**: Jeder Entwickler hatte eigenen Ansatz
-- **Copy-Paste Antipattern**: Alte Projekte als Basis kopiert, veraltete Dependencies mitgeschleppt
-- **Fehlende Build-Pipeline**: Grunt/Gulp-Konfiguration jedes Mal neu geschrieben
-- **Best Practices ignoriert**: Manifest-First, Component-based Architecture oft nicht umgesetzt
-- **Zeit-Verschwendung**: 4-6 Stunden Setup statt Feature-Development
-- **Onboarding-Problem**: Neue Entwickler brauchten 1 Tag nur für Projekt-Setup
+- **Inconsistent project structures**: every developer had their own approach
+- **Copy-paste anti-pattern**: old projects copied as a base, dragging outdated dependencies along
+- **No build pipeline**: Grunt/Gulp configuration rewritten every time
+- **Best practices ignored**: manifest-first and component-based architecture often missing
+- **Wasted time**: 4-6 hours of setup instead of feature development
+- **Onboarding problem**: new developers needed a full day just for project setup
 
 ## Business Impact
 
-- **Verlangsamter POC-Start**: Proof of Concepts verzögert durch Setup-Overhead
-- **Inconsistent Code Quality**: Keine einheitliche Code-Basis, schwierige Wartung
-- **Hohe Onboarding-Kosten**: 2 Tage Training nur für Projekt-Setup
-- **Lost Productivity**: Geschätzt 200h/Jahr verschwendet für repetitive Setups
+- **Slower POC start**: proofs of concept delayed by setup overhead
+- **Inconsistent code quality**: no common code base, hard to maintain
+- **High onboarding cost**: 2 days of training just for project setup
+- **Lost productivity**: an estimated 200h per year wasted on repetitive setups
 
 # Solution
 
-Ein **Yeoman Generator** wurde entwickelt, um UI5-Projekte mit einem einzigen Befehl zu scaffolden - inklusive aller notwendigen Konfigurationsdateien, Build-Scripts und Best-Practice-Strukturen.
+I built a **Yeoman generator** that scaffolds UI5 projects with a single command, including all required configuration files, build scripts and best-practice structures.
 
 ## Features
 
-### 🚀 Schnelles Project Setup
+### 🚀 Fast Project Setup
 
 ```bash
 npm install -g generator-ui5-boilerplate
 yo ui5-boilerplate
 ```
 
-### 📦 Enthaltene Features
+### 📦 Included Features
 
-- **Moderne Projektstruktur**: Logische Trennung von Views, Controllers, Models
-- **Build-Tooling**: Grunt/Gulp Integration für Minification, Bundling
-- **Development Server**: Live-Reload für schnelle Entwicklung
-- **Linting**: ESLint-Konfiguration für Code-Qualität
-- **Testing**: QUnit & OPA5 Test-Setup
-- **Deployment**: Build-Scripts für SAP BTP/Cloud Foundry
+- **Modern project structure**: logical separation of views, controllers and models
+- **Build tooling**: Grunt/Gulp integration for minification and bundling
+- **Development server**: live reload for fast iteration
+- **Linting**: ESLint configuration for code quality
+- **Testing**: QUnit & OPA5 test setup
+- **Deployment**: build scripts for SAP BTP / Cloud Foundry
 
 ## Architecture
 
@@ -76,7 +76,7 @@ my-ui5-app/
 
 ## Generator Templates
 
-Der Generator nutzt EJS-Templates für flexible Codegenerierung:
+The generator uses EJS templates for flexible code generation:
 
 ```javascript
 // generator/app/index.js
@@ -197,21 +197,21 @@ module.exports = function (grunt) {
 
 ## GitHub Statistics
 
-- **7 Stars**: Nutzung durch die Community
-- **MIT License**: Frei verfügbar für kommerzielle und private Projekte
-- **Issues & PRs**: Aktive Community-Beiträge
+- **7 stars**: used by the community
+- **MIT license**: free for commercial and private projects
+- **Issues & PRs**: active community contributions
 
 ## Use Cases
 
-- **Onboarding**: Neue Entwickler können schnell produktiv werden
-- **Proof of Concepts**: Schnelles Setup für Prototypen
-- **Training**: Konsistente Basis für Schulungen
+- **Onboarding**: new developers become productive quickly
+- **Proofs of concept**: fast setup for prototypes
+- **Training**: a consistent base for courses
 
 # Best Practices Included
 
 ## 1. Manifest First
 
-Alle App-Konfiguration in `manifest.json` statt verstreut im Code
+All app configuration lives in `manifest.json` instead of being scattered through the code
 
 ## 2. Component-based Architecture
 
@@ -231,7 +231,7 @@ sap.ui.define(['sap/ui/core/UIComponent'], function (UIComponent) {
 
 ## 3. Model Separation
 
-- **i18n Model**: Internationalisierung
+- **i18n model**: internationalization
 - **JSON Model**: Client-side data
 - **OData V2/V4 Model**: Backend-Integration
 
@@ -254,34 +254,34 @@ sap.ui.define(['sap/ui/core/UIComponent'], function (UIComponent) {
 
 # Lessons Learned
 
-## Developer Experience ist wichtig
+## Developer Experience Matters
 
-Zeit, die in gutes Tooling investiert wird, zahlt sich durch schnellere Entwicklung und weniger Fehler aus.
+Time invested in good tooling pays off through faster development and fewer errors.
 
-## Templates müssen aktualisiert werden
+## Templates Need Updates
 
-UI5 entwickelt sich weiter - Generator-Templates müssen mit neuen Versionen Schritt halten.
+UI5 keeps evolving, and generator templates have to keep pace with new versions.
 
-## Flexibilität vs. Einfachheit
+## Flexibility vs. Simplicity
 
-Balance zwischen konfigurierbaren Optionen und "out-of-the-box" Funktionalität.
+A balance between configurable options and out-of-the-box functionality.
 
 # Result
 
 ## Business Outcomes
 
-- **90% Setup Time Reduction**: Von 4-6 Stunden auf 20 Minuten
-- **Consistent Code Base**: Alle 50+ Projekte mit gleicher Struktur und Best Practices
-- **Faster Onboarding**: Neue Entwickler produktiv nach 2 Stunden (vorher: 2 Tage)
-- **200h/Jahr Saved**: Produktivitätsgewinn durch eliminierten Setup-Overhead
-- **Improved Code Quality**: ESLint + Best Practices führten zu 30% weniger Code-Reviews
+- **90% setup time reduction**: from 4-6 hours to 20 minutes
+- **Consistent code base**: all 50+ projects share the same structure and best practices
+- **Faster onboarding**: new developers productive after 2 hours (previously 2 days)
+- **200h per year saved**: productivity gained by removing setup overhead
+- **Improved code quality**: ESLint and best practices led to 30% fewer code review rounds
 
 ## Technical Achievements
 
-- **7 GitHub Stars**: Community Adoption des Open Source Tools
-- **50+ Projects Generated**: Erfolgreich in Produktivprojekten eingesetzt
-- **Zero Breaking Changes**: Backwards Compatibility über 3 Jahre
-- **Multi-Template Support**: 5 verschiedene Projekttemplates (Standard, TypeScript, Fiori Elements)
+- **7 GitHub stars**: community adoption of the open-source tool
+- **50+ projects generated**: used successfully in production projects
+- **Zero breaking changes**: backwards compatible for 3 years
+- **Multi-template support**: 5 project templates (standard, TypeScript, Fiori Elements)
 
 ## Quantifiable Impact
 
@@ -329,36 +329,36 @@ yo ui5-boilerplate
 
 ## Real-World Example
 
-**Scenario**: Urgent POC für Kunden-Demo in 2 Tagen
+**Scenario**: urgent POC for a customer demo in 2 days
 
 **Before Generator:**
 
-- Tag 1 Vormittag: Projekt-Setup (5h)
-- Tag 1 Nachmittag + Tag 2: Feature-Development (10h)
-- Result: 15h, knapp fertig
+- Day 1 morning: project setup (5h)
+- Day 1 afternoon + day 2: feature development (10h)
+- Result: 15h, barely finished
 
 **After Generator:**
 
-- Tag 1: 20min Setup + 7h Feature-Dev
-- Tag 2: 7h Polish + Testing
-- Result: 14.3h, komfortabel fertig + Zeit für Testing
+- Day 1: 20 min setup + 7h feature development
+- Day 2: 7h polish + testing
+- Result: 14.3h, finished comfortably with time for testing
 
-**Business Impact**: POC-Success Rate +25% durch mehr Zeit für Features
+**Business impact**: POC success rate +25% thanks to more time for features
 
 ## Community Impact
 
 ### Open Source Benefits
 
-- **Knowledge Sharing**: Best Practices dokumentiert und verbreitet
-- **Community Contributions**: 3 Pull Requests von externen Entwicklern
-- **Training Material**: Verwendet in SAP UI5 Training-Kursen
-- **Industry Standard**: Referenziert in SAP Community Blog Posts
+- **Knowledge sharing**: best practices documented and spread
+- **Community contributions**: 3 pull requests from external developers
+- **Training material**: used in SAP UI5 training courses
+- **Referenced**: in SAP Community blog posts
 
 ### Adoption Metrics
 
-- **Internal**: 50+ Projekte im Unternehmen
-- **External**: 7 GitHub Stars, unbekannte Anzahl Forks/Clones
-- **Feedback**: 4.5/5 Stars in internen Developer-Surveys
+- **Internal**: 50+ projects in the company
+- **External**: 7 GitHub stars, unknown number of forks and clones
+- **Feedback**: 4.5/5 in internal developer surveys
 
 ## Technical Excellence
 
@@ -366,37 +366,37 @@ yo ui5-boilerplate
 
 - **Manifest-First**: 100% configuration in manifest.json
 - **Component-based**: Proper UIComponent pattern
-- **Routing Ready**: Pre-configured Router für Navigation
-- **i18n Support**: Internationalisierung von Anfang an
+- **Routing ready**: pre-configured router for navigation
+- **i18n support**: internationalization from the start
 - **Test Setup**: QUnit + OPA5 pre-configured
 
 ### Build Pipeline
 
-Generierte Projekte inkludieren:
+Generated projects include:
 
-- **Minification**: Uglify für Production Builds
-- **Bundling**: Component Preload für Performance
-- **Linting**: ESLint mit SAP-spezifischen Rules
+- **Minification**: Uglify for production builds
+- **Bundling**: component preload for performance
+- **Linting**: ESLint with SAP-specific rules
 - **Testing**: Automated Test Execution
 - **Deployment**: Cloud Foundry/BTP Deployment Scripts
 
 ## Lessons Learned
 
-### Developer Experience ist Business-Critical
+### Developer Experience Is Business-Critical
 
-Zeit-Investition in gutes Tooling amortisiert sich schnell. 2 Wochen Entwicklung des Generators sparten 200h/Jahr.
+Time invested in good tooling pays back quickly. Two weeks of building the generator saved 200h per year.
 
-### Templates müssen aktualisiert werden
+### Templates Need Updates
 
-UI5 entwickelt sich weiter - Generator-Maintenance (4h/Quarter) war notwendig für Relevanz.
+UI5 keeps evolving, so generator maintenance (4h per quarter) was needed to stay relevant.
 
-### Flexibilität vs. Einfachheit
+### Flexibility vs. Simplicity
 
-Balance gefunden: 5 Templates für verschiedene Use Cases, aber nicht zu viele Optionen (KISS Principle).
+The balance: 5 templates for different use cases, but not too many options (KISS).
 
 ### Open Source Multiplier Effect
 
-Interne Tool als Open Source veröffentlicht brachte externe Contributions und erhöhte Code Quality durch Community-Feedback.
+Publishing an internal tool as open source brought external contributions and raised code quality through community feedback.
 
 ## Future Enhancements
 
@@ -416,4 +416,4 @@ Yeoman · SAPUI5 · JavaScript · Node.js · Grunt · npm · Open Source
 
 ---
 
-_Diese Case Study zeigt, wie Developer Experience Tools echten Business Value liefern: 90% schnelleres Projekt-Setup, 200h/Jahr Produktivitätsgewinn und konsistente Code-Qualität über 50+ Projekte._
+_This case study shows how developer experience tools deliver real business value: 90% faster project setup, 200h per year of productivity gained and consistent code quality across 50+ projects._

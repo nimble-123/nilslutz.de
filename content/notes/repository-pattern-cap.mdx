@@ -1,50 +1,50 @@
 ---
 title: 'Repository Pattern in SAP CAP'
-summary: 'Typsicherer Datenzugriff und Abstraktion der Datenschicht in SAP CAP-Anwendungen mit TypeScript.'
+summary: 'Type-safe data access and an abstracted data layer in SAP CAP applications with TypeScript.'
 tags: ['Design Pattern', 'CAP', 'TypeScript', 'Data Access']
 date: '2025-12-17'
 ---
 
 # Repository Pattern in SAP CAP
 
-Das **Repository Pattern** trennt die Business-Logik von der Datenzugriffslogik. In SAP CAP bietet es eine typsichere Abstraktionsschicht über CDS-Queries.
+The **Repository Pattern** separates business logic from data access logic. In SAP CAP it provides a type-safe abstraction layer over CDS queries.
 
 ## Problem
 
-Direkter Datenzugriff in CAP führt zu mehreren Problemen:
+Direct data access in CAP leads to several problems:
 
 ```typescript
-// Anti-Pattern: Direkter Datenzugriff überall
+// Anti-pattern: direct data access everywhere
 service.on('CREATE', 'TimeEntries', async (req) => {
-  // Validierung mit direktem DB-Zugriff
+  // Validation with direct DB access
   const existing = await SELECT.from('TimeEntries').where({ user_ID: req.data.user_ID, workDate: req.data.workDate })
 
   if (existing) {
     throw new Error('Entry exists')
   }
 
-  // Business-Logik
-  // ...mehr direkter DB-Zugriff
+  // Business logic
+  // ...more direct DB access
 })
 
-// Gleiche Query in anderem Handler
+// Same query in another handler
 service.on('UPDATE', 'TimeEntries', async (req) => {
   const existing = await SELECT.from('TimeEntries').where({ user_ID: req.data.user_ID, workDate: req.data.workDate })
   // ...
 })
 ```
 
-**Probleme:**
+**Problems:**
 
-- ❌ Query-Logik dupliziert über mehrere Handler
-- ❌ Keine Typsicherheit (Strings statt Types)
-- ❌ Schwer testbar (direkter DB-Zugriff)
-- ❌ Inkonsistente Fehlerbehandlung
-- ❌ Kein zentrales Logging
+- ❌ Query logic duplicated across handlers
+- ❌ No type safety (strings instead of types)
+- ❌ Hard to test (direct DB access)
+- ❌ Inconsistent error handling
+- ❌ No central logging
 
-## Lösung: Repository Pattern
+## Solution: Repository Pattern
 
-### Repository-Struktur
+### Repository Structure
 
 ```typescript
 import { Transaction } from '@sap/cds'
@@ -127,39 +127,39 @@ export class TimeEntryRepository {
 }
 ```
 
-## Vorteile
+## Benefits
 
-### 1. Typsicherheit
+### 1. Type Safety
 
 ```typescript
-// Mit Repository: Vollständige TypeScript-Unterstützung
+// With a repository: full TypeScript support
 const entry: TimeEntry = await repo.findById(tx, entryId)
-entry.durationHoursNet // ✅ Typsicher
+entry.durationHoursNet // ✅ Type-safe
 
-// Ohne Repository: Nur `any`
+// Without a repository: just `any`
 const entry = await SELECT.from('TimeEntries').where({ ID: entryId })
-entry.durationHoursNet // ⚠️ Keine Type-Checks
+entry.durationHoursNet // ⚠️ No type checks
 ```
 
-### 2. Wiederverwendbare Queries
+### 2. Reusable Queries
 
 ```typescript
-// Business-spezifische Query-Methoden
+// Business-specific query methods
 async existsByUserAndDate(tx, userId, workDate): Promise<boolean>
 async getMonthlyEntries(tx, userId, year, month): Promise<TimeEntry[]>
 async getEntriesWithOvertime(tx, userId): Promise<TimeEntry[]>
 ```
 
-### 3. Zentrales Logging
+### 3. Central Logging
 
 ```typescript
-// Alle Queries werden strukturiert geloggt
+// Every query is logged in a structured way
 logger.repositoryQuery('TimeEntry', 'Finding by ID', { id })
 logger.repositoryResult('TimeEntry', 'Found entry', { id })
 logger.repositoryNotFound('TimeEntry', 'Not found', { id })
 ```
 
-### 4. Einfaches Testing
+### 4. Easy Testing
 
 ```typescript
 describe('CreateTimeEntryCommand', () => {
@@ -176,9 +176,9 @@ describe('CreateTimeEntryCommand', () => {
 });
 ```
 
-## Implementierung in CAPture Time
+## Implementation in CAPture Time
 
-### Repository-Hierarchie
+### Repository Hierarchy
 
 ```
 srv/track-service/handler/repositories/
@@ -191,7 +191,7 @@ srv/track-service/handler/repositories/
 └── index.ts  # Barrel Export
 ```
 
-### Nutzung in Commands
+### Usage in Commands
 
 ```typescript
 export class CreateTimeEntryCommand {
@@ -202,21 +202,21 @@ export class CreateTimeEntryCommand {
   ) {}
 
   async execute(tx: Transaction, data: TimeEntryInput): Promise<TimeEntry> {
-    // Repository für Validierung
+    // Repository for validation
     const exists = await this.repo.existsByUserAndDate(tx, data.user_ID, data.workDate)
 
     if (exists) {
       throw new ConflictError('Entry already exists')
     }
 
-    // User-Repository für zusätzliche Daten
+    // User repository for additional data
     const user = await this.userRepo.findById(tx, data.user_ID)
     const expectedHours = user.expectedDailyHoursDec
 
-    // Berechnung...
+    // Calculation...
     const entry = this.factory.create(data, expectedHours)
 
-    // Repository für Persistierung
+    // Repository for persistence
     return await this.repo.create(tx, entry)
   }
 }
@@ -240,21 +240,21 @@ class ServiceContainer {
 
 ## Best Practices
 
-### 1. Business-spezifische Methoden
+### 1. Business-Specific Methods
 
-Statt generischer CRUD:
+Instead of generic CRUD:
 
 ```typescript
-// ❌ Zu generisch
+// ❌ Too generic
 async findAll(): Promise<TimeEntry[]>
 
-// ✅ Business-spezifisch
+// ✅ Business-specific
 async getEntriesForUserInRange(userId, start, end): Promise<TimeEntry[]>
 async getEntriesRequiringApproval(userId): Promise<TimeEntry[]>
 async getMonthlyEntries(userId, year, month): Promise<TimeEntry[]>
 ```
 
-### 2. Konsistentes Error Handling
+### 2. Consistent Error Handling
 
 ```typescript
 async findById(tx: Transaction, id: string): Promise<TimeEntry> {
@@ -267,13 +267,13 @@ async findById(tx: Transaction, id: string): Promise<TimeEntry> {
   return entry;
 }
 
-// Oder: Nullable Return
+// Or: nullable return
 async findById(tx: Transaction, id: string): Promise<TimeEntry | null> {
   return await tx.read(this.entries).where({ ID: id }).one() || null;
 }
 ```
 
-### 3. Strukturiertes Logging
+### 3. Structured Logging
 
 ```typescript
 async create(tx: Transaction, entry: TimeEntry): Promise<TimeEntry> {
@@ -293,20 +293,20 @@ async create(tx: Transaction, entry: TimeEntry): Promise<TimeEntry> {
 ### 4. Transaction-Handling
 
 ```typescript
-// ✅ Transaction wird übergeben
+// ✅ The transaction is passed in
 async create(tx: Transaction, entry: TimeEntry): Promise<TimeEntry> {
   return await tx.create(this.entries).entries(entry);
 }
 
-// ❌ Kein globaler CDS-Aufruf
+// ❌ No global CDS call
 async create(entry: TimeEntry): Promise<TimeEntry> {
-  return await INSERT.into(this.entries).entries(entry); // ⚠️ Keine TX!
+  return await INSERT.into(this.entries).entries(entry); // ⚠️ No TX!
 }
 ```
 
-## Erweiterte Patterns
+## Advanced Patterns
 
-### Query Builder für komplexe Queries
+### Query Builder for Complex Queries
 
 ```typescript
 class TimeEntryQueryBuilder {
@@ -341,7 +341,7 @@ class TimeEntryQueryBuilder {
   }
 }
 
-// Nutzung
+// Usage
 const entries = await new TimeEntryQueryBuilder(entities.TimeEntries, tx)
   .forUser(userId)
   .inDateRange('2025-01-01', '2025-01-31')
@@ -349,59 +349,59 @@ const entries = await new TimeEntryQueryBuilder(entities.TimeEntries, tx)
   .execute()
 ```
 
-## Alternativen
+## Alternatives
 
-### Option 1: Direkter CDS-Zugriff
+### Option 1: Direct CDS Access
 
-❌ Keine Wiederverwendung, keine Typsicherheit
+❌ No reuse, no type safety
 
 ### Option 2: Generic Data Service
 
-⚠️ Zu abstrakt, verliert Business-Kontext
+⚠️ Too abstract, loses business context
 
-### Option 3: Repository Pattern (gewählt)
+### Option 3: Repository Pattern (chosen)
 
-✅ Balance zwischen Abstraktion und Pragmatismus
+✅ A balance between abstraction and pragmatism
 
 ## Trade-offs
 
-**Vorteile:**
+**Pros:**
 
-- ✅ Typsicherheit durch TypeScript
-- ✅ Wiederverwendbare Queries
-- ✅ Zentrale Logging-Strategie
-- ✅ Einfaches Testing (Mocking)
-- ✅ Klare Verantwortlichkeiten
+- ✅ Type safety through TypeScript
+- ✅ Reusable queries
+- ✅ A central logging strategy
+- ✅ Easy testing (mocking)
+- ✅ Clear responsibilities
 
-**Nachteile:**
+**Cons:**
 
-- ⚠️ Mehr Code (7 Repositories in CAPture Time)
-- ⚠️ Indirektion zwischen Command und DB
-- ⚠️ Zusätzliche Abstraktionsschicht
+- ⚠️ More code (7 repositories in CAPture Time)
+- ⚠️ Indirection between command and DB
+- ⚠️ An extra abstraction layer
 
-## Wann Repository Pattern nutzen?
+## When to Use the Repository Pattern
 
-**✅ Nutzen wenn:**
+**✅ Use it when:**
 
-- Mehrere Commands auf gleiche Entitäten zugreifen
-- Komplexe Queries wiederverwendet werden
-- Unit-Tests für Business-Logik wichtig sind
-- TypeScript-Typsicherheit gewünscht ist
+- Several commands access the same entities
+- Complex queries are reused
+- Unit tests for business logic matter
+- You want TypeScript type safety
 
-**❌ Nicht nutzen wenn:**
+**❌ Skip it when:**
 
-- Nur einfache CRUD-Operationen
-- Kleine Anwendung (< 5 Entitäten)
-- Keine Business-Logik außerhalb von Handlern
+- There are only simple CRUD operations
+- The application is small (< 5 entities)
+- There is no business logic outside the handlers
 
-## Fazit
+## Conclusion
 
-Das Repository Pattern ist ein zentraler Baustein für wartbare CAP-Anwendungen. Es ermöglicht **Clean Architecture** durch klare Trennung von Business-Logik und Datenzugriff.
+The Repository Pattern is a central building block for maintainable CAP applications. It enables **Clean Architecture** by clearly separating business logic from data access.
 
-In Kombination mit dem [Command Pattern](/notes/command-pattern-cap) entsteht eine hochgradig testbare und wartbare Architektur.
+Combined with the [Command Pattern](/notes/command-pattern-cap), it results in a highly testable and maintainable architecture.
 
-## Siehe auch
+## See Also
 
-- [Command Pattern](/notes/command-pattern-cap) für Business-Logik
-- [Dependency Injection](/notes/dependency-injection-cap) für DI Container
-- [ADR 0007: Repository Pattern](https://github.com/nimble-123/cap-fiori-timetracking/blob/main/docs/ADR/0007-repository-pattern-datenzugriff.md) im Original-Projekt
+- [Command Pattern](/notes/command-pattern-cap) for business logic
+- [Dependency Injection](/notes/dependency-injection-cap) for the DI container
+- [ADR 0007: Repository Pattern](https://github.com/nimble-123/cap-fiori-timetracking/blob/main/docs/ADR/0007-repository-pattern-datenzugriff.md) in the original project
