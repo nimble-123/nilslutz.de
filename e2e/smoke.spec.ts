@@ -4,13 +4,13 @@ const staticRoutes = ['/', '/about', '/contact', '/tools', '/work', '/notes', '/
 
 test.describe('static routes', () => {
   for (const route of staticRoutes) {
-    test(`GET ${route} responds 200 and renders navbar + footer`, async ({ page }) => {
+    test(`GET ${route} responds 200 and renders sidebar + footer`, async ({ page }) => {
       const response = await page.goto(route)
       expect(response?.status()).toBe(200)
-      // Navbar logo (a link labelled "Nils Lutz")
+      // Sidebar name (a link labelled "Nils Lutz")
       await expect(page.getByRole('link', { name: 'Nils Lutz' }).first()).toBeVisible()
-      // Footer present
-      await expect(page.locator('footer')).toBeVisible()
+      // Contact footer present (sidebar on desktop, below content on mobile)
+      await expect(page.locator('footer:visible').first()).toBeVisible()
     })
   }
 })

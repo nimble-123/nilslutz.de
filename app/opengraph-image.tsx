@@ -15,21 +15,21 @@ export default function OpengraphImage() {
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: '80px',
-        background: '#f7f8fa',
-        color: '#0b1220',
+        background: '#ffffff',
+        color: '#0f0f10',
         fontFamily: 'sans-serif',
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
         <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: '-0.02em' }}>Nils Lutz</div>
-        <div style={{ fontSize: 40, color: '#5b6474' }}>SAP Solution Architect &amp; Lead Developer</div>
+        <div style={{ fontSize: 40, color: '#575b57' }}>SAP Solution Architect &amp; Lead Developer</div>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
         <div style={{ fontSize: 34, lineHeight: 1.35, maxWidth: 980 }}>
           Clean Core target architectures, development standards and Side-by-Side Extensions on SAP BTP.
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: 28, color: '#1e63ff' }}>
-          <div style={{ width: 48, height: 6, background: '#1e63ff', borderRadius: 3 }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: 28, color: '#166534' }}>
+          <div style={{ width: 48, height: 6, background: '#166534', borderRadius: 3 }} />
           nilslutz.de
         </div>
       </div>

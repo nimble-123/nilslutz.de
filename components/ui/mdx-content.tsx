@@ -4,6 +4,14 @@ import remarkGfm from 'remark-gfm'
 import { createHighlighter } from 'shiki'
 import { customLanguages } from '@/lib/shiki-config'
 
+// The page title is the only <h1>; headings inside MDX move one level down.
+const components = {
+  h1: (props: React.ComponentProps<'h2'>) => <h2 {...props} />,
+  h2: (props: React.ComponentProps<'h3'>) => <h3 {...props} />,
+  h3: (props: React.ComponentProps<'h4'>) => <h4 {...props} />,
+  h4: (props: React.ComponentProps<'h5'>) => <h5 {...props} />,
+}
+
 interface MDXContentProps {
   source: string
 }
@@ -12,6 +20,7 @@ export async function MDXContent({ source }: MDXContentProps) {
   return (
     <MDXRemote
       source={source}
+      components={components}
       options={{
         mdxOptions: {
           remarkPlugins: [remarkGfm],

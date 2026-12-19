@@ -1,12 +1,12 @@
-import { Navbar } from '@/components/ui/navbar'
-import { Footer } from '@/components/ui/footer'
-import { Hero } from '@/components/specialized/hero'
-import { Services } from '@/components/specialized/services'
-import { FeaturedWork } from '@/components/specialized/featured-work'
-import { TechStack } from '@/components/specialized/tech-stack'
-import { OpenSource } from '@/components/specialized/open-source'
-import { getCaseStudies } from '@/lib/content'
+import Link from 'next/link'
 import { Metadata } from 'next'
+import { profile } from '@/content/profile'
+import { getCaseStudies, getNotes } from '@/lib/content'
+import { PageMain } from '@/components/ui/page-main'
+import { SectionHeading } from '@/components/ui/section-heading'
+import { WorkTable } from '@/components/specialized/work-table'
+import { OpenSourceGrid } from '@/components/specialized/open-source-grid'
+import { NotesList } from '@/components/specialized/notes-list'
 
 export const metadata: Metadata = {
   title: { absolute: 'Nils Lutz - SAP Solution Architect & Lead Developer' },
@@ -21,20 +21,35 @@ export const metadata: Metadata = {
 }
 
 export default async function Page() {
-  const allCaseStudies = await getCaseStudies()
-  const featured = allCaseStudies.filter((cs) => cs.featured).slice(0, 3)
+  const [caseStudies, notes] = await Promise.all([getCaseStudies(), getNotes()])
 
   return (
-    <>
-      <Navbar />
-      <main className="container mx-auto flex-1 px-4">
-        <Hero />
-        <Services />
-        <FeaturedWork caseStudies={featured} />
-        <OpenSource />
-        <TechStack />
-      </main>
-      <Footer />
-    </>
+    <PageMain>
+      <h1 className="sr-only">
+        {profile.name}, {profile.role}
+      </h1>
+      <p className="text-[17px] leading-relaxed lg:hidden">{profile.statement}</p>
+
+      <section id="work">
+        <SectionHeading title="Work" meta="Year · Project · Role · Stack" />
+        <WorkTable items={caseStudies.slice(0, 8)} />
+        <Link href="/work" className="text-primary mt-4 inline-block text-sm hover:underline">
+          All {caseStudies.length} case studies →
+        </Link>
+      </section>
+
+      <section id="open-source">
+        <SectionHeading title="Open source" />
+        <OpenSourceGrid />
+      </section>
+
+      <section id="writing">
+        <SectionHeading title="Writing" />
+        <NotesList items={notes.slice(0, 4)} />
+        <Link href="/notes" className="text-primary mt-4 inline-block text-sm hover:underline">
+          All articles →
+        </Link>
+      </section>
+    </PageMain>
   )
 }
