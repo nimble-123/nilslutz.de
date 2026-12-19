@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { getCaseStudies, getCaseStudyBySlug, getNotes, getNoteBySlug } from '@/lib/content'
+import { getCaseStudies, getCaseStudyBySlug, getNotes, getNoteBySlug, periodEndYear } from '@/lib/content'
 
 describe('getCaseStudies', () => {
   it('returns a non-empty list with the expected shape', async () => {
@@ -21,6 +21,26 @@ describe('getCaseStudies', () => {
     if (firstNonFeatured === -1) return // all featured, nothing to assert
     const afterFirstNonFeatured = studies.slice(firstNonFeatured)
     expect(afterFirstNonFeatured.every((s) => !s.featured)).toBe(true)
+  })
+
+  it('sorts by most recent period within the featured and non-featured groups', async () => {
+    const studies = await getCaseStudies()
+    for (const group of [studies.filter((s) => s.featured), studies.filter((s) => !s.featured)]) {
+      const years = group.map((s) => periodEndYear(s.period))
+      expect(years).toEqual([...years].sort((a, b) => b - a))
+    }
+  })
+})
+
+describe('periodEndYear', () => {
+  it('returns the last year of a period', () => {
+    expect(periodEndYear('2018-2020')).toBe(2020)
+    expect(periodEndYear('2026')).toBe(2026)
+  })
+
+  it('returns 0 when there is no year', () => {
+    expect(periodEndYear(undefined)).toBe(0)
+    expect(periodEndYear('ongoing')).toBe(0)
   })
 })
 

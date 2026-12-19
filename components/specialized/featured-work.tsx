@@ -20,7 +20,7 @@ export function FeaturedWork({ caseStudies }: { caseStudies: CaseStudy[] }) {
       <div className="mb-12 flex items-end justify-between">
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Featured Case Studies</h2>
-          <p className="text-muted-foreground mt-2">Selected projects delivering measurable value.</p>
+          <p className="text-muted-foreground mt-2">Recent work on architecture, standards and tooling.</p>
         </div>
         <Link
           href="/work"

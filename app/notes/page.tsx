@@ -41,7 +41,7 @@ export default async function NotesPage() {
                   </Link>
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">{note.summary}</p>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   {note.tags &&
                     note.tags.map((tag) => (
                       <span key={tag} className="text-primary bg-primary/10 rounded px-2 py-0.5 text-xs font-medium">

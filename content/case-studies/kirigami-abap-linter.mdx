@@ -1,0 +1,39 @@
+---
+title: 'kirigami: ABAP & CDS Linter'
+summary: 'A fast linter for ABAP and the CDS family, written in Rust, with abaplint-compatible rules and profiles. Runs in the terminal, VS Code, GitHub Actions, SARIF code scanning and as an MCP server for AI agents.'
+tags: ['Open Source', 'Tooling', 'ABAP', 'CDS', 'Rust']
+period: '2026'
+role: 'Creator & Maintainer'
+stack: ['Rust', 'Language Server', 'GitHub Actions', 'SARIF', 'MCP']
+featured: true
+metrics: ['517k lines checked in ~0.7 s', 'abaplint-compatible rules', 'CLI, VS Code, CI and MCP']
+links: { github: 'https://github.com/nimble-123/kirigami' }
+---
+
+# Problem
+
+Development standards only work when they are checked automatically. For ABAP and CDS, that check usually happens late:
+in a code review, in ATC on the server, or not at all. Local tooling is either slow, tied to one IDE, or stops at the
+first syntax error.
+
+# Solution
+
+kirigami is a linter for ABAP and the CDS family (DDLS, DDLX, DCL, BDEF, SRVD), written in Rust.
+
+- **Fast**: a public corpus of 4,933 files and about 517,000 lines runs through all rules in roughly 0.7 seconds,
+  process start-up included. Lexing, parsing and rules run in parallel per file.
+- **Familiar rules**: rule IDs, options and messages follow abaplint, and the profiles follow abaplint-clean-code.
+  `kirigami import` turns an existing `abaplint.json` into a `kirigami.toml`.
+- **A full syntax tree**: a lossless, error-tolerant parser gives every rule the whole tree. A file with a syntax error
+  is still checked, and the error becomes a finding with its exact position.
+- **Safe fixes**: `kirigami fix` is idempotent, and `kirigami fix --diff` shows what would change first.
+- **Wherever code is written**: the terminal, VS Code through a language server, a GitHub Action with annotations,
+  SARIF for code scanning, and an MCP server so AI agents check code against the same rules as CI.
+
+# Result
+
+The same rule set runs on the developer's machine, in the pull request and in the agent's loop. Standards stop being a
+document and become a check that takes less than a second.
+
+kirigami is the sibling of [origami](/work/origami-abap-formatter): origami folds code into shape, kirigami cuts out
+the trouble spots.

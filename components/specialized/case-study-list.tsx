@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { CaseStudy } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
-const filters = ['All', 'Architecture', 'CAP', 'RAP', 'Fiori', 'Integration', 'Tooling']
+const filters = ['All', 'Open Source', 'Architecture', 'CAP', 'RAP', 'Fiori', 'Integration', 'Tooling']
 
 export function CaseStudyList({ items }: { items: CaseStudy[] }) {
   const [filter, setFilter] = useState('All')

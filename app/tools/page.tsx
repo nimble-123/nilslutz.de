@@ -3,9 +3,66 @@
 import { Navbar } from '@/components/ui/navbar'
 import { Footer } from '@/components/ui/footer'
 import { motion } from 'framer-motion'
-import { Laptop, Code2, Package, Cloud, Rocket, Server, Boxes } from 'lucide-react'
+import { Laptop, Code2, Package, Cloud, Rocket, Server, Boxes, Hammer, Bot } from 'lucide-react'
 
 const categories = [
+  {
+    title: 'Built by me',
+    icon: Hammer,
+    items: [
+      {
+        name: 'kirigami',
+        description: 'Linter for ABAP and CDS with abaplint rules. CLI, VS Code, GitHub Action, SARIF and MCP (Rust)',
+        emoji: '✂️',
+      },
+      {
+        name: 'origami',
+        description: 'Formatter for ABAP and CDS that changes layout only and explains every line break (Rust)',
+        emoji: '📐',
+      },
+      {
+        name: 'Takt',
+        description: 'Native menu bar time tracker, local-first, books straight into Azure DevOps (Swift)',
+        emoji: '⏱️',
+      },
+      {
+        name: 'skills-hub',
+        description: 'One library for the skills, agents, commands and rules of every AI coding tool (Rust)',
+        emoji: '🗂️',
+      },
+      {
+        name: 'macos-hud',
+        description: 'Terminal heads-up display for system load, Git workspaces, package updates and AI usage (Rust)',
+        emoji: '📟',
+      },
+      {
+        name: 'dotfiles',
+        description: 'One command from a fresh Mac to my desk, managed with chezmoi',
+        emoji: '🧰',
+      },
+    ],
+  },
+  {
+    title: 'AI-assisted Development',
+    icon: Bot,
+    items: [
+      {
+        name: 'Claude Code',
+        description: 'Agentic coding in the terminal and the IDE',
+        emoji: '🤖',
+      },
+      {
+        name: 'Codex',
+        description: 'OpenAI coding agent, for the terminal and the cloud',
+        emoji: '🧠',
+      },
+      {
+        name: 'MCP servers',
+        description: 'kirigami ships one, so agents check ABAP against the same rules as CI',
+        emoji: '🔌',
+      },
+    ],
+  },
   {
     title: 'Hardware',
     icon: Laptop,
@@ -60,6 +117,11 @@ const categories = [
         name: 'Starship Prompt',
         description: 'Custom config with Git status, Node version & time display',
         emoji: '🚀',
+      },
+      {
+        name: 'chezmoi',
+        description: 'Dotfiles manager: one command from a fresh Mac to a working setup',
+        emoji: '🏠',
       },
       {
         name: 'Git + GitHub CLI',
@@ -250,8 +312,8 @@ export default function UsesPage() {
           <div className="space-y-4 text-center">
             <h1 className="text-4xl font-bold tracking-tight">What I Use</h1>
             <p className="text-muted-foreground mx-auto max-w-2xl text-xl">
-              Hardware, software, and tools for SAP BTP development. Optimized for Clean Core, CAP, and Side-by-Side
-              Extensions.
+              Hardware, software, and tools for SAP BTP development, including the ones I build myself. Optimized for
+              Clean Core, CAP, and Side-by-Side Extensions.
             </p>
           </div>
 

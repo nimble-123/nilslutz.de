@@ -2,6 +2,7 @@
 
 import { Navbar } from '@/components/ui/navbar'
 import { Footer } from '@/components/ui/footer'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 
 // Note: Metadata export doesn't work with 'use client', use layout.tsx or page metadata wrapper
@@ -10,7 +11,7 @@ import { motion } from 'framer-motion'
 // Timeline data
 const experience = [
   {
-    role: 'Lead Software Engineer',
+    role: 'SAP Solution Architect & Lead Developer',
     company: 'Netze BW GmbH',
     period: 'Dec 2024 - Present',
     description:
@@ -79,7 +80,7 @@ export default function AboutPage() {
             <div className="prose dark:prose-invert prose-p:text-muted-foreground prose-strong:text-foreground max-w-none text-lg leading-relaxed">
               <p>
                 I design and build Side-by-Side Extensions with <strong>CAP</strong>, <strong>RAP</strong>, and{' '}
-                <strong>Fiori</strong> on SAP BTP. My primary focus is on <strong>Clean Core</strong> compliance,
+                <strong>Fiori</strong> on SAP BTP. My primary focus is on <strong>Clean Core compliance</strong>,
                 event-driven architectures, and distinct &quot;Separation of Concerns&quot;. Increasingly, my work has
                 shifted from building individual solutions to shaping the <strong>target architecture</strong> and the{' '}
                 <strong>development standards</strong> the whole SAP landscape is built on.
@@ -92,6 +93,13 @@ export default function AboutPage() {
                 maintainable, and deliver measurable value. I advocate for modern development practices not just because
                 they are trendy, but because they significantly reduce the Total Cost of Ownership (TCO) and enable
                 sustainable innovation.
+              </p>
+
+              <p>
+                Outside of work I build open-source tooling for the same goal:{' '}
+                <Link href="/work/kirigami-abap-linter">kirigami</Link> and{' '}
+                <Link href="/work/origami-abap-formatter">origami</Link> bring fast linting and formatting to ABAP and
+                CDS, so standards are checked by machines instead of in code reviews.
               </p>
             </div>
           </section>

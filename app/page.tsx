@@ -4,11 +4,12 @@ import { Hero } from '@/components/specialized/hero'
 import { Services } from '@/components/specialized/services'
 import { FeaturedWork } from '@/components/specialized/featured-work'
 import { TechStack } from '@/components/specialized/tech-stack'
+import { OpenSource } from '@/components/specialized/open-source'
 import { getCaseStudies } from '@/lib/content'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Home',
+  title: { absolute: 'Nils Lutz - SAP Solution Architect & Lead Developer' },
   description:
     'SAP Solution Architect & Lead Developer specializing in Clean Core, Side-by-Side Extensions with CAP, RAP, and Fiori on SAP BTP. Portfolio and case studies.',
   openGraph: {
@@ -30,6 +31,7 @@ export default async function Page() {
         <Hero />
         <Services />
         <FeaturedWork caseStudies={featured} />
+        <OpenSource />
         <TechStack />
       </main>
       <Footer />

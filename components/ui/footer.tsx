@@ -9,7 +9,7 @@ export function Footer() {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold tracking-tight">{profile.name}</h3>
             <p className="text-muted-foreground max-w-sm text-sm">
-              {profile.role}. Building clean, maintainable, and robust enterprise solutions.
+              {profile.role}. Shaping Clean Core target architectures and the development standards they run on.
             </p>
           </div>
 

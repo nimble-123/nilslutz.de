@@ -30,6 +30,12 @@ export type Note = {
 
 const contentDirectory = path.join(process.cwd(), 'content')
 
+/** Last four-digit year in a period string ('2018-2020' -> 2020); 0 when none. */
+export function periodEndYear(period: string | undefined): number {
+  const years = String(period ?? '').match(/\d{4}/g)
+  return years ? Number(years[years.length - 1]) : 0
+}
+
 export async function getCaseStudies(): Promise<CaseStudy[]> {
   const dir = path.join(contentDirectory, 'case-studies')
   if (!fs.existsSync(dir)) return []
@@ -58,9 +64,11 @@ export async function getCaseStudies(): Promise<CaseStudy[]> {
       } as CaseStudy
     })
 
-  // Sort by featured first, then maybe date if available? Or just reliable order.
-  // Let's sort featured first.
-  return posts.sort((a, b) => (a.featured === b.featured ? 0 : a.featured ? -1 : 1))
+  // Featured first, then most recent (by the last year in `period`, e.g. '2024-2025' -> 2025).
+  return posts.sort((a, b) => {
+    if (Boolean(a.featured) !== Boolean(b.featured)) return a.featured ? -1 : 1
+    return periodEndYear(b.period) - periodEndYear(a.period)
+  })
 }
 
 export async function getCaseStudyBySlug(slug: string): Promise<CaseStudy | null> {

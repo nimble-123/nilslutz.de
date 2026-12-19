@@ -1,0 +1,32 @@
+---
+title: 'Takt: Menu Bar Time Tracker'
+summary: 'A native, local-first macOS time tracker with parallel timers, a working-time record under German labour law and direct Azure DevOps booking.'
+tags: ['Open Source', 'Tooling', 'Swift', 'macOS']
+period: '2026'
+role: 'Creator & Maintainer'
+stack: ['Swift 6', 'SwiftUI', 'AppKit', 'GRDB', 'SQLite', 'Azure DevOps']
+featured: false
+metrics: ['Timer running in under two seconds', 'No cloud, no backend', 'Books straight into Azure DevOps']
+links: { github: 'https://github.com/nimble-123/takt' }
+---
+
+# Problem
+
+Time tracking usually happens after the fact and from memory, because starting, switching and booking cost too many
+clicks. The result is inaccurate data and double entry into the project tool.
+
+# Solution
+
+Takt lives in the macOS menu bar and makes tracking as casual as glancing at a clock.
+
+- **Zero friction**: the goal is a running timer in under two seconds, without touching the mouse.
+- **Local-first and private**: no cloud and no backend. Entries stay in a SQLite file on the Mac.
+- **Honest time**: pauses, idle time and parallel work are recorded explicitly instead of being smoothed over.
+- **Native**: Swift 6, SwiftUI and AppKit, light on resources.
+- **No double entry**: tracked time becomes analytics and Azure DevOps bookings without re-typing it, including a
+  working-time record under German labour law with flextime, overtime and vacation accounts.
+
+# Status
+
+Takt is pre-release. Entra ID sign-in, the Outlook calendar and signed, notarized builds with automatic updates are
+still open.

@@ -50,21 +50,12 @@ export const metadata: Metadata = {
     title: 'Nils Lutz - SAP Solution Architect & Lead Developer',
     description:
       'SAP Solution Architect specializing in Clean Core architecture, Side-by-Side Extensions with CAP, RAP, and Fiori on SAP BTP.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Nils Lutz - SAP Solution Architect',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Nils Lutz - SAP Solution Architect',
     description:
       'SAP Solution Architect specializing in Clean Core architecture, Side-by-Side Extensions with CAP, RAP, and Fiori.',
-    images: ['/og-image.png'],
   },
   robots: {
     index: true,

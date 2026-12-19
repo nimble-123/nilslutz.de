@@ -112,6 +112,17 @@
   --gradient-end: #0f1730;
 }
 
+/* Tailwind 4 defaults borders to currentColor; use the theme token instead. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border);
+  }
+}
+
 @layer utilities {
   .glass {
     @apply border border-white/20 shadow-xl backdrop-blur-xl dark:border-white/5;
