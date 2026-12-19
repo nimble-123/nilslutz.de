@@ -23,19 +23,25 @@ const experience = [
   {
     role: 'Senior Software Engineer',
     company: 'BTC - Business Technology Consulting AG',
-    period: 'Jun 2020 - Aug 2023',
+    period: 'Apr 2023 - Jul 2023',
+    description: 'Solution architecture and development for SAP Fiori projects on S/4HANA and BTP.',
+  },
+  {
+    role: 'Software Engineer',
+    company: 'BTC - Business Technology Consulting AG',
+    period: 'Jun 2020 - Apr 2023',
     description:
       'Technical consulting and solution architecture for SAP Fiori projects. Development of Cloud and On-Premise apps (S/4HANA, BTP). Fiori Launchpad configuration and SAP Gateway integration.',
   },
   {
-    role: 'Team Lead Backend Development',
+    role: 'SAP Developer & Team Lead Backend',
     company: 'ZEIT GmbH & Co. KG',
     period: 'Apr 2016 - Jan 2020',
     description:
       'Coordinating ABAP development. Training and support for SAP UI5 frontend development. System administration for SAP Dev systems in the cloud (AWS).',
   },
   {
-    role: 'IT Consultant (Freelance)',
+    role: 'SAP Consultant (Freelance)',
     company: 'Freelancer',
     period: 'Mar 2015 - Mar 2016',
     description: 'Consulting and software development in the SAP environment for the energy sector.',
