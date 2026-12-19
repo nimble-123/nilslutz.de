@@ -7,7 +7,7 @@ Guidance for AI assistants (and humans) working in this repository.
 `nilslutz.de` is the personal portfolio & blog of Nils Lutz (SAP Solution Architect).
 It is a statically-generated marketing/content site: case studies and notes are
 authored as MDX files ("Content as Code") and rendered through the Next.js App Router.
-Deployed on Vercel. Design language is "Nordic Clean".
+Deployed on Vercel. Design language is a quiet two-column "index": a profile sidebar next to content laid out as tables, Inter Tight + JetBrains Mono, green as the only accent.
 
 ## Tech Stack
 
@@ -53,7 +53,7 @@ npm run deploy         # vercel --prod
 
 ```
 app/                       # Next.js App Router routes
-  layout.tsx               # Root layout: fonts, ThemeProvider, global metadata, particle bg
+  layout.tsx               # Root layout: fonts, ThemeProvider, global metadata, sidebar shell
   page.tsx                 # Home page
   globals.css              # Tailwind import + @theme tokens + light/dark CSS variables
   robots.ts, sitemap.ts    # SEO route handlers
@@ -64,10 +64,11 @@ app/                       # Next.js App Router routes
   notes/page.tsx           # Notes (blog) index
   notes/[slug]/page.tsx    # Note detail (generateStaticParams + generateMetadata)
 components/
-  ui/                      # Reusable, generic components (navbar, footer, mdx-content, theme, effects)
-  specialized/             # Domain-specific, non-reusable sections (hero, services, tech-stack, case-study-list, featured-work)
+  ui/                      # Reusable, generic components (sidebar, page-main, section-heading, mdx-content, theme, effects)
+  specialized/             # Domain-specific sections (work-table, case-study-list, open-source-grid, notes-list)
 content/
-  profile.ts               # Site owner profile data (name, role, bio, socials, CTAs)
+  profile.ts               # Site owner profile data (name, role, statement, socials)
+  open-source.ts           # Open-source projects shown on home and counted in the sidebar
   case-studies/*.mdx       # Case study content
   notes/*.mdx              # Blog/note content
 lib/
