@@ -6,10 +6,10 @@ import { SectionHeading } from '@/components/ui/section-heading'
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Get in touch for SAP BTP architecture consulting, Clean Core strategies, or Side-by-Side Extension development. Available for enterprise projects and technical consulting.',
+    'Get in touch for SAP S/4HANA and BTP architecture consulting, Clean Core strategies, or Side-by-Side Extension development. Available for enterprise projects and technical consulting.',
   openGraph: {
     title: 'Contact - Nils Lutz',
-    description: 'Interested in robust SAP BTP architectures or Clean Core strategies? Get in touch.',
+    description: 'Interested in robust SAP S/4HANA and BTP architectures or Clean Core strategies? Get in touch.',
     url: 'https://nilslutz.de/contact',
   },
 }
@@ -32,7 +32,7 @@ export default function ContactPage() {
       <header className="flex max-w-2xl flex-col gap-3">
         <h1 className="text-[34px] leading-tight font-semibold tracking-tight">Contact</h1>
         <p className="text-muted-foreground text-lg leading-relaxed">
-          Interested in robust SAP BTP architectures or Clean Core strategies? Write me a line.
+          Interested in robust SAP S/4HANA and BTP architectures or Clean Core strategies? Write me a line.
         </p>
         <p className="text-[15px]">
           <span className="bg-primary mr-2 inline-block h-2 w-2 rounded-full align-middle" aria-hidden="true" />

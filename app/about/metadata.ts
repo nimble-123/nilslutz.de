@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'SAP Solution Architect with 10+ years of experience in enterprise software development. Specializing in Clean Core architecture, event-driven systems, and SAP BTP development. Community engagement with 249+ SAP Community badges.',
+    'SAP Solution Architect with 12 years of SAP experience. Specializing in Clean Core architecture, event-driven systems, and development on SAP S/4HANA and SAP BTP.',
   openGraph: {
     title: 'About - Nils Lutz',
     description: 'SAP Solution Architect specializing in Clean Core architecture, CAP, RAP, and Fiori development.',
