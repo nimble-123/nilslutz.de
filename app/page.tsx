@@ -11,7 +11,7 @@ import { NotesList } from '@/components/specialized/notes-list'
 export const metadata: Metadata = {
   title: { absolute: 'Nils Lutz - SAP Solution Architect & Lead Developer' },
   description:
-    'SAP Solution Architect & Lead Developer specializing in Clean Core, extensions with RAP, CAP, and Fiori on SAP S/4HANA and SAP BTP. Portfolio and case studies.',
+    'SAP Solution Architect & Lead Developer specializing in Clean Core, extensions with RAP, CAP, and Fiori on SAP S/4HANA and SAP BTP. API-first by design, agent-first in delivery.',
   openGraph: {
     title: 'Nils Lutz - SAP Solution Architect & Lead Developer',
     description:

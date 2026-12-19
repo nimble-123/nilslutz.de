@@ -12,7 +12,7 @@ const experience = [
     company: 'Netze BW GmbH',
     period: 'Dec 2024 - Present',
     description:
-      'Shaping the target architecture and development standards (Clean Core, API-first, event-driven integration) for the SAP landscape. Leading the Clean Core initiative and contributing to cross-team architecture governance.',
+      'Shaping the target architecture and development standards (Clean Core, API-first, event-driven integration) for the SAP landscape. Leading the Clean Core initiative and contributing to cross-team architecture governance. Building the ABAP AI Factory, an inner-source dark factory framework for agent-driven ABAP development, shipped as a Claude Code plugin.',
   },
   {
     role: 'Senior Software Engineer',
@@ -68,7 +68,11 @@ const education = [
 const principles = [
   {
     name: 'Clean Core',
-    text: 'Standard and custom code stay apart. Extensions run side by side on BTP or through released APIs.',
+    text: 'Standard and custom code stay apart. Extensions use released APIs, on stack with RAP on S/4HANA or side by side on BTP.',
+  },
+  {
+    name: 'Agent-first delivery',
+    text: 'AI agents write most of the code. Codebases, tests and evals are shaped so that quality holds anyway.',
   },
   {
     name: 'Docs as code',
@@ -99,9 +103,15 @@ export default function AboutPage() {
       <section className="flex max-w-[720px] flex-col gap-4 text-[16px] leading-relaxed">
         <h1 className="text-[34px] leading-tight font-semibold tracking-tight">About</h1>
         <p>
-          I have worked with SAP for more than ten years, from ABAP and UI5 to CAP, RAP and SAP BTP. Today I spend less
-          time building single applications and more time on the decisions around them: the target architecture, the
-          Clean Core rules, and the development standards a whole landscape is built on.
+          I have worked with SAP for twelve years, from ABAP and UI5 to CAP, RAP and SAP BTP. Today I spend less time
+          building single applications and more time on the decisions around them: the target architecture, the Clean
+          Core rules, and the development standards a whole landscape is built on.
+        </p>
+        <p>
+          How the code gets written has changed. I build with AI agents, and at Netze BW I built the ABAP AI Factory, an
+          inner-source dark factory framework for agent-driven ABAP development. What used to be developer experience is
+          now about agents: codebases, tests and evals have to be shaped so that quality holds when agents write the
+          code. Writing code matters less, checking it matters more.
         </p>
         <p>
           I prefer pragmatic answers to fashionable ones. Software in large companies has to be robust and maintainable

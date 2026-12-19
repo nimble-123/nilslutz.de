@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: '%s | Nils Lutz',
   },
   description:
-    'SAP Solution Architect specializing in Clean Core architecture, extensions with RAP, CAP, and Fiori on SAP S/4HANA and SAP BTP. Expert in event-driven architectures and enterprise integration patterns.',
+    'SAP Solution Architect specializing in Clean Core architecture, extensions with RAP, CAP, and Fiori on SAP S/4HANA and SAP BTP. API-first by design, agent-first in delivery.',
   keywords: [
     'SAP BTP',
     'SAP CAP',
