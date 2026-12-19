@@ -6,35 +6,35 @@ period: '2023-2024'
 role: 'Solution Architect & Dev Lead'
 stack: ['CAP (Node.js)', 'SAP HANA Cloud', 'Fiori Elements', 'Event Mesh']
 featured: true
-metrics: ['&lt; 200ms API Latency', 'Global Rollout (20+ countries)', '-40% TCO']
+metrics: ['< 200ms API Latency', 'Global Rollout (20+ countries)', '-40% TCO']
 ---
 
 # Problem
 
 ## Business Challenge
 
-Ein globaler Automotive-Zulieferer benötigte ein **Supplier Self-Service Portal** für 850+ Lieferanten weltweit. Lieferanten sollten Bestellungen einsehen, Lieferscheine hochladen und Qualitätszertifikate verwalten können - ohne VPN-Zugriff auf das interne SAP S/4HANA System.
+A global automotive supplier needed a **supplier self-service portal** for 850+ suppliers worldwide. Suppliers should be able to view purchase orders, upload delivery notes and manage quality certificates, without VPN access to the internal SAP S/4HANA system.
 
 ## Technical Pain Points
 
-- **Security Risk**: Direkter Internet-Zugriff auf S/4HANA nicht akzeptabel
-- **Performance**: Existierendes SAP Gateway mit 850+ Usern an Performance-Grenzen
-- **User Experience**: Legacy SAP GUI-Transaktionen nicht mobile-tauglich
-- **Scalability**: Black Friday-ähnliche Lastspitzen (Monatsende) führten zu System-Slowdowns
-- **Global Access**: Latenz-Probleme für Supplier in APAC-Region (800ms+)
+- **Security risk**: direct internet access to S/4HANA was not acceptable
+- **Performance**: the existing SAP Gateway hit its limits with 850+ users
+- **User experience**: legacy SAP GUI transactions were not usable on mobile
+- **Scalability**: Black-Friday-like load peaks at month end slowed the system down
+- **Global access**: latency problems for suppliers in APAC (800ms+)
 
 ## Business Impact
 
-- **Manuelle Prozesse**: 40% der Lieferscheine kamen per Fax/Email → manuelle Erfassung
-- **Verzögerungen**: Durchschnittlich 3 Tage vom Wareneingang bis zur Buchung
-- **Kosten**: 15 FTE für manuelle Datenerfassung und Supplier-Support
-- **Supplier Frustration**: NPS Score von 32 (poor) für Supplier-Interaktionen
+- **Manual processes**: 40% of delivery notes arrived by fax or email and were entered by hand
+- **Delays**: on average 3 days from goods receipt to posting
+- **Cost**: 15 FTE for manual data entry and supplier support
+- **Supplier frustration**: NPS of 32 (poor) for supplier interactions
 
 # Solution
 
 ## Strategic Architecture Decision
 
-Wir implementierten eine **Clean Core-konforme Side-by-Side Extension** auf SAP BTP anstatt einer direkten Gateway-Erweiterung.
+We built a **Clean Core compliant side-by-side extension** on SAP BTP instead of extending the Gateway directly.
 
 ### Architecture Overview
 
@@ -59,55 +59,55 @@ S/4HANA (On-Premise)
 ### CAP Backend (Node.js)
 
 - **Business Logic**: Supplier-specific validations, multi-language support
-- **Persistence**: SAP HANA Cloud für Supplier-spezifische Daten (Attachments, Comments)
-- **Integration**: Cloud Connector zu S/4HANA für Echtzeit-Bestelldaten
-- **Security**: SAP IAS mit Role-Based Access Control pro Supplier
+- **Persistence**: SAP HANA Cloud for supplier-specific data (attachments, comments)
+- **Integration**: Cloud Connector to S/4HANA for real-time purchase order data
+- **Security**: SAP IAS with role-based access control per supplier
 
 ### Data Strategy
 
-- **Managed Associations**: Vereinfachte Datenmodellierung zwischen PO → Items → Attachments
-- **CQRS Pattern**: Read Model (Fiori List Report) optimiert, Write Operations asynchron
-- **Delta Replication**: Nur geänderte Bestellungen via Change Pointers
-- **Attachment Service**: `@cap-js/attachments` mit Malware Scanning
+- **Managed associations**: simpler data modeling between PO → items → attachments
+- **CQRS pattern**: optimized read model (Fiori List Report), asynchronous write operations
+- **Delta replication**: only changed purchase orders, via change pointers
+- **Attachment service**: `@cap-js/attachments` with malware scanning
 
 ### Frontend (Fiori Elements)
 
-- **OData V4**: Moderne Fiori Elements (List Report / Object Page)
-- **Mobile-First**: Responsive Design für Supplier-Zugriff via Smartphone
-- **Offline-Fähig**: Progressive Web App für schlechte Netzwerkverbindungen
+- **OData V4**: modern Fiori Elements (List Report / Object Page)
+- **Mobile-first**: responsive design for supplier access via smartphone
+- **Offline-capable**: progressive web app for poor network connections
 
 ## Implementation Highlights
 
-### Performance Optimierung
+### Performance Optimization
 
-- **CDN**: CloudFlare für statische Assets (Europa + APAC)
-- **Caching**: Redis für häufig abgerufene Master-Daten
-- **Pagination**: Virtual Scrolling für große Bestelllisten
-- **Lazy Loading**: On-Demand Laden von Attachments
+- **CDN**: Cloudflare for static assets (Europe + APAC)
+- **Caching**: Redis for frequently requested master data
+- **Pagination**: virtual scrolling for long purchase order lists
+- **Lazy loading**: attachments loaded on demand
 
 ### Security Layers
 
 1. **Cloud Foundry Application Router**: First line of defense
-2. **SAP IAS**: Multi-Tenant Identity Provider mit MFA
-3. **Cloud Connector**: Reverse Invoke für On-Premise Access
-4. **Principal Propagation**: End-to-End User Context zu S/4HANA
+2. **SAP IAS**: multi-tenant identity provider with MFA
+3. **Cloud Connector**: reverse invoke for on-premise access
+4. **Principal propagation**: end-to-end user context to S/4HANA
 
 # Result
 
 ## Business Outcomes
 
-- **40% TCO Reduktion**: Von 15 FTE auf 9 FTE für Supplier Support
-- **NPS Score: 32 → 68**: Supplier-Zufriedenheit mehr als verdoppelt
-- **Prozessgeschwindigkeit**: Lieferschein-Buchung von 3 Tagen auf &lt; 4 Stunden
-- **Global Rollout**: Erfolgreich in 20+ Ländern (EU, Americas, APAC) ausgerollt
-- **ROI**: Break-Even nach 14 Monaten
+- **40% TCO reduction**: from 15 FTE to 9 FTE for supplier support
+- **NPS: 32 → 68**: supplier satisfaction more than doubled
+- **Process speed**: delivery note posting down from 3 days to &lt; 4 hours
+- **Global rollout**: live in 20+ countries (EU, Americas, APAC)
+- **ROI**: break-even after 14 months
 
 ## Technical Achievements
 
-- **&lt; 200ms API Latency**: Selbst für APAC-Supplier dank CDN + HANA Cloud
-- **99.95% Uptime**: Keine ungeplanten Ausfälle in 18 Monaten Produktivbetrieb
-- **Auto-Scaling**: Automatische Skalierung von 2 → 8 Instanzen bei Lastspitzen
-- **Zero Modifications**: Kein einziger Custom-Code im S/4HANA Core
+- **&lt; 200ms API latency**: even for APAC suppliers, thanks to CDN + HANA Cloud
+- **99.95% uptime**: no unplanned outages in 18 months of production
+- **Auto-scaling**: from 2 to 8 instances during load peaks
+- **Zero modifications**: not a single line of custom code in the S/4HANA core
 
 ## Quantifiable Impact
 
@@ -124,37 +124,37 @@ S/4HANA (On-Premise)
 
 ### Clean Core Compliance
 
-- **Zero Modifications** im S/4HANA System
-- **Released APIs Only**: Ausschließlich Nutzung freigegebener BAPIs und CDS Views
-- **Independent Lifecycle**: Portal-Updates ohne S/4HANA Downtime
-- **Cloud-Ready**: Vorbereitung für zukünftigen S/4HANA Cloud Transition
+- **Zero modifications** in the S/4HANA system
+- **Released APIs only**: only released BAPIs and CDS views are used
+- **Independent lifecycle**: portal updates without S/4HANA downtime
+- **Cloud-ready**: prepared for a future move to S/4HANA Cloud
 
 ### Scalability & Performance
 
-- **Independent Scaling**: Portal skaliert unabhängig vom ERP
-- **Database Offloading**: Supplier-Queries belasten nicht mehr S/4HANA-Datenbank
-- **Event-Driven Sync**: Asynchrone Master-Data-Replikation via Event Mesh
+- **Independent scaling**: the portal scales independently of the ERP
+- **Database offloading**: supplier queries no longer load the S/4HANA database
+- **Event-driven sync**: asynchronous master data replication via Event Mesh
 
 ### User Experience
 
-- **Mobile-First**: 60% der Supplier nutzen Portal via Smartphone
-- **Self-Service**: 80% Reduktion bei Supplier-Support-Tickets
-- **Real-Time**: Live-Status von Bestellungen ohne Backend-Overhead
+- **Mobile-first**: 60% of suppliers use the portal on a smartphone
+- **Self-service**: 80% fewer supplier support tickets
+- **Real-time**: live purchase order status without backend overhead
 
 ## Key Learnings
 
-### Clean Core ist Business-Case
+### Clean Core Is a Business Case
 
-Die Investition in Side-by-Side statt Gateway-Erweiterung zahlt sich aus: Wartungskosten -50%, Update-Fähigkeit erhalten, Cloud Transition vorbereitet.
+Investing in side-by-side instead of a Gateway extension pays off: maintenance cost -50%, upgradability preserved, cloud transition prepared.
 
-### CQRS für Performance
+### CQRS for Performance
 
-Trennung von Read/Write-Operationen war kritisch: Heavy Fiori List Reports dürfen nicht Write-Performance beeinträchtigen.
+Separating reads and writes was critical: heavy Fiori List Reports must not hurt write performance.
 
-### Change Management unterschätzt
+### Change Management Was Underestimated
 
-Technische Lösung war in 4 Monaten fertig, Supplier-Onboarding (Training, Communication) dauerte weitere 6 Monate.
+The technical solution was done in 4 months; supplier onboarding (training, communication) took another 6.
 
 ---
 
-_Diese Case Study zeigt, wie Side-by-Side Extensions auf SAP BTP echten Business Value liefern: 40% TCO-Reduktion, verdoppelte User-Zufriedenheit und Cloud-Ready Architecture für die Zukunft._
+_This case study shows how side-by-side extensions on SAP BTP deliver real business value: 40% lower TCO, doubled user satisfaction and a cloud-ready architecture for the future._

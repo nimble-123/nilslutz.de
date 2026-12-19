@@ -1,9 +1,7 @@
-import { Navbar } from '@/components/ui/navbar'
-import { Footer } from '@/components/ui/footer'
-import { AvailabilityBadge } from '@/components/ui/availability-badge'
 import { profile } from '@/content/profile'
-import { Mail, Linkedin, Github } from 'lucide-react'
 import { Metadata } from 'next'
+import { PageMain } from '@/components/ui/page-main'
+import { SectionHeading } from '@/components/ui/section-heading'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -16,57 +14,50 @@ export const metadata: Metadata = {
   },
 }
 
+const channels = [
+  { label: 'Email', value: profile.socials.email, href: `mailto:${profile.socials.email}`, note: 'The fastest way' },
+  {
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/nlsltz',
+    href: profile.socials.linkedin,
+    note: 'Connect professionally',
+  },
+  { label: 'GitHub', value: 'github.com/nimble-123', href: profile.socials.github, note: 'Code and open source' },
+  { label: 'SAP Community', value: 'community.sap.com', href: profile.socials.community, note: 'Posts and activity' },
+]
+
 export default function ContactPage() {
   return (
-    <>
-      <Navbar />
-      <main className="container mx-auto flex-1 px-4 py-12 md:py-20">
-        <div className="mx-auto max-w-2xl space-y-12 text-center">
-          <h1 className="text-4xl font-bold tracking-tight">Get in Touch</h1>
-          <p className="text-muted-foreground text-xl">
-            Interested in robust SAP BTP architectures or Clean Core strategies?
-          </p>
+    <PageMain>
+      <header className="flex max-w-2xl flex-col gap-3">
+        <h1 className="text-[34px] leading-tight font-semibold tracking-tight">Contact</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed">
+          Interested in robust SAP BTP architectures or Clean Core strategies? Write me a line.
+        </p>
+        <p className="text-[15px]">
+          <span className="bg-primary mr-2 inline-block h-2 w-2 rounded-full align-middle" aria-hidden="true" />
+          Open for in-house and consulting work on BTP and architecture.
+        </p>
+      </header>
 
-          <div className="glass-card rounded-xl p-8 text-center">
-            <h2 className="mb-4 text-lg font-semibold">Current Availability</h2>
-            <AvailabilityBadge />
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            <a
-              href={`mailto:${profile.socials.email}`}
-              className="glass-card group flex flex-col items-center rounded-xl p-6 transition-transform hover:scale-[1.02]"
-            >
-              <Mail className="text-primary mb-4 h-8 w-8 transition-transform group-hover:scale-110" />
-              <span className="font-semibold">Email</span>
-              <span className="text-muted-foreground text-sm">Send me a message</span>
-            </a>
-
-            <a
-              href={profile.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-card group flex flex-col items-center rounded-xl p-6 transition-transform hover:scale-[1.02]"
-            >
-              <Linkedin className="mb-4 h-8 w-8 text-[#0077b5] transition-transform group-hover:scale-110" />
-              <span className="font-semibold">LinkedIn</span>
-              <span className="text-muted-foreground text-sm">Connect professionally</span>
-            </a>
-
-            <a
-              href={profile.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-card group flex flex-col items-center rounded-xl p-6 transition-transform hover:scale-[1.02]"
-            >
-              <Github className="text-foreground mb-4 h-8 w-8 transition-transform group-hover:scale-110" />
-              <span className="font-semibold">GitHub</span>
-              <span className="text-muted-foreground text-sm">Check my code</span>
-            </a>
-          </div>
-        </div>
-      </main>
-      <Footer />
-    </>
+      <section>
+        <SectionHeading title="Channels" />
+        <ul>
+          {channels.map((c) => (
+            <li key={c.label}>
+              <a
+                href={c.href}
+                {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                className="group border-border grid grid-cols-1 items-baseline gap-x-4 gap-y-1 border-b py-3.5 text-[15px] sm:grid-cols-[140px_minmax(0,1fr)_minmax(0,1fr)]"
+              >
+                <span className="text-muted-foreground font-mono text-[13px]">{c.label}</span>
+                <span className="group-hover:text-primary font-medium transition-colors">{c.value}</span>
+                <span className="text-muted-foreground hidden sm:block">{c.note}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </PageMain>
   )
 }

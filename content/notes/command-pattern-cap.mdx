@@ -1,43 +1,43 @@
 ---
 title: 'Command Pattern in SAP CAP'
-summary: 'Kapslung von Business-Operationen als wiederverwendbare, testbare Klassen im SAP Cloud Application Programming Model.'
+summary: 'Encapsulating business operations as reusable, testable classes in the SAP Cloud Application Programming Model.'
 tags: ['Design Pattern', 'CAP', 'Clean Architecture', 'TypeScript']
 date: '2025-12-17'
 ---
 
 # Command Pattern in SAP CAP
 
-Das **Command Pattern** ist ein Verhaltensmuster, das Anfragen als eigenständige Objekte kapselt. In SAP CAP-Anwendungen ermöglicht es eine klare Trennung zwischen Request-Handling (Handler) und Business-Logik (Commands).
+The **Command Pattern** is a behavioral pattern that encapsulates requests as standalone objects. In SAP CAP applications it gives a clear separation between request handling (handlers) and business logic (commands).
 
 ## Problem
 
-In klassischen CAP-Services wird Business-Logik oft direkt in Event-Handlern implementiert:
+In classic CAP services, business logic often lives directly in event handlers:
 
 ```typescript
 service.before('CREATE', 'TimeEntries', async (req) => {
-  // Validierung
+  // Validation
   if (!req.data.startTime) throw new Error('...');
 
-  // Berechnung
+  // Calculation
   const duration = calculateDuration(req.data);
 
-  // Datenzugriff
+  // Data access
   const existing = await SELECT.from(TimeEntries)...
 
-  // Mehr Logik...
+  // More logic...
 });
 ```
 
-**Probleme:**
+**Problems:**
 
-- Handler werden schnell unübersichtlich (100+ Zeilen)
-- Business-Logik ist schwer testbar (benötigt CAP-Runtime)
-- Keine Wiederverwendung zwischen verschiedenen Event-Typen
-- Schwierige Dependency-Auflösung
+- Handlers quickly become hard to follow (100+ lines)
+- Business logic is hard to test (needs the CAP runtime)
+- No reuse between event types
+- Dependencies are hard to resolve
 
-## Lösung: Command Pattern
+## Solution: Command Pattern
 
-Commands kapseln eine Business-Operation mit allen ihren Dependencies:
+A command encapsulates one business operation with all its dependencies:
 
 ```typescript
 export class CreateTimeEntryCommand {
@@ -49,16 +49,16 @@ export class CreateTimeEntryCommand {
   ) {}
 
   async execute(tx: Transaction, data: TimeEntryInput): Promise<TimeEntry> {
-    // 1. Validierung
+    // 1. Validation
     await this.validator.validateCreate(tx, data)
 
-    // 2. Business-Logik
+    // 2. Business logic
     const timeValues = this.timeCalc.calculate(data)
 
-    // 3. Objekterzeugung
+    // 3. Object creation
     const entry = this.factory.create(data, timeValues)
 
-    // 4. Persistierung
+    // 4. Persistence
     return await this.repo.create(tx, entry)
   }
 }
@@ -73,11 +73,11 @@ service.on('CREATE', 'TimeEntries', async (req) => {
 })
 ```
 
-## Vorteile
+## Benefits
 
-### 1. Testbarkeit
+### 1. Testability
 
-Commands sind reine TypeScript-Klassen ohne CAP-Abhängigkeiten:
+Commands are plain TypeScript classes without CAP dependencies:
 
 ```typescript
 describe('CreateTimeEntryCommand', () => {
@@ -92,9 +92,9 @@ describe('CreateTimeEntryCommand', () => {
 });
 ```
 
-### 2. Wiederverwendung
+### 2. Reuse
 
-Derselbe Command kann von verschiedenen Stellen aufgerufen werden:
+The same command can be called from different places:
 
 ```typescript
 // HTTP Request Handler
@@ -110,9 +110,9 @@ service.on('generateMonthly', async (req) => {
 })
 ```
 
-### 3. Explizite Dependencies
+### 3. Explicit Dependencies
 
-Alle Abhängigkeiten sind im Konstruktor sichtbar:
+Every dependency is visible in the constructor:
 
 ```typescript
 constructor(
@@ -125,16 +125,16 @@ constructor(
 
 ### 4. Single Responsibility
 
-Jeder Command hat **eine** klar definierte Aufgabe:
+Each command has **one** clearly defined job:
 
-- `CreateTimeEntryCommand` → Neuen Eintrag erstellen
-- `UpdateTimeEntryCommand` → Bestehenden Eintrag aktualisieren
-- `GenerateMonthlyCommand` → Monatseinträge generieren
-- `GetMonthlyBalanceCommand` → Monatssaldo abfragen
+- `CreateTimeEntryCommand` → create a new entry
+- `UpdateTimeEntryCommand` → update an existing entry
+- `GenerateMonthlyCommand` → generate a month of entries
+- `GetMonthlyBalanceCommand` → query the monthly balance
 
-## Implementierung in CAPture Time
+## Implementation in CAPture Time
 
-### Command-Struktur
+### Command Structure
 
 ```
 srv/track-service/handler/commands/
@@ -155,7 +155,7 @@ srv/track-service/handler/commands/
 
 ### ServiceContainer Integration
 
-Commands werden zentral im ServiceContainer registriert:
+Commands are registered centrally in the ServiceContainer:
 
 ```typescript
 class ServiceContainer {
@@ -170,13 +170,13 @@ class ServiceContainer {
   }
 }
 
-// Initialisierung
+// Initialization
 container.registerCommand('createTimeEntry', new CreateTimeEntryCommand(repo, validator, timeCalc, factory))
 ```
 
 ## Best Practices
 
-### 1. Konsistentes Interface
+### 1. A Consistent Interface
 
 ```typescript
 interface Command<TInput, TOutput> {
@@ -184,7 +184,7 @@ interface Command<TInput, TOutput> {
 }
 ```
 
-### 2. Strukturiertes Logging
+### 2. Structured Logging
 
 ```typescript
 async execute(tx: Transaction, data: TimeEntryInput): Promise<TimeEntry> {
@@ -201,11 +201,11 @@ async execute(tx: Transaction, data: TimeEntryInput): Promise<TimeEntry> {
 }
 ```
 
-### 3. Fehlerbehandlung
+### 3. Error Handling
 
 ```typescript
 async execute(tx: Transaction, data: TimeEntryInput): Promise<TimeEntry> {
-  // Validierungsfehler → 400 Bad Request
+  // Validation error → 400 Bad Request
   await this.validator.validateCreate(tx, data);
 
   // Business Rule Violation → 409 Conflict
@@ -213,7 +213,7 @@ async execute(tx: Transaction, data: TimeEntryInput): Promise<TimeEntry> {
     throw new ConflictError('Entry already exists for this date');
   }
 
-  // Technischer Fehler → 500 Internal Server Error
+  // Technical error → 500 Internal Server Error
   try {
     return await this.repo.create(tx, entry);
   } catch (error) {
@@ -222,43 +222,43 @@ async execute(tx: Transaction, data: TimeEntryInput): Promise<TimeEntry> {
 }
 ```
 
-## Alternativen
+## Alternatives
 
-### Option 1: Inline Handler-Logik
+### Option 1: Inline Handler Logic
 
-❌ Keine Wiederverwendung, schwer testbar
+❌ No reuse, hard to test
 
-### Option 2: Service-Methoden
+### Option 2: Service Methods
 
-⚠️ Besser, aber weniger explizite Dependencies
+⚠️ Better, but less explicit dependencies
 
-### Option 3: Command Pattern (gewählt)
+### Option 3: Command Pattern (chosen)
 
-✅ Maximale Testbarkeit, klare Verantwortlichkeiten
+✅ Maximum testability, clear responsibilities
 
 ## Trade-offs
 
-**Vorteile:**
+**Pros:**
 
-- ✅ Hervorragende Testbarkeit
-- ✅ Klare Verantwortlichkeiten (SRP)
-- ✅ Wiederverwendbare Business-Logik
-- ✅ Explizite Dependencies
+- ✅ Excellent testability
+- ✅ Clear responsibilities (SRP)
+- ✅ Reusable business logic
+- ✅ Explicit dependencies
 
-**Nachteile:**
+**Cons:**
 
-- ⚠️ Mehr Klassen (11 Commands in CAPture Time)
-- ⚠️ Initialer Setup-Aufwand (ServiceContainer)
-- ⚠️ Indirektion (Handler → Command)
+- ⚠️ More classes (11 commands in CAPture Time)
+- ⚠️ Initial setup effort (ServiceContainer)
+- ⚠️ Indirection (handler → command)
 
-## Fazit
+## Conclusion
 
-Das Command Pattern ist ideal für komplexe CAP-Anwendungen mit mehreren Business-Operationen. Es ermöglicht **Clean Architecture** durch klare Trennung von Infrastructure (Handler) und Business Logic (Commands).
+The Command Pattern is ideal for complex CAP applications with several business operations. It enables **Clean Architecture** by clearly separating infrastructure (handlers) from business logic (commands).
 
-Für einfache CRUD-Services mit wenig Logik kann der Overhead unnötig sein. Aber sobald Validierung, Berechnungen und komplexe Workflows hinzukommen, zahlt sich das Pattern aus.
+For simple CRUD services with little logic the overhead may not be worth it. But as soon as validation, calculations and complex workflows come in, the pattern pays off.
 
-## Siehe auch
+## See Also
 
-- [Repository Pattern](/notes/repository-pattern-cap) für Datenzugriff
-- [Dependency Injection](/notes/dependency-injection-cap) für Container-Pattern
-- [ADR 0002: Command Pattern](https://github.com/nimble-123/cap-fiori-timetracking/blob/main/docs/ADR/0002-command-pattern-business-logik.md) im Original-Projekt
+- [Repository Pattern](/notes/repository-pattern-cap) for data access
+- [Dependency Injection](/notes/dependency-injection-cap) for the container pattern
+- [ADR 0002: Command Pattern](https://github.com/nimble-123/cap-fiori-timetracking/blob/main/docs/ADR/0002-command-pattern-business-logik.md) in the original project

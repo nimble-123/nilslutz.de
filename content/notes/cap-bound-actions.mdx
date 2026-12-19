@@ -1,26 +1,26 @@
 ---
 title: 'CAP Bound Actions: Patterns & Pitfalls'
-summary: 'Bound Actions in CAP sind mächtig, aber man muss den Context (`this`) verstehen. Ein Deep-Dive in Implementation Patterns.'
+summary: 'Bound actions in CAP are powerful, but you have to understand their context (`this`). A deep dive into implementation patterns.'
 date: '2024-05-10'
 tags: ['CAP', 'Node.js', 'Code']
 ---
 
-# Bound Actions definiert
+# Bound Actions Defined
 
-Im Gegensatz zu Unbound Actions, sind Bound Actions an eine Entitäts-Instanz gebunden.
-Beispiel: `Order(ID='123')/approve`.
+Unlike unbound actions, bound actions are tied to an entity instance.
+Example: `Order(ID='123')/approve`.
 
 ## Pattern: `this` extraction
 
-Wenn man in Node.js den Handler schreibt, ist `req.subject` oft der Key.
+When you write the handler in Node.js, `req.subject` often holds the key.
 
 ```javascript
 this.on('approve', 'Orders', async (req) => {
-  const { ID } = req.params[0] // Manchmal tricky
+  const { ID } = req.params[0] // Sometimes tricky
   // do something
 })
 ```
 
 ## Best Practice
 
-Nicht zu viel Logik in den Handler packen. Lieber in eine Service-Function auslagern, die testbar ist.
+Don't put too much logic into the handler. Move it into a service function that you can test.

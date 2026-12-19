@@ -1,49 +1,49 @@
 ---
-title: 'Dependency Injection in SAP CAP mit ServiceContainer'
-summary: 'Typsichere Dependency Injection für Clean Architecture in SAP CAP-Anwendungen ohne externe DI-Frameworks.'
+title: 'Dependency Injection in SAP CAP with a ServiceContainer'
+summary: 'Type-safe dependency injection for Clean Architecture in SAP CAP applications, without external DI frameworks.'
 tags: ['Design Pattern', 'CAP', 'TypeScript', 'Clean Architecture', 'DI']
 date: '2025-12-17'
 ---
 
-# Dependency Injection mit ServiceContainer Pattern
+# Dependency Injection with the ServiceContainer Pattern
 
-**Dependency Injection (DI)** ist ein fundamentales Prinzip für testbare und wartbare Software. Der **ServiceContainer** ist ein lightweight DI-Pattern speziell für SAP CAP-Anwendungen.
+**Dependency injection (DI)** is a fundamental principle for testable, maintainable software. The **ServiceContainer** is a lightweight DI pattern made for SAP CAP applications.
 
 ## Problem
 
-Direkte Instanziierung führt zu tight coupling:
+Direct instantiation leads to tight coupling:
 
 ```typescript
-// ❌ Anti-Pattern: Direkte Dependencies
+// ❌ Anti-pattern: direct dependencies
 export class CreateTimeEntryCommand {
   private repo = new TimeEntryRepository() // Hard-coded!
   private validator = new TimeEntryValidator() // Hard-coded!
   private timeCalc = new TimeCalculationService() // Hard-coded!
 
   async execute(data: TimeEntryInput) {
-    // Command ist fest an konkrete Implementierungen gebunden
+    // The command is tied to concrete implementations
   }
 }
 
-// Testing ist schwierig
+// Testing is hard
 test('CreateTimeEntryCommand', () => {
   const command = new CreateTimeEntryCommand()
-  // ⚠️ Kann nicht mocken - verwendet echte DB!
+  // ⚠️ Can't mock: it uses the real DB!
 })
 ```
 
-**Probleme:**
+**Problems:**
 
-- ❌ Tight Coupling (feste Abhängigkeiten)
-- ❌ Schwer testbar (keine Mocks möglich)
-- ❌ Keine zentrale Konfiguration
-- ❌ Zirkul�re Dependencies möglich
+- ❌ Tight coupling (fixed dependencies)
+- ❌ Hard to test (no mocks possible)
+- ❌ No central configuration
+- ❌ Circular dependencies possible
 
-## Lösung: ServiceContainer Pattern
+## Solution: ServiceContainer Pattern
 
-### Grundprinzip
+### Basic Principle
 
-Der ServiceContainer verwaltet alle Dependencies zentral:
+The ServiceContainer manages all dependencies centrally:
 
 ```typescript
 export class ServiceContainer {
@@ -54,7 +54,7 @@ export class ServiceContainer {
   private commands = new Map<string, any>()
   private factories = new Map<string, any>()
 
-  // Typ-sichere Getter
+  // Type-safe getters
   getRepository<T>(name: string): T {
     if (!this.repos.has(name)) {
       throw new Error(`Repository '${name}' not found`)
@@ -69,11 +69,11 @@ export class ServiceContainer {
     return this.commands.get(name) as T
   }
 
-  // Ähnlich für andere Kategorien...
+  // Same for the other categories...
 }
 ```
 
-### Initialisierung
+### Initialization
 
 ```typescript
 class ServiceContainer {
@@ -116,16 +116,16 @@ class ServiceContainer {
 }
 ```
 
-### Nutzung in CAP Service
+### Usage in a CAP Service
 
 ```typescript
 export default async function trackService(service: Service) {
   const entities = service.entities
 
-  // Container initialisieren
+  // Initialize the container
   const container = new ServiceContainer().build(entities)
 
-  // Commands aus Container holen
+  // Get commands from the container
   service.on('CREATE', 'TimeEntries', async (req) => {
     const command = container.getCommand<CreateTimeEntryCommand>('createTimeEntry')
     return await command.execute(req, req.data)
@@ -138,12 +138,12 @@ export default async function trackService(service: Service) {
 }
 ```
 
-## Vorteile
+## Benefits
 
 ### 1. Loose Coupling
 
 ```typescript
-// Command kennt nur Interfaces, nicht Implementierungen
+// The command only knows interfaces, not implementations
 export class CreateTimeEntryCommand {
   constructor(
     private repo: TimeEntryRepository, // Injected
@@ -152,7 +152,7 @@ export class CreateTimeEntryCommand {
   ) {}
 }
 
-// Einfacher Austausch von Implementierungen
+// Implementations are easy to swap
 container.commands.set(
   'createTimeEntry',
   new CreateTimeEntryCommand(
@@ -163,7 +163,7 @@ container.commands.set(
 )
 ```
 
-### 2. Einfaches Testing
+### 2. Easy Testing
 
 ```typescript
 describe('CreateTimeEntryCommand', () => {
@@ -171,7 +171,7 @@ describe('CreateTimeEntryCommand', () => {
   let mockRepo: jest.Mocked<TimeEntryRepository>
 
   beforeEach(() => {
-    // Mocks erstellen
+    // Create mocks
     mockRepo = {
       create: jest.fn(),
       existsByUserAndDate: jest.fn().mockResolvedValue(false),
@@ -181,7 +181,7 @@ describe('CreateTimeEntryCommand', () => {
     const mockService = { calculate: jest.fn() } as any
     const mockFactory = { create: jest.fn() } as any
 
-    // Command mit Mocks instanziieren
+    // Instantiate the command with mocks
     command = new CreateTimeEntryCommand(mockRepo, mockValidator, mockService, mockFactory)
   })
 
@@ -195,10 +195,10 @@ describe('CreateTimeEntryCommand', () => {
 ### 3. Single Point of Configuration
 
 ```typescript
-// Alle Dependencies an einer Stelle
+// All dependencies in one place
 class ServiceContainer {
   build(entities: any): ServiceContainer {
-    // 1. Infrastruktur (SQLite vs. HANA)
+    // 1. Infrastructure (SQLite vs. HANA)
     const dbType = process.env.DB_TYPE || 'sqlite'
     this.repos.set(
       'timeEntry',
@@ -217,10 +217,10 @@ class ServiceContainer {
 }
 ```
 
-### 4. Explizite Dependencies
+### 4. Explicit Dependencies
 
 ```typescript
-// Alle Abhängigkeiten im Konstruktor sichtbar
+// Every dependency visible in the constructor
 export class GenerateYearlyCommand {
   constructor(
     private repo: TimeEntryRepository, // Data Access
@@ -231,13 +231,13 @@ export class GenerateYearlyCommand {
     private factory: TimeEntryFactory // Object Creation
   ) {}
 
-  // Klar: 6 Dependencies benötigt
+  // Clear: 6 dependencies needed
 }
 ```
 
-## Implementierung in CAPture Time
+## Implementation in CAPture Time
 
-### 6 Dependency-Kategorien
+### 6 Dependency Categories
 
 ```typescript
 class ServiceContainer {
@@ -299,10 +299,10 @@ class ServiceContainer {
     └──────────────┘
 ```
 
-### Fluent API für Handler-Setup
+### Fluent API for Handler Setup
 
 ```typescript
-// HandlerSetup nutzt Container
+// HandlerSetup uses the container
 const setup = HandlerSetup.create(container, registry)
   .withTimeEntryHandlers()
   .withGenerationHandlers()
@@ -310,7 +310,7 @@ const setup = HandlerSetup.create(container, registry)
   .withStatusHandlers()
   .build()
 
-// Container wird an alle Handler weitergereicht
+// The container is passed on to every handler
 class TimeEntryHandlers {
   constructor(private container: ServiceContainer) {}
 
@@ -331,7 +331,7 @@ class ServiceContainer {
 
   getService<T>(name: string): T {
     if (name === 'customizing' && !this._customizingService) {
-      // Initialisiere nur bei Bedarf
+      // Initialize only when needed
       this._customizingService = new CustomizingService(this.getRepository('customizing'))
     }
     return this._customizingService as T
@@ -339,19 +339,19 @@ class ServiceContainer {
 }
 ```
 
-### 2. Typsichere Getter
+### 2. Type-Safe Getters
 
 ```typescript
-// ✅ Generics für Type Safety
+// ✅ Generics for type safety
 const repo = container.getRepository<TimeEntryRepository>('timeEntry');
-repo.findById(...); // ✅ TypeScript kennt alle Methoden
+repo.findById(...); // ✅ TypeScript knows every method
 
-// ❌ Ohne Generics
+// ❌ Without generics
 const repo = container.getRepository('timeEntry');
 repo.findById(...); // ⚠️ `any` Type
 ```
 
-### 3. Validierung beim Build
+### 3. Validation at Build Time
 
 ```typescript
 class ServiceContainer {
@@ -359,7 +359,7 @@ class ServiceContainer {
     this.buildRepositories(entities)
     this.buildCommands()
 
-    // Validiere, dass alle Dependencies verfügbar sind
+    // Validate that every dependency is available
     this.validate()
 
     return this
@@ -379,66 +379,66 @@ class ServiceContainer {
 ### 4. Scoped Instances
 
 ```typescript
-// Pro Request eine neue Command-Instanz
+// A new command instance per request
 service.on('CREATE', 'TimeEntries', async (req) => {
-  // Factory Pattern für scoped Dependencies
+  // Factory pattern for scoped dependencies
   const command = container.createCommand<CreateTimeEntryCommand>(
     'createTimeEntry',
-    { tx: req } // Request-spezifische Daten
+    { tx: req } // Request-specific data
   )
 
   return await command.execute(req.data)
 })
 ```
 
-## Alternativen
+## Alternatives
 
-### Option 1: Externe DI-Frameworks (InversifyJS, TSyringe)
+### Option 1: External DI Frameworks (InversifyJS, TSyringe)
 
-⚠️ Overhead, zusätzliche Lernkurve, mehr Dependencies
+⚠️ Overhead, extra learning curve, more dependencies
 
 ### Option 2: Factory Functions
 
-⚠️ Weniger typsicher, unübersichtlich bei vielen Dependencies
+⚠️ Less type-safe, hard to follow with many dependencies
 
-### Option 3: ServiceContainer (gewählt)
+### Option 3: ServiceContainer (chosen)
 
-✅ Lightweight, typsicher, CAP-optimiert
+✅ Lightweight, type-safe, tuned for CAP
 
 ## Trade-offs
 
-**Vorteile:**
+**Pros:**
 
-- ✅ Maximale Testbarkeit (Mocking einfach)
-- ✅ Loose Coupling (austauschbare Implementierungen)
-- ✅ Single Point of Configuration
-- ✅ Explizite Dependencies (keine Magie)
-- ✅ TypeScript-Integration
+- ✅ Maximum testability (easy mocking)
+- ✅ Loose coupling (swappable implementations)
+- ✅ Single point of configuration
+- ✅ Explicit dependencies (no magic)
+- ✅ TypeScript integration
 
-**Nachteile:**
+**Cons:**
 
-- ⚠️ Initialer Setup-Aufwand
-- ⚠️ Container muss manuell gepflegt werden
-- ⚠️ Kein Auto-Wiring wie bei großen Frameworks
+- ⚠️ Initial setup effort
+- ⚠️ The container has to be maintained by hand
+- ⚠️ No auto-wiring like in large frameworks
 
-## Wann ServiceContainer nutzen?
+## When to Use a ServiceContainer
 
-**✅ Nutzen wenn:**
+**✅ Use it when:**
 
-- Komplexe Business-Logik mit vielen Dependencies
-- Unit-Tests wichtig sind
-- Clean Architecture gewünscht ist
-- Mehrere Layer (Commands, Services, Repos)
+- Business logic is complex, with many dependencies
+- Unit tests matter
+- You want Clean Architecture
+- There are several layers (commands, services, repos)
 
-**❌ Nicht nutzen wenn:**
+**❌ Skip it when:**
 
-- Einfache CRUD-App ohne Business-Logik
-- Nur 1-2 Handler
-- Keine Tests geplant
+- It is a simple CRUD app without business logic
+- There are only 1-2 handlers
+- No tests are planned
 
-## Erweiterte Patterns
+## Advanced Patterns
 
-### Decorator Pattern für Caching
+### Decorator Pattern for Caching
 
 ```typescript
 class CachedTimeEntryRepository implements TimeEntryRepository {
@@ -459,23 +459,23 @@ class CachedTimeEntryRepository implements TimeEntryRepository {
   }
 }
 
-// Im Container
+// In the container
 container.repos.set('timeEntry', new CachedTimeEntryRepository(new TimeEntryRepository(entities)))
 ```
 
-## Fazit
+## Conclusion
 
-Der **ServiceContainer** ist das Herzstück einer Clean Architecture in SAP CAP. Er ermöglicht:
+The **ServiceContainer** is the heart of a Clean Architecture in SAP CAP. It enables:
 
-- **Testbare Business-Logik** durch Dependency Injection
-- **Lose Kopplung** zwischen Layern
-- **Explizite Dependencies** statt versteckter Abhängigkeiten
-- **Single Point of Configuration** für alle Services
+- **Testable business logic** through dependency injection
+- **Loose coupling** between layers
+- **Explicit dependencies** instead of hidden ones
+- **A single point of configuration** for all services
 
-In Kombination mit [Command Pattern](/notes/command-pattern-cap) und [Repository Pattern](/notes/repository-pattern-cap) entsteht eine hochgradig wartbare Architektur.
+Combined with the [Command Pattern](/notes/command-pattern-cap) and the [Repository Pattern](/notes/repository-pattern-cap), it results in a highly maintainable architecture.
 
-## Siehe auch
+## See Also
 
-- [Command Pattern](/notes/command-pattern-cap) für Business-Operationen
-- [Repository Pattern](/notes/repository-pattern-cap) für Datenzugriff
-- [ADR 0001: Clean Architecture](https://github.com/nimble-123/cap-fiori-timetracking/blob/main/docs/ADR/0001-clean-architecture-trackservice.md) im Original-Projekt
+- [Command Pattern](/notes/command-pattern-cap) for business operations
+- [Repository Pattern](/notes/repository-pattern-cap) for data access
+- [ADR 0001: Clean Architecture](https://github.com/nimble-123/cap-fiori-timetracking/blob/main/docs/ADR/0001-clean-architecture-trackservice.md) in the original project

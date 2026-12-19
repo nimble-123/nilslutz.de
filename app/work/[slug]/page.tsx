@@ -1,11 +1,11 @@
-import { Navbar } from '@/components/ui/navbar'
-import { Footer } from '@/components/ui/footer'
 import { getCaseStudyBySlug, getCaseStudies } from '@/lib/content'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Github, ExternalLink } from 'lucide-react'
 import { Metadata } from 'next'
 import { MDXContent } from '@/components/ui/mdx-content'
+import { PageMain } from '@/components/ui/page-main'
+import { proseClasses } from '@/components/ui/prose'
+import { cn } from '@/lib/utils'
 
 export async function generateStaticParams() {
   const posts = await getCaseStudies()
@@ -52,101 +52,108 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     notFound()
   }
 
+  const all = await getCaseStudies()
+  const index = all.findIndex((cs) => cs.slug === slug)
+  const previous = index > 0 ? all[index - 1] : undefined
+  const next = index >= 0 && index < all.length - 1 ? all[index + 1] : undefined
+
+  const meta = [
+    { label: 'Role', value: study.role },
+    { label: 'Period', value: study.period },
+    { label: 'Stack', value: study.stack.slice(0, 4).join(' · ') },
+  ]
+
   return (
-    <>
-      <Navbar />
-      <main className="container mx-auto flex-1 px-4 py-12 md:py-20">
-        <article className="mx-auto max-w-3xl">
-          {/* Header */}
-          <div className="mb-12 space-y-8 border-b pb-12">
-            <Link
-              href="/work"
-              className="text-muted-foreground hover:text-primary inline-flex items-center text-sm font-medium transition-colors"
-            >
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Case Studies
-            </Link>
+    <PageMain className="gap-12">
+      <article className="flex min-w-0 flex-col gap-12">
+        <header className="flex max-w-[720px] flex-col gap-3.5">
+          <Link href="/work" className="text-muted-foreground hover:text-primary font-mono text-xs transition-colors">
+            ← Work
+          </Link>
+          <h1 className="text-[34px] leading-tight font-semibold tracking-tight">{study.title}</h1>
+          <p className="text-muted-foreground text-lg leading-relaxed">{study.summary}</p>
+        </header>
 
-            <div className="space-y-4">
-              <div className="flex flex-wrap gap-2">
-                {study.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="bg-primary/10 text-primary inline-flex items-center rounded-full border border-transparent px-2.5 py-0.5 text-xs font-semibold"
-                  >
-                    {tag}
-                  </span>
-                ))}
+        <section aria-label="Project facts">
+          <dl className="border-t-foreground border-b-border grid grid-cols-2 border-t-2 border-b md:grid-cols-4">
+            {meta.map((item, i) => (
+              <div
+                key={item.label}
+                className={cn(
+                  'border-border flex flex-col gap-1 py-3.5 pr-4',
+                  i > 0 && 'md:border-l md:pl-4',
+                  i % 2 === 1 && 'border-l pl-4'
+                )}
+              >
+                <dt className="text-muted-foreground font-mono text-xs">{item.label}</dt>
+                <dd className="text-[15px]">{item.value}</dd>
               </div>
-              <h1 className="text-foreground text-4xl font-bold tracking-tight md:text-5xl">{study.title}</h1>
-              <p className="text-muted-foreground text-xl leading-relaxed">{study.summary}</p>
-            </div>
-
-            {/* Metadata Grid */}
-            <div className="grid grid-cols-2 gap-6 text-sm md:grid-cols-4">
-              <div>
-                <p className="text-foreground mb-1 font-semibold">Role</p>
-                <p className="text-muted-foreground">{study.role}</p>
-              </div>
-              <div>
-                <p className="text-foreground mb-1 font-semibold">Period</p>
-                <p className="text-muted-foreground">{study.period}</p>
-              </div>
-              <div className="col-span-2">
-                <p className="text-foreground mb-1 font-semibold">Tech Stack</p>
-                <p className="text-muted-foreground">{study.stack.join(', ')}</p>
-              </div>
-            </div>
-
-            {/* Links */}
-            {study.links && (
-              <div className="flex gap-4">
-                {study.links.github && (
+            ))}
+            <div className="border-border flex flex-col gap-1 border-l py-3.5 pl-4">
+              <dt className="text-muted-foreground font-mono text-xs">Source</dt>
+              <dd className="flex flex-wrap gap-x-3 text-[15px]">
+                {study.links?.github && (
                   <a
                     href={study.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary inline-flex items-center text-sm font-medium hover:underline"
+                    className="text-primary hover:underline"
                   >
-                    <Github className="mr-2 h-4 w-4" /> View Code
+                    GitHub ↗
                   </a>
                 )}
-                {study.links.demo && (
+                {study.links?.demo && (
                   <a
                     href={study.links.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-primary inline-flex items-center text-sm font-medium hover:underline"
+                    className="text-primary hover:underline"
                   >
-                    <ExternalLink className="mr-2 h-4 w-4" /> Live Demo
+                    Demo ↗
                   </a>
                 )}
-              </div>
-            )}
-          </div>
-
-          {/* Metrics */}
-          {study.metrics && study.metrics.length > 0 && (
-            <div className="bg-secondary/30 border-border/50 mb-12 rounded-lg border p-6">
-              <h3 className="text-foreground mb-4 font-semibold">Key Outcomes</h3>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {study.metrics.map((metric, idx) => (
-                  <div key={idx} className="flex items-start">
-                    <span className="bg-primary mt-2 mr-2 h-1.5 w-1.5 flex-shrink-0 rounded-full" />
-                    <span className="text-sm font-medium">{metric}</span>
-                  </div>
-                ))}
-              </div>
+                {!study.links?.github && !study.links?.demo && <span className="text-muted-foreground">Internal</span>}
+              </dd>
             </div>
-          )}
+          </dl>
 
-          {/* Content */}
-          <div className="prose prose-lg dark:prose-invert prose-headings:text-foreground prose-headings:font-bold prose-headings:tracking-tight prose-p:text-foreground prose-strong:text-foreground prose-li:text-foreground prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-code:text-foreground prose-pre:bg-secondary/50 prose-img:rounded-lg prose-table:border-collapse prose-table:w-full prose-th:border prose-th:border-border prose-th:bg-muted prose-th:p-2 prose-th:text-left prose-th:text-foreground prose-td:border prose-td:border-border prose-td:p-2 prose-td:text-foreground max-w-none">
-            <MDXContent source={study.content} />
-          </div>
-        </article>
-      </main>
-      <Footer />
-    </>
+          {study.metrics && study.metrics.length > 0 && (
+            <ul className="border-border grid grid-cols-1 border-b sm:grid-cols-2 md:grid-cols-3">
+              {study.metrics.map((metric) => (
+                <li key={metric} className="py-4 pr-4 text-lg font-medium tracking-tight">
+                  {metric}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <div className={proseClasses}>
+          <MDXContent source={study.content} />
+        </div>
+      </article>
+
+      {(previous || next) && (
+        <nav
+          aria-label="More case studies"
+          className="border-foreground flex justify-between gap-4 border-t-2 pt-4 text-[15px]"
+        >
+          {previous ? (
+            <Link href={`/work/${previous.slug}`} className="hover:text-primary flex flex-col gap-0.5">
+              <span className="text-muted-foreground font-mono text-xs">Previous</span>
+              {previous.title}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <Link href={`/work/${next.slug}`} className="hover:text-primary flex flex-col gap-0.5 text-right">
+              <span className="text-muted-foreground font-mono text-xs">Next</span>
+              {next.title}
+            </Link>
+          )}
+        </nav>
+      )}
+    </PageMain>
   )
 }

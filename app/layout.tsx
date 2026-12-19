@@ -1,18 +1,25 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter_Tight, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/ui/theme-provider'
-import { ParticleBackground } from '@/components/ui/particle-background'
 import { GlobalEffects } from '@/components/ui/global-effects'
 import { StructuredData } from '@/components/ui/structured-data'
+import { Sidebar } from '@/components/ui/sidebar'
+import { PageFooter } from '@/components/ui/page-footer'
 import { clsx } from 'clsx'
 
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 
-const inter = Inter({
+const interTight = Inter_Tight({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-inter-tight',
+  display: 'swap',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
   display: 'swap',
 })
 
@@ -50,21 +57,12 @@ export const metadata: Metadata = {
     title: 'Nils Lutz - SAP Solution Architect & Lead Developer',
     description:
       'SAP Solution Architect specializing in Clean Core architecture, Side-by-Side Extensions with CAP, RAP, and Fiori on SAP BTP.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Nils Lutz - SAP Solution Architect',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Nils Lutz - SAP Solution Architect',
     description:
       'SAP Solution Architect specializing in Clean Core architecture, Side-by-Side Extensions with CAP, RAP, and Fiori.',
-    images: ['/og-image.png'],
   },
   robots: {
     index: true,
@@ -94,16 +92,21 @@ export default function RootLayout({
       </head>
       <body
         className={clsx(
-          inter.variable,
-          'bg-background text-foreground min-h-screen font-sans antialiased transition-colors duration-300'
+          interTight.variable,
+          jetbrainsMono.variable,
+          'bg-background text-foreground min-h-screen font-sans antialiased'
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          {/* Particle Background - Global */}
-          <ParticleBackground className="fixed inset-0 z-0 h-full w-full" />
           {/* Global Effects (Matrix Easter Egg) */}
           <GlobalEffects />
-          <div className="relative z-10 flex min-h-screen flex-col">{children}</div>
+          <div className="flex min-h-screen flex-col lg:flex-row">
+            <Sidebar />
+            <div className="flex min-w-0 flex-1 flex-col">
+              {children}
+              <PageFooter />
+            </div>
+          </div>
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />

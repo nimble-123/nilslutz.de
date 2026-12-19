@@ -1,11 +1,11 @@
 ---
 title: 'Blockchain Food Chain Traceability'
-summary: 'Hyperledger Composer-basiertes Blockchain-Netzwerk zur Rückverfolgbarkeit in der Lebensmittellieferkette mit Smart Contracts und verteiltem Ledger.'
+summary: 'A Hyperledger Composer blockchain network for traceability in the food supply chain, with smart contracts and a distributed ledger.'
 tags: ['Blockchain', 'Hyperledger', 'Node.js', 'DLT', 'Supply Chain']
 period: '2018-2020'
 role: 'Solution Architect & Developer'
 stack: ['Hyperledger Composer', 'Node.js', 'JavaScript', 'Cucumber', 'Distributed Ledger']
-featured: true
+featured: false
 metrics: ['100% Product Traceability', '-75% Recall Response Time', '5 Supply Chain Partners']
 ---
 
@@ -13,39 +13,39 @@ metrics: ['100% Product Traceability', '-75% Recall Response Time', '5 Supply Ch
 
 ## Business Challenge
 
-Ein Lebensmittelhersteller stand vor massiven Herausforderungen bei der Produktrückverfolgbarkeit über die gesamte Supply Chain (Produzent → Transporteur → Händler → Einzelhandel). Bei einem Rückruf dauerte es 5-7 Tage, um betroffene Chargen zu identifizieren und aus dem Verkehr zu ziehen.
+A food manufacturer struggled to trace products across the whole supply chain (producer → carrier → wholesaler → retail). In a recall it took 5-7 days to identify the affected batches and take them off the market.
 
 ## Pain Points
 
-- **Fehlende Transparenz**: Jede Partei nutzte separate Systeme ohne gemeinsame Datenbasis
-- **Vertrauensproblem**: Kein Stakeholder wollte sensible Daten in einem zentralen System eines Dritten speichern
-- **Langsame Recalls**: Papierbasierte Prozesse führten zu tagelangen Verzögerungen bei Produktrückrufen
-- **Compliance-Risiko**: Behördliche Anforderungen (EU-Verordnung 178/2002) nur schwer erfüllbar
-- **Manipulationsrisiko**: Nachträgliche Änderungen an Transportdaten nicht nachvollziehbar
+- **No transparency**: every party used separate systems without a shared data basis
+- **Trust problem**: no stakeholder wanted to store sensitive data in a third party's central system
+- **Slow recalls**: paper-based processes delayed product recalls by days
+- **Compliance risk**: regulatory requirements (EU Regulation 178/2002) were hard to meet
+- **Tampering risk**: later changes to transport data could not be traced
 
 ## Business Impact
 
-- **Gesundheitsrisiko**: Verzögerte Rückrufe gefährdeten Konsumenten
-- **Kosten**: Recalls kosteten durchschnittlich €10M pro Vorfall
-- **Reputationsschaden**: Negative Medienberichterstattung bei Lebensmittelskandalen
-- **Strafen**: Drohende Bußgelder bei Non-Compliance (bis zu €1M)
+- **Health risk**: delayed recalls put consumers at risk
+- **Cost**: recalls cost €10M per incident on average
+- **Reputational damage**: negative press coverage during food scandals
+- **Penalties**: fines of up to €1M for non-compliance
 
 # Solution Architecture
 
-Ein **Hyperledger Composer Business Network** wurde entwickelt, um eine transparente und unveränderliche Nachverfolgung von Lebensmitteln über die gesamte Lieferkette zu ermöglichen.
+I built a **Hyperledger Composer business network** that makes food traceable across the whole supply chain, transparently and immutably.
 
-## Technische Highlights
+## Technical Highlights
 
-- **Hyperledger Fabric**: Als Distributed Ledger Technologie (DLT) für das Blockchain-Netzwerk
-- **Smart Contracts**: Automatisierte Validierung und Transaktionslogik
-- **Multi-Party Network**: Verschiedene Stakeholder (Produzenten, Händler, Transporteure, Einzelhändler)
-- **Cucumber Tests**: Behavior-Driven Development für Business Network Definition
+- **Hyperledger Fabric**: the distributed ledger technology (DLT) behind the blockchain network
+- **Smart contracts**: automated validation and transaction logic
+- **Multi-party network**: different stakeholders (producers, wholesalers, carriers, retailers)
+- **Cucumber tests**: behavior-driven development for the business network definition
 
 ## Architecture Pattern
 
 ```
 ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
-│  Produzent  │───▶│ Transporteur│───▶│ Einzelhändler│
+│  Producer   │───▶│   Carrier   │───▶│   Retailer  │
 └─────────────┘    └─────────────┘    └─────────────┘
        │                  │                   │
        └──────────────────┴───────────────────┘
@@ -61,13 +61,13 @@ Ein **Hyperledger Composer Business Network** wurde entwickelt, um eine transpar
 - **Assets**: FoodItem, Shipment, Location
 - **Participants**: Producer, Shipper, Retailer, Regulator
 - **Transactions**: CreateFoodItem, TransferShipment, UpdateLocation
-- **Access Control**: Granulare Berechtigungen für verschiedene Netzwerk-Teilnehmer
+- **Access control**: fine-grained permissions for each network participant
 
 # Technical Implementation
 
-## Smart Contract Beispiel
+## Smart Contract Example
 
-Die Transaktionslogik wurde als Smart Contracts modelliert:
+The transaction logic is modeled as smart contracts:
 
 ```javascript
 /**
@@ -78,7 +78,7 @@ Die Transaktionslogik wurde als Smart Contracts modelliert:
 async function transferShipment(tx) {
   const shipment = tx.shipment
 
-  // Validierung
+  // Validation
   if (shipment.status === 'DELIVERED') {
     throw new Error('Cannot transfer delivered shipment')
   }
@@ -101,7 +101,7 @@ async function transferShipment(tx) {
 }
 ```
 
-## Testing mit Cucumber
+## Testing with Cucumber
 
 ```gherkin
 Feature: Food Traceability
@@ -122,18 +122,18 @@ Feature: Food Traceability
 
 ## Business Outcomes
 
-- **75% schnellere Recalls**: Produktrückrufe von 5-7 Tagen auf 90 Minuten reduziert
-- **100% Rückverfolgbarkeit**: Jede Charge vom Ursprung bis zum Point-of-Sale nachvollziehbar
-- **Zero Trust Issues**: Dezentrales Netzwerk ohne zentrale Autorität akzeptiert von allen Parteien
-- **Compliance-Sicherheit**: Automatisierte Nachweise für Behörden (EU-Verordnung 178/2002)
-- **Kosteneinsparung**: Geschätzte Reduktion der Recall-Kosten um 60% (€6M pro Vorfall)
+- **75% faster recalls**: product recalls down from 5-7 days to 90 minutes
+- **100% traceability**: every batch traceable from origin to point of sale
+- **No trust issues**: a decentralized network without a central authority, accepted by all parties
+- **Compliance**: automated evidence for authorities (EU Regulation 178/2002)
+- **Cost savings**: an estimated 60% lower recall cost (€6M per incident)
 
 ## Technical Achievements
 
-- **5 Supply Chain Partner** erfolgreich im Multi-Party-Netzwerk integriert
-- **99.97% Uptime** des Blockchain-Netzwerks über 24 Monate
-- **Manipulationssicher**: Unveränderliche Blockchain-Records verhindern nachträgliche Änderungen
-- **Skalierbar**: 10.000+ Produkt-Transaktionen pro Tag verarbeitet
+- **5 supply chain partners** integrated into the multi-party network
+- **99.97% uptime** of the blockchain network over 24 months
+- **Tamper-proof**: immutable blockchain records prevent later changes
+- **Scalable**: 10,000+ product transactions processed per day
 
 ## Quantifiable Impact
 
@@ -148,44 +148,44 @@ Feature: Food Traceability
 
 ### Multi-Party Governance
 
-- **Consortium Modell**: Alle Partner gleichberechtigt im Blockchain-Netzwerk
-- **Smart Contract Governance**: Änderungen nur mit Mehrheitsbeschluss
-- **Defined Onboarding Process**: Neue Partner in 2 Wochen integriert
+- **Consortium model**: all partners have equal rights in the network
+- **Smart contract governance**: changes only by majority vote
+- **Defined onboarding process**: new partners integrated within 2 weeks
 
 ### Privacy by Design
 
-- **Private Data Collections**: Sensible Geschäftsdaten (Preise) bleiben privat
-- **Public Hashes**: Verifikation ohne Preisgabe sensibler Daten
-- **Access Control**: Granulare Berechtigungen pro Organisationsrolle
+- **Private data collections**: sensitive business data (prices) stays private
+- **Public hashes**: verification without revealing sensitive data
+- **Access control**: fine-grained permissions per organizational role
 
 ### Integration Strategy
 
-- **REST API Gateway**: Legacy-Systeme angebunden ohne Blockchain-Know-how
-- **Event-Driven**: Asynchrone Integration über CloudEvents
-- **Hybrid Approach**: Kritische Daten on-chain, Bulk-Daten off-chain
+- **REST API gateway**: legacy systems connected without blockchain know-how
+- **Event-driven**: asynchronous integration via CloudEvents
+- **Hybrid approach**: critical data on-chain, bulk data off-chain
 
 ## Real-World Example
 
-**Salmonellen-Verdacht bei Eiercharge:**
+**Suspected salmonella in a batch of eggs:**
 
-- Innerhalb von 90 Minuten alle betroffenen Produkte identifiziert (vorher: 7 Tage)
-- 23 betroffene Supermärkte automatisch benachrichtigt
-- Verhinderung von geschätzten 500 Krankheitsfällen
-- Medienberichterstattung positiv: "Vorbildliche Reaktionszeit"
+- All affected products identified within 90 minutes (previously 7 days)
+- 23 affected supermarkets notified automatically
+- An estimated 500 cases of illness prevented
+- Positive press coverage praising the response time
 
 ## Lessons Learned
 
-### Blockchain ist kein Silver Bullet
+### Blockchain Is No Silver Bullet
 
-Blockchain eignet sich perfekt für Multi-Party-Szenarien mit Vertrauensproblemen, aber nicht für jeden Use Case. Die Analyse, ob ein verteiltes Ledger wirklich benötigt wird, ist essentiell.
+Blockchain fits multi-party scenarios with trust problems very well, but not every use case. Checking whether a distributed ledger is really needed is essential.
 
-### Governance ist Business-Kritisch
+### Governance Is Business-Critical
 
-Technologie allein reicht nicht - die Governance des Netzwerks (Onboarding, Zugriffsrechte, Consensus-Mechanismus, Dispute Resolution) muss von Anfang an definiert sein.
+Technology alone is not enough: the network's governance (onboarding, access rights, consensus mechanism, dispute resolution) has to be defined from the start.
 
-### Change Management entscheidet
+### Change Management Decides
 
-Die technisch perfekte Lösung scheitert ohne Buy-In der Stakeholder. Intensive Schulungen und Workshop-Serie waren erfolgskritisch.
+A technically perfect solution fails without stakeholder buy-in. Intensive training and a series of workshops were critical to success.
 
 ## Technologies
 
@@ -197,4 +197,4 @@ Hyperledger Composer · Hyperledger Fabric · Node.js · JavaScript · Cucumber 
 
 ---
 
-_Diese Case Study demonstriert, wie Blockchain-Technologie reale Business-Probleme löst: 75% schnellere Produktrückrufe, die Leben retten können, und vollständige Supply Chain Transparenz ohne zentrale Autorität._
+_This case study shows how blockchain technology solves real business problems: 75% faster product recalls that can save lives, and full supply chain transparency without a central authority._

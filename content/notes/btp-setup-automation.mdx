@@ -1,35 +1,35 @@
 ---
-title: 'BTP Setup Automation mit Terraform'
-summary: 'Automatisierung und Infrastructure-as-Code für SAP Business Technology Platform mit Terraform, CLI-Tools und Best Practices.'
+title: 'BTP Setup Automation with Terraform'
+summary: 'Automation and infrastructure as code for SAP Business Technology Platform with Terraform, CLI tools and best practices.'
 tags: ['BTP', 'Terraform', 'IaC', 'Automation', 'DevOps']
 date: '2025-12-18'
 ---
 
-# BTP Setup Automation mit Terraform
+# BTP Setup Automation with Terraform
 
-Die manuelle Konfiguration von SAP BTP-Accounts ist zeitaufwendig, fehleranfällig und nicht reproduzierbar. **Infrastructure as Code (IaC)** löst diese Probleme durch deklarative Konfiguration.
+Configuring SAP BTP accounts by hand is slow, error-prone and not reproducible. **Infrastructure as code (IaC)** solves this with declarative configuration.
 
-## Das Problem
+## The problem
 
-Typische manuelle BTP-Setups erfordern:
+A typical manual BTP setup means:
 
-- 📋 Subaccounts erstellen
-- 🔐 Entitlements zuweisen
-- 👥 Rollen-Collections konfigurieren
-- 🔗 Service Instances & Bindings anlegen
-- 🌐 Destinations definieren
-- ✅ Subscriptions aktivieren
+- 📋 Creating subaccounts
+- 🔐 Assigning entitlements
+- 👥 Configuring role collections
+- 🔗 Creating service instances & bindings
+- 🌐 Defining destinations
+- ✅ Activating subscriptions
 
-Dies manuell zu tun bedeutet:
+Doing this by hand means:
 
-- ⏱️ Stunden bis Tage Aufwand
-- 🐛 Inkonsistenzen zwischen Environments
-- 📝 Keine Nachvollziehbarkeit (Audit Trail)
-- 🔄 Schwierige Reproduzierbarkeit
+- ⏱️ Hours to days of effort
+- 🐛 Inconsistencies between environments
+- 📝 No traceability (audit trail)
+- 🔄 Hard to reproduce
 
-## Die Lösung: BTP Terraform Provider
+## The solution: the BTP Terraform provider
 
-SAP bietet einen offiziellen **Terraform Provider** für BTP, der die gesamte Platform-Konfiguration als Code ermöglicht.
+SAP offers an official **Terraform provider** for BTP that lets you express the entire platform configuration as code.
 
 ### Installation
 
@@ -51,9 +51,9 @@ provider "btp" {
 }
 ```
 
-## Grundlegendes Setup
+## Basic setup
 
-### Subaccount erstellen
+### Create a subaccount
 
 ```hcl
 # subaccount.tf
@@ -70,7 +70,7 @@ resource "btp_subaccount" "dev" {
 }
 ```
 
-### Entitlements zuweisen
+### Assign entitlements
 
 ```hcl
 # entitlements.tf
@@ -131,9 +131,9 @@ resource "btp_subaccount_service_binding" "xsuaa_binding" {
 }
 ```
 
-## Fortgeschrittene Patterns
+## Advanced patterns
 
-### Environment-spezifische Konfiguration
+### Environment-specific configuration
 
 ```hcl
 # environments/dev/terraform.tfvars
@@ -149,7 +149,7 @@ environment   = "prod"
 cap_users     = ["admin@company.com"]
 ```
 
-### Modulare Struktur
+### Modular structure
 
 ```hcl
 # modules/cap-setup/main.tf
@@ -178,7 +178,7 @@ output "service_keys" {
 }
 ```
 
-Verwendung:
+Usage:
 
 ```hcl
 # main.tf
@@ -190,7 +190,7 @@ module "my_cap_app" {
 }
 ```
 
-### Destinations mit Terraform
+### Destinations with Terraform
 
 ```hcl
 resource "btp_subaccount_destination" "s4hana_backend" {
@@ -240,7 +240,7 @@ resource "btp_subaccount_role_collection_assignment" "admin_users" {
 
 ## State Management
 
-### Remote State mit Cloud Storage
+### Remote state with cloud storage
 
 ```hcl
 # backend.tf
@@ -253,7 +253,7 @@ terraform {
 }
 ```
 
-Oder mit BTP Object Store:
+Or with the BTP Object Store:
 
 ```hcl
 terraform {
@@ -310,7 +310,7 @@ jobs:
 
 ## BTP CLI Integration
 
-Für Aufgaben, die Terraform (noch) nicht unterstützt:
+For tasks that Terraform does not support (yet):
 
 ```bash
 #!/bin/bash
@@ -319,7 +319,7 @@ Für Aufgaben, die Terraform (noch) nicht unterstützt:
 # Login
 btp login --user "$BTP_USERNAME" --password "$BTP_PASSWORD"
 
-# Trust Configuration für Custom IDP
+# Trust configuration for a custom IdP
 btp create security/trust sap-dev-idp \
   --subaccount "$SUBACCOUNT_ID" \
   --name "Corporate IdP" \
@@ -363,7 +363,7 @@ resource "null_resource" "drift_detection" {
 ### 1. Secrets Management
 
 ```hcl
-# Nutze Vault oder Cloud Secret Manager
+# Use Vault or a cloud secret manager
 data "vault_generic_secret" "btp_credentials" {
   path = "secret/btp/credentials"
 }
@@ -434,18 +434,18 @@ output "service_endpoints" {
 
 ### Common Issues
 
-**1. Entitlement nicht verfügbar**
+**1. Entitlement not available**
 
 ```bash
-# Prüfe verfügbare Entitlements
+# Check available entitlements
 btp list accounts/entitlement \
   --subaccount "$SUBACCOUNT_ID"
 ```
 
-**2. Service Plan nicht gefunden**
+**2. Service plan not found**
 
 ```bash
-# Liste alle verfügbaren Service Plans
+# List all available service plans
 btp list services/plan \
   --subaccount "$SUBACCOUNT_ID" \
   --offering "xsuaa"
@@ -454,11 +454,11 @@ btp list services/plan \
 **3. Terraform State Lock**
 
 ```bash
-# Force unlock (nur wenn sicher!)
+# Force unlock (only if you are sure!)
 terraform force-unlock <LOCK_ID>
 ```
 
-## Migration von manuell zu Terraform
+## Migrating from manual setup to Terraform
 
 ```bash
 #!/bin/bash
@@ -472,18 +472,18 @@ terraform import btp_subaccount_service_instance.xsuaa_instance \
   <subaccount-id>/<service-instance-id>
 ```
 
-## Zusammenfassung
+## Summary
 
-Infrastructure as Code für BTP bietet:
+Infrastructure as code for BTP gives you:
 
-- ✅ **Reproduzierbarkeit**: Identische Environments on-demand
-- ✅ **Versionierung**: Git-basierte Historie aller Änderungen
-- ✅ **Collaboration**: Review-Prozess über Pull Requests
-- ✅ **Automation**: CI/CD-Integration für automatische Deployments
-- ✅ **Documentation**: Code ist Dokumentation
-- ✅ **Disaster Recovery**: Schnelle Wiederherstellung
+- ✅ **Reproducibility**: identical environments on demand
+- ✅ **Versioning**: a Git history of every change
+- ✅ **Collaboration**: reviews through pull requests
+- ✅ **Automation**: CI/CD integration for automatic deployments
+- ✅ **Documentation**: the code is the documentation
+- ✅ **Disaster recovery**: fast restoration
 
-## Weiterführende Resources
+## Further reading
 
 - [SAP BTP Terraform Provider](https://registry.terraform.io/providers/SAP/btp/latest/docs)
 - [BTP Setup Automator](https://github.com/SAP-samples/btp-setup-automator)
@@ -491,4 +491,4 @@ Infrastructure as Code für BTP bietet:
 
 ---
 
-_Basierend auf Erfahrungen mit: [btp-setup-automator Fork](https://github.com/nimble-123/btp-setup-automator)_
+_Based on experience with my [btp-setup-automator fork](https://github.com/nimble-123/btp-setup-automator)_

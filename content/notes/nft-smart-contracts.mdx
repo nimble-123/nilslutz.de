@@ -1,47 +1,47 @@
 ---
-title: 'NFT Development mit Solidity & Alchemy'
-summary: 'Praktische Einführung in die Entwicklung von ERC-721 NFT Smart Contracts mit Solidity, Hardhat und Alchemy auf Ethereum.'
+title: 'NFT Development with Solidity & Alchemy'
+summary: 'A practical introduction to building ERC-721 NFT smart contracts with Solidity, Hardhat and Alchemy on Ethereum.'
 tags: ['NFT', 'Ethereum', 'Solidity', 'Web3', 'Smart Contracts']
 date: '2025-12-18'
 ---
 
-# NFT Development mit Solidity & Alchemy
+# NFT Development with Solidity & Alchemy
 
-Non-Fungible Tokens (NFTs) sind einzigartige digitale Assets auf der Blockchain. Dieser Guide zeigt die praktische Entwicklung eines NFT-Projekts von Grund auf.
+Non-fungible tokens (NFTs) are unique digital assets on a blockchain. This guide builds an NFT project from scratch.
 
-## Was sind NFTs?
+## What are NFTs?
 
-**NFT (Non-Fungible Token)** = Ein einzigartiger Token auf der Blockchain, der **nicht** mit einem anderen Token austauschbar ist.
+**NFT (non-fungible token)** = a unique token on the blockchain that is **not** interchangeable with another token.
 
-### Vergleich: Fungible vs. Non-Fungible
+### Comparison: fungible vs. non-fungible
 
 ```
 Fungible (ERC-20):
 1 ETH = 1 ETH
 1 USDC = 1 USDC
-→ Austauschbar, teilbar
+→ Interchangeable, divisible
 
 Non-Fungible (ERC-721):
 CryptoPunk #1 ≠ CryptoPunk #2
 Bored Ape #100 ≠ Bored Ape #200
-→ Einzigartig, unteilbar
+→ Unique, indivisible
 ```
 
-## ERC-721 Standard
+## The ERC-721 standard
 
-Der **ERC-721** ist der Standard für NFTs auf Ethereum:
+**ERC-721** is the standard for NFTs on Ethereum:
 
 ```solidity
 interface IERC721 {
-    // Transfer-Funktionen
+    // Transfer functions
     function transferFrom(address from, address to, uint256 tokenId) external;
     function safeTransferFrom(address from, address to, uint256 tokenId) external;
 
-    // Owner-Abfragen
+    // Owner queries
     function ownerOf(uint256 tokenId) external view returns (address);
     function balanceOf(address owner) external view returns (uint256);
 
-    // Approval-System
+    // Approval system
     function approve(address to, uint256 tokenId) external;
     function getApproved(uint256 tokenId) external view returns (address);
     function setApprovalForAll(address operator, bool approved) external;
@@ -54,7 +54,7 @@ interface IERC721 {
 
 ## NFT Smart Contract Implementation
 
-### Basis-Implementierung mit OpenZeppelin
+### Base implementation with OpenZeppelin
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -72,10 +72,10 @@ contract NimbleNFT is ERC721, ERC721URIStorage, Ownable {
     constructor() ERC721("Nimble NFT", "NMBL") Ownable(msg.sender) {}
 
     /**
-     * Mint einen neuen NFT
-     * @param recipient Empfänger des NFTs
-     * @param tokenURI Metadata URI (IPFS oder HTTP)
-     * @return newTokenId Die ID des neu erstellten Tokens
+     * Mints a new NFT
+     * @param recipient recipient of the NFT
+     * @param tokenURI metadata URI (IPFS or HTTP)
+     * @return newTokenId the ID of the newly created token
      */
     function mintNFT(address recipient, string memory tokenURI)
         public
@@ -92,7 +92,7 @@ contract NimbleNFT is ERC721, ERC721URIStorage, Ownable {
     }
 
     /**
-     * Burn einen NFT (permanent löschen)
+     * Burns an NFT (deletes it permanently)
      */
     function burn(uint256 tokenId) public {
         require(ownerOf(tokenId) == msg.sender, "Not the owner");
@@ -120,7 +120,7 @@ contract NimbleNFT is ERC721, ERC721URIStorage, Ownable {
 }
 ```
 
-### Erweitert: NFT mit Royalties (ERC-2981)
+### Extended: NFT with royalties (ERC-2981)
 
 ```solidity
 import "@openzeppelin/contracts/token/common/ERC2981.sol";
@@ -167,9 +167,9 @@ contract NimbleNFTWithRoyalty is ERC721, ERC721URIStorage, ERC2981, Ownable {
 
 ## NFT Metadata (Token URI)
 
-NFTs verweisen auf Metadata (Bilder, Eigenschaften) über eine **tokenURI**:
+NFTs point to their metadata (images, properties) through a **tokenURI**:
 
-### JSON Metadata Format
+### JSON metadata format
 
 ```json
 {
@@ -194,10 +194,10 @@ NFTs verweisen auf Metadata (Bilder, Eigenschaften) über eine **tokenURI**:
 }
 ```
 
-### IPFS für dezentrale Speicherung
+### IPFS for decentralized storage
 
 ```bash
-# Upload zu IPFS via Pinata
+# Upload to IPFS via Pinata
 curl -X POST "https://api.pinata.cloud/pinning/pinFileToIPFS" \
   -H "pinata_api_key: YOUR_API_KEY" \
   -H "pinata_secret_api_key: YOUR_SECRET_KEY" \
@@ -211,9 +211,9 @@ curl -X POST "https://api.pinata.cloud/pinning/pinFileToIPFS" \
 }
 ```
 
-Token URI wird dann: `ipfs://QmYourMetadataHash`
+The token URI then becomes `ipfs://QmYourMetadataHash`
 
-## Development Setup mit Hardhat
+## Development setup with Hardhat
 
 ### Installation
 
@@ -224,7 +224,7 @@ npm install @openzeppelin/contracts
 npx hardhat init
 ```
 
-### Hardhat Config
+### Hardhat config
 
 ```javascript
 // hardhat.config.js
@@ -249,7 +249,7 @@ module.exports = {
 }
 ```
 
-### Deployment Script
+### Deployment script
 
 ```javascript
 // scripts/deploy.js
@@ -288,7 +288,7 @@ main()
   })
 ```
 
-### Mint Script
+### Mint script
 
 ```javascript
 // scripts/mint.js
@@ -321,7 +321,7 @@ main()
 
 ## Alchemy Integration
 
-**Alchemy** ist ein Blockchain-Infrastruktur-Provider (Alternative zu Infura).
+**Alchemy** is a blockchain infrastructure provider (an alternative to Infura).
 
 ### Setup
 
@@ -420,7 +420,7 @@ describe('NimbleNFT', function () {
 })
 ```
 
-## Gas-Optimierung
+## Gas optimization
 
 ### Batch Minting
 
@@ -441,7 +441,7 @@ function batchMint(address[] calldata recipients, string[] calldata tokenURIs)
 }
 ```
 
-### ERC-721A (Azuki's optimierter Standard)
+### ERC-721A (Azuki's optimized standard)
 
 ```solidity
 import "erc721a/contracts/ERC721A.sol";
@@ -449,9 +449,9 @@ import "erc721a/contracts/ERC721A.sol";
 contract OptimizedNFT is ERC721A {
     constructor() ERC721A("Optimized NFT", "OPTI") {}
 
-    // Gas-effizientes Batch Minting
+    // Gas-efficient batch minting
     function mint(uint256 quantity) external payable {
-        _mint(msg.sender, quantity); // Nur 1 SSTORE pro Batch!
+        _mint(msg.sender, quantity); // Only 1 SSTORE per batch!
     }
 }
 ```
@@ -502,7 +502,7 @@ async function getUserNFTs(address) {
 
 ## Marketplace Integration
 
-### OpenSea Metadata Standard
+### OpenSea metadata standard
 
 ```json
 {
@@ -524,10 +524,10 @@ async function getUserNFTs(address) {
 }
 ```
 
-### Royalty Standards (ERC-2981)
+### Royalty standard (ERC-2981)
 
 ```solidity
-// Implementierung siehe oben
+// See the implementation above
 function royaltyInfo(uint256 tokenId, uint256 salePrice)
     external
     view
@@ -538,42 +538,42 @@ function royaltyInfo(uint256 tokenId, uint256 salePrice)
 }
 ```
 
-## Production Checklist
+## Production checklist
 
-- ✅ **Security Audit**: Durch renommierte Firma (OpenZeppelin, Trail of Bits)
-- ✅ **Gas-Optimierung**: Batch operations, ERC-721A
-- ✅ **Metadata auf IPFS**: Permanente, dezentrale Speicherung
-- ✅ **Etherscan Verification**: Contract Source Code veröffentlichen
-- ✅ **Pausable Contract**: Emergency-Stop-Mechanismus
-- ✅ **Access Control**: Multi-Sig für kritische Funktionen
-- ✅ **Testing**: 100% Code Coverage
-- ✅ **Documentation**: Inline Comments, NatSpec
+- ✅ **Security audit**: by a reputable firm (OpenZeppelin, Trail of Bits)
+- ✅ **Gas optimization**: batch operations, ERC-721A
+- ✅ **Metadata on IPFS**: permanent, decentralized storage
+- ✅ **Etherscan verification**: publish the contract source code
+- ✅ **Pausable contract**: emergency stop mechanism
+- ✅ **Access control**: multi-sig for critical functions
+- ✅ **Testing**: 100% code coverage
+- ✅ **Documentation**: inline comments, NatSpec
 
-## Lessons Learned
+## Lessons learned
 
-### 1. Gas Costs sind signifikant
+### 1. Gas costs are significant
 
-Mainnet-Deployment und Minting können teuer sein. Testnet (Sepolia, Goerli) ausgiebig nutzen.
+Mainnet deployment and minting can be expensive. Use a testnet (Sepolia, Goerli) extensively.
 
-### 2. Metadata-Speicherung ist kritisch
+### 2. Metadata storage is critical
 
-IPFS > zentraler Server. Überlege Backup-Strategien (Arweave, Filecoin).
+IPFS > a central server. Think about backup strategies (Arweave, Filecoin).
 
-### 3. Security First
+### 3. Security first
 
-Smart Contracts sind **immutable** nach Deployment. Thorough Testing essentiell.
+Smart contracts are **immutable** after deployment. Thorough testing is essential.
 
-### 4. Community & Standards
+### 4. Community & standards
 
-ERC-721, ERC-1155, ERC-2981 folgen für maximale Kompatibilität mit Marketplaces.
+Follow ERC-721, ERC-1155 and ERC-2981 for maximum compatibility with marketplaces.
 
-## Weiterführende Konzepte
+## Further concepts
 
-- **ERC-1155**: Multi-Token-Standard (Fungible + Non-Fungible)
-- **Soulbound Tokens**: Nicht-transferierbare NFTs
-- **Dynamic NFTs**: On-chain Metadata Updates
-- **Fractional NFTs**: Geteiltes Ownership
-- **NFT Staking**: Lock NFTs für Rewards
+- **ERC-1155**: multi-token standard (fungible + non-fungible)
+- **Soulbound tokens**: non-transferable NFTs
+- **Dynamic NFTs**: on-chain metadata updates
+- **Fractional NFTs**: shared ownership
+- **NFT staking**: lock NFTs for rewards
 
 ## Resources
 
@@ -584,4 +584,4 @@ ERC-721, ERC-1155, ERC-2981 folgen für maximale Kompatibilität mit Marketplace
 
 ---
 
-_Praktische Erfahrungen aus: [nimble-nft Repository](https://github.com/nimble-123/nimble-nft)_
+_Hands-on experience from the [nimble-nft repository](https://github.com/nimble-123/nimble-nft)_

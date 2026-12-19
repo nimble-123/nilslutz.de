@@ -6,41 +6,41 @@ period: '2024'
 role: 'Lead Developer'
 stack: ['SAP Event Mesh', 'CAP', 'CloudEvents', 'S/4HANA Enterprise Messaging']
 featured: true
-metrics: ['&lt; 2 sec Event Processing', '99.95% Delivery Rate', '-80% Integration Effort']
+metrics: ['< 2 sec Event Processing', '99.95% Delivery Rate', '-80% Integration Effort']
 ---
 
 # Problem
 
 ## Business Challenge
 
-Ein Automobilhersteller betrieb eine komplexe Manufacturing Landscape mit S/4HANA als Core und drei kritischen Subsystemen:
+A car manufacturer ran a complex manufacturing landscape with S/4HANA at its core and three critical subsystems:
 
-- **MES (Manufacturing Execution System)**: Shopfloor-Steuerung
-- **QMS (Quality Management System)**: Qualitätsprüfungen
-- **WMS (Warehouse Management System)**: Materialverwaltung
+- **MES (Manufacturing Execution System)**: shop floor control
+- **QMS (Quality Management System)**: quality inspections
+- **WMS (Warehouse Management System)**: material management
 
-Bei Änderungen an Production Orders (Mengenänderung, Terminverschiebung, Status-Updates) mussten alle drei Systeme sofort aktualisiert werden, um Produktionsausfälle zu vermeiden.
+Whenever a production order changed (quantity, schedule, status), all three systems had to be updated immediately to avoid production stops.
 
 ## Technical Pain Points
 
-- **Point-to-Point Hell**: 12 separate RFC-Interfaces (S/4HANA → 3 Systeme, bidirektional)
-- **Synchronous Coupling**: RFC-Calls blockierten S/4HANA User-Transaktionen (3-5 Sekunden)
-- **Brittle Integration**: Wenn ein Subsystem offline war, schlug die gesamte Transaktion fehl
-- **No Retry Logic**: Fehlgeschlagene Updates mussten manuell nachbearbeitet werden
-- **Tight Coupling**: Neues Subsystem erforderte Änderungen an S/4HANA Code
+- **Point-to-point hell**: 12 separate RFC interfaces (S/4HANA ↔ 3 systems, bidirectional)
+- **Synchronous coupling**: RFC calls blocked S/4HANA user transactions (3-5 seconds)
+- **Brittle integration**: if one subsystem was offline, the whole transaction failed
+- **No retry logic**: failed updates had to be reprocessed by hand
+- **Tight coupling**: a new subsystem required changes to S/4HANA code
 
 ## Business Impact
 
-- **Production Delays**: Durchschnittlich 2h/Tag durch Interface-Probleme
-- **Manual Rework**: 3 FTE für manuelle Nachbearbeitung fehlgeschlagener Interfaces
-- **System Downtime**: Wartungsfenster für ein Subsystem blockierte alle anderen
-- **Innovation Blocked**: Integration eines neuen Planungssystems auf 6 Monate geschätzt
+- **Production delays**: on average 2h per day caused by interface problems
+- **Manual rework**: 3 FTE reprocessing failed interface calls
+- **System downtime**: a maintenance window for one subsystem blocked all the others
+- **Innovation blocked**: integrating a new planning system was estimated at 6 months
 
 # Solution
 
 ## Strategic Architecture: Event-Driven Integration
 
-Wir ersetzten die synchronen Point-to-Point-Interfaces durch eine **Event-Driven Architecture** mit SAP Event Mesh als zentralem Message Broker.
+We replaced the synchronous point-to-point interfaces with an **event-driven architecture**, with SAP Event Mesh as the central message broker.
 
 ### Architecture Overview
 
@@ -101,13 +101,13 @@ ENDCLASS.
 ### 2. Message Broker (SAP Event Mesh)
 
 - **Topics**: Hierarchical structure (`/production/orders`, `/quality/inspections`)
-- **Queues**: Persistent storage mit Dead Letter Queue
-- **Subscriptions**: Rule-based routing (z.B. nur Status-Changes für MES)
-- **QoS**: At-least-once delivery mit Acknowledgment
+- **Queues**: persistent storage with a dead letter queue
+- **Subscriptions**: rule-based routing (e.g. only status changes for MES)
+- **QoS**: at-least-once delivery with acknowledgment
 
 ### 3. Event Consumer (CAP on BTP)
 
-**CAP Service** als intelligenter Subscriber:
+A **CAP service** as a smart subscriber:
 
 ```typescript
 // srv/production-consumer.ts
@@ -132,7 +132,7 @@ export default (srv: ApplicationService) => {
       // Acknowledge
       await msg.ack()
     } catch (error) {
-      // Retry Logic (3x mit Exponential Backoff)
+      // Retry logic (3x with exponential backoff)
       await msg.nack()
     }
   })
@@ -143,33 +143,33 @@ export default (srv: ApplicationService) => {
 
 ### Resilience Patterns
 
-- **Retry with Exponential Backoff**: 3 Versuche (1s, 5s, 25s Pause)
-- **Dead Letter Queue**: Nach 3 Fehlversuchen in DLQ mit Alert
-- **Circuit Breaker**: Subsystem-Ausfall bricht nicht gesamten Flow ab
+- **Retry with exponential backoff**: 3 attempts (1s, 5s, 25s pause)
+- **Dead letter queue**: after 3 failed attempts into the DLQ, with an alert
+- **Circuit breaker**: a subsystem outage does not stop the whole flow
 
 ### Event Schema Governance
 
-- **CloudEvents Standard**: Einheitliches Event-Format
-- **Schema Registry**: Versionierte Event-Schemas mit Backward Compatibility
-- **Validation**: Automatische Payload-Validierung vor Processing
+- **CloudEvents standard**: one common event format
+- **Schema registry**: versioned event schemas with backward compatibility
+- **Validation**: automatic payload validation before processing
 
 # Result
 
 ## Business Outcomes
 
-- **Zero Production Delays**: Keine Interface-bedingten Stopps seit Go-Live (12 Monate)
-- **80% Reduktion** der Integration-Efforts für neues Subsystem (6 Monate → 5 Tage)
-- **Elimination of Manual Rework**: Von 3 FTE auf 0 FTE für Interface-Nachbearbeitung
-- **Maintenance Window Flexibility**: Subsysteme können unabhängig gewartet werden
-- **Business Agility**: 4. System (Advanced Planning) in 1 Woche integriert
+- **Zero production delays**: no interface-related stops since go-live (12 months)
+- **80% less** integration effort for a new subsystem (6 months → 5 days)
+- **No more manual rework**: from 3 FTE to 0 FTE for interface reprocessing
+- **Flexible maintenance windows**: subsystems can be maintained independently
+- **Business agility**: a fourth system (Advanced Planning) integrated in 1 week
 
 ## Technical Achievements
 
-- **&lt; 2 Sekunden** End-to-End Event Processing (S/4HANA → Subsystem)
-- **99.95% Delivery Rate** über 12 Monate (SLA: 99.9%)
-- **Zero Data Loss**: Dank At-Least-Once Semantics + DLQ
-- **Asynchronous**: S/4HANA User-Transaktionen nicht mehr blockiert (0 sec statt 3-5 sec)
-- **Scalable**: Event Mesh verarbeitet Spitzen von 1000 Events/min problemlos
+- **&lt; 2 seconds** end-to-end event processing (S/4HANA → subsystem)
+- **99.95% delivery rate** over 12 months (SLA: 99.9%)
+- **Zero data loss**: thanks to at-least-once semantics + DLQ
+- **Asynchronous**: S/4HANA user transactions no longer blocked (0 sec instead of 3-5 sec)
+- **Scalable**: Event Mesh handles peaks of 1,000 events per minute without trouble
 
 ## Quantifiable Impact
 
@@ -186,71 +186,71 @@ export default (srv: ApplicationService) => {
 
 ### Loose Coupling Realized
 
-**Example**: Wartungsfenster für QMS
+**Example**: a maintenance window for QMS
 
-- **Before**: Alle S/4HANA Production Order Changes blockiert (3h Downtime)
-- **After**: Events werden in Queue gespeichert, QMS holt nach Wartung auf (0h Downtime)
+- **Before**: all S/4HANA production order changes blocked (3h downtime)
+- **After**: events wait in the queue and QMS catches up after maintenance (0h downtime)
 
 ### Scalability Unlocked
 
-**Black Friday Scenario**: 3x normale Event-Last
+**Black Friday scenario**: 3x the normal event load
 
-- **Before**: RFC-Timeouts, System-Überlastung
-- **After**: Event Mesh buffert automatisch, Consumer skalieren auf 5 Instanzen
+- **Before**: RFC timeouts, system overload
+- **After**: Event Mesh buffers automatically, consumers scale to 5 instances
 
 ### Future System Integration
 
 **4th System (Advanced Planning) Integration:**
 
-- **Before**: Geschätzt 6 Monate für 12 neue P2P-Interfaces
-- **After**: 5 Tage - Subscription auf bestehende Topics, fertig
+- **Before**: an estimated 6 months for 12 new P2P interfaces
+- **After**: 5 days: subscribe to the existing topics, done
 
 ## Key Success Factors
 
 ### CloudEvents Standard
 
-Verwendung des Industry-Standards ermöglichte:
+Using the industry standard enabled:
 
-- Vendor-unabhängiges Event-Format
-- Einfache Integration mit Non-SAP-Systemen
-- Wiederverwendbare Tooling (Validators, Visualizers)
+- A vendor-independent event format
+- Easy integration with non-SAP systems
+- Reusable tooling (validators, visualizers)
 
 ### Event Schema Evolution
 
-Schema Registry mit Versionierung:
+A schema registry with versioning:
 
-- Breaking Changes werden frühzeitig erkannt
-- Backward Compatibility erzwungen
-- Consumer können in eigenem Tempo upgraden
+- Breaking changes are detected early
+- Backward compatibility is enforced
+- Consumers can upgrade at their own pace
 
 ### Monitoring & Observability
 
-- **Grafana Dashboards**: Real-time Event-Throughput, Error Rates
-- **Alert auf DLQ**: Slack-Notification bei fehlgeschlagenen Events
-- **End-to-End Tracing**: Correlation-IDs über alle Systeme
+- **Grafana dashboards**: real-time event throughput and error rates
+- **DLQ alerts**: Slack notification for failed events
+- **End-to-end tracing**: correlation IDs across all systems
 
 ## Lessons Learned
 
-### Async ist nicht immer besser
+### Async Is Not Always Better
 
-Für kritische Validierungen (z.B. Credit Check) behielten wir synchrone APIs. Events sind für "Fire & Forget" Szenarien optimal.
+For critical validations (e.g. credit checks) we kept synchronous APIs. Events are ideal for fire-and-forget scenarios.
 
-### Dead Letter Queue ist essentiell
+### The Dead Letter Queue Is Essential
 
-Ohne DLQ hätten wir Events verloren. DLQ + Alerting ermöglicht proaktive Fehlerbehandlung.
+Without a DLQ we would have lost events. DLQ plus alerting makes proactive error handling possible.
 
-### Schema Governance unterschätzt
+### Schema Governance Was Underestimated
 
-Anfangs hatten wir freie Event-Formate. Nach 3 Monaten war Chaos perfekt. Schema Registry war Gamechanger.
+At first we allowed free-form event formats. After 3 months the chaos was complete. The schema registry was a game changer.
 
 ### CAP als Smart Consumer
 
-CAP-Service als Subscriber (statt direkter Subsystem-Anbindung) ermöglichte:
+A CAP service as the subscriber (instead of connecting subsystems directly) gave us:
 
-- Transformation-Logik zentral
-- Retry-Logic wiederverwendbar
-- Monitoring & Logging einheitlich
+- Central transformation logic
+- Reusable retry logic
+- Consistent monitoring and logging
 
 ---
 
-_Diese Case Study zeigt, wie Event-Driven Architecture echten Business Value liefert: Zero Production Delays, 80% schnellere Integration neuer Systeme und vollständige Entkopplung für flexible Wartungsfenster._
+_This case study shows how an event-driven architecture delivers real business value: zero production delays, 80% faster integration of new systems and full decoupling for flexible maintenance windows._

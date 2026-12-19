@@ -1,0 +1,36 @@
+---
+title: 'origami: ABAP & CDS Formatter'
+summary: 'A formatter for ABAP and CDS that changes layout only by default, verifies its own output token by token and explains every line break it adds.'
+tags: ['Open Source', 'Tooling', 'ABAP', 'CDS', 'Rust']
+period: '2026'
+role: 'Creator & Maintainer'
+stack: ['Rust', 'WebAssembly', 'VS Code Extension']
+featured: true
+metrics: ['Every change verified, token by token', 'Layout only by default', 'Runs in the browser via WebAssembly']
+links: { github: 'https://github.com/nimble-123/origami' }
+---
+
+# Problem
+
+Formatting discussions cost review time, and formatters that rewrite code make diffs hard to trust. For ABAP and CDS,
+teams need consistent layout without the risk that a tool silently changes what the code does.
+
+# Solution
+
+origami formats ABAP and CDS and changes nothing you didn't ask for.
+
+- **Layout only by default**: whitespace, line breaks, indentation and keyword case, plus alignment of assignments,
+  test methods, aliases, ABAP Doc, `COND` branches and `SELECT` lists, in the style of ABAP Cleaner. It never renames,
+  reorders or rewrites a statement. Rewriting code is a separate, opt-in command: `origami fix`.
+- **Checked every time**: after formatting, origami lexes its own output and compares every token and comment with the
+  input. If anything but layout differs, that statement is left as written. A file with a structural error is never
+  touched.
+- **Explained**: `origami --review` shows the changes before anything is written, with a note on every line break:
+  which rule, and at which column the line would have ended.
+- **Fast and portable**: a median file takes well under a millisecond in process. The same engine runs as a CLI, a VS
+  Code extension and in the browser playground through WebAssembly.
+
+# Result
+
+A formatted diff is easy to review because it can only contain layout. Teams get one house style for ABAP and CDS
+without trusting a black box.

@@ -1,16 +1,14 @@
-'use client'
+import Link from 'next/link'
+import { PageMain } from '@/components/ui/page-main'
+import { SectionHeading } from '@/components/ui/section-heading'
+import { profile } from '@/content/profile'
 
-import { Navbar } from '@/components/ui/navbar'
-import { Footer } from '@/components/ui/footer'
-import { motion } from 'framer-motion'
-
-// Note: Metadata export doesn't work with 'use client', use layout.tsx or page metadata wrapper
-// For SEO purposes, consider extracting animations to a separate client component
+export { metadata } from './metadata'
 
 // Timeline data
 const experience = [
   {
-    role: 'Lead Software Engineer',
+    role: 'SAP Solution Architect & Lead Developer',
     company: 'Netze BW GmbH',
     period: 'Dec 2024 - Present',
     description:
@@ -67,174 +65,123 @@ const education = [
   },
 ]
 
+const principles = [
+  {
+    name: 'Clean Core',
+    text: 'Standard and custom code stay apart. Extensions run side by side on BTP or through released APIs.',
+  },
+  {
+    name: 'Docs as code',
+    text: 'Decisions are written down where they happen, with arc42 light and ADRs next to the code.',
+  },
+  {
+    name: 'Automated quality gates',
+    text: 'Linting, tests and static analysis run in CI, not in someone’s memory.',
+  },
+  {
+    name: 'User centricity',
+    text: 'Fiori guidelines exist for a reason. Consistent UX lowers training cost and raises adoption.',
+  },
+]
+
+const community = [
+  { label: 'Guild', value: 'Member of the SAP guild at Netze BW since it was founded in December 2023' },
+  { label: 'Community', value: 'SAP Community member, Devtoberfest finalist 2021' },
+  {
+    label: 'Highlights',
+    value: 'SAP Community Fan 2022, Open Documentation Initiative contributor, SAP TechEd 2020–2022',
+  },
+]
+
 export default function AboutPage() {
   return (
-    <>
-      <Navbar />
-      <main className="container mx-auto flex-1 px-4 py-12 md:py-20">
-        <div className="mx-auto max-w-3xl space-y-16">
-          {/* Profile Section */}
-          <section className="space-y-6">
-            <h1 className="text-4xl font-bold tracking-tight">About Me</h1>
-            <div className="prose dark:prose-invert prose-p:text-muted-foreground prose-strong:text-foreground max-w-none text-lg leading-relaxed">
-              <p>
-                I design and build Side-by-Side Extensions with <strong>CAP</strong>, <strong>RAP</strong>, and{' '}
-                <strong>Fiori</strong> on SAP BTP. My primary focus is on <strong>Clean Core</strong> compliance,
-                event-driven architectures, and distinct &quot;Separation of Concerns&quot;. Increasingly, my work has
-                shifted from building individual solutions to shaping the <strong>target architecture</strong> and the{' '}
-                <strong>development standards</strong> the whole SAP landscape is built on.
-              </p>
+    <PageMain>
+      <section className="flex max-w-[720px] flex-col gap-4 text-[16px] leading-relaxed">
+        <h1 className="text-[34px] leading-tight font-semibold tracking-tight">About</h1>
+        <p>
+          I have worked with SAP for more than ten years, from ABAP and UI5 to CAP, RAP and SAP BTP. Today I spend less
+          time building single applications and more time on the decisions around them: the target architecture, the
+          Clean Core rules, and the development standards a whole landscape is built on.
+        </p>
+        <p>
+          I prefer pragmatic answers to fashionable ones. Software in large companies has to be robust and maintainable
+          for years, so I care about clear boundaries, documentation that lives with the code, and quality gates that
+          run automatically.
+        </p>
+        <p>
+          Outside of work I build open-source tooling for the same goal:{' '}
+          <Link href="/work/kirigami-abap-linter" className="text-primary hover:underline">
+            kirigami
+          </Link>{' '}
+          and{' '}
+          <Link href="/work/origami-abap-formatter" className="text-primary hover:underline">
+            origami
+          </Link>{' '}
+          bring fast linting and formatting to ABAP and CDS, so standards are checked by machines instead of in code
+          reviews.
+        </p>
+      </section>
 
-              <br></br>
+      <section>
+        <SectionHeading title="Experience" meta="Period · Role · Company" />
+        <ul>
+          {experience.map((item) => (
+            <li
+              key={`${item.role}-${item.period}`}
+              className="border-border grid grid-cols-1 items-baseline gap-x-4 gap-y-1 border-b py-3.5 text-[15px] md:grid-cols-[150px_minmax(0,2fr)_minmax(0,1fr)]"
+            >
+              <span className="text-muted-foreground font-mono text-[13px]">{item.period}</span>
+              <span className="flex flex-col gap-1">
+                <span className="font-medium">{item.role}</span>
+                <span className="text-muted-foreground text-sm leading-normal">{item.description}</span>
+              </span>
+              <span className="text-muted-foreground">{item.company}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-              <p>
-                I believe in <strong>Enterprise Pragmatism</strong>. Software used in large corporations must be robust,
-                maintainable, and deliver measurable value. I advocate for modern development practices not just because
-                they are trendy, but because they significantly reduce the Total Cost of Ownership (TCO) and enable
-                sustainable innovation.
-              </p>
-            </div>
-          </section>
+      <section>
+        <SectionHeading title="How I work" />
+        <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+          {principles.map((p) => (
+            <li key={p.name} className="border-border flex flex-col gap-1 border-b py-4">
+              <span className="font-medium">{p.name}</span>
+              <span className="text-muted-foreground text-sm leading-normal">{p.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-          {/* Community Engagement Section */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-bold tracking-tight">Community Engagement</h2>
-            <div className="prose dark:prose-invert prose-p:text-muted-foreground prose-strong:text-foreground max-w-none text-lg leading-relaxed">
-              <p>
-                Active member of the <strong>SAP Community</strong> with <strong>249 badges</strong> earned through
-                tutorials, contributions, and event participation. Regular participant in <strong>Devtoberfest</strong>{' '}
-                (2021-2025), achieving finalist status in 2021.
-              </p>
+      <section>
+        <SectionHeading title="Community and education" />
+        <dl className="grid grid-cols-1 gap-x-4 text-[15px] sm:grid-cols-[150px_minmax(0,1fr)]">
+          {community.map((c) => (
+            <div key={c.label} className="border-border contents">
+              <dt className="text-muted-foreground pt-3.5 font-mono text-[13px] sm:border-b sm:pb-3.5">{c.label}</dt>
+              <dd className="border-border border-b pb-3.5 sm:pt-3.5">{c.value}</dd>
             </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              <div className="glass-card rounded-xl p-6 text-center">
-                <div className="text-primary text-3xl font-bold">249</div>
-                <div className="text-muted-foreground mt-2 text-sm font-medium">Community Badges</div>
-              </div>
-              <div className="glass-card rounded-xl p-6 text-center">
-                <div className="text-primary text-3xl font-bold">5</div>
-                <div className="text-muted-foreground mt-2 text-sm font-medium">Devtoberfest Years</div>
-              </div>
-              <div className="glass-card rounded-xl p-6 text-center">
-                <div className="text-primary text-3xl font-bold">Finalist</div>
-                <div className="text-muted-foreground mt-2 text-sm font-medium">Devtoberfest 2021</div>
-              </div>
+          ))}
+          {education.map((e) => (
+            <div key={e.devgree} className="contents">
+              <dt className="text-muted-foreground border-border pt-3.5 font-mono text-[13px] sm:border-b sm:pb-3.5">
+                {e.period}
+              </dt>
+              <dd className="border-border border-b pb-3.5 sm:pt-3.5">
+                {e.devgree}, {e.field}, {e.school}
+              </dd>
             </div>
-            <div className="glass-card rounded-xl p-6">
-              <h3 className="mb-4 font-semibold">Key Achievements</h3>
-              <ul className="text-muted-foreground space-y-2 text-sm">
-                <li>✅ SAP Community Fan 2022</li>
-                <li>✅ Open Documentation Initiative Contributor</li>
-                <li>✅ SAP Community Code Challenge Participant</li>
-                <li>✅ Coffee Corner Connoisseur</li>
-                <li>✅ Multiple SAP TechEd Attendee (2020-2022)</li>
-              </ul>
-              <a
-                href="https://community.sap.com/t5/user/viewprofilepage/user-id/73"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary mt-4 inline-block text-sm font-medium hover:underline"
-              >
-                View Full Profile on SAP Community →
-              </a>
-            </div>
-          </section>
-
-          {/* Philosophy Section */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-bold tracking-tight">Philosophy & Methodology</h2>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="glass-card rounded-xl p-6">
-                <h3 className="mb-2 font-semibold">Docs as Code</h3>
-                <p className="text-muted-foreground text-sm">
-                  Documentation lives with the code. I use arc42-light and ADRs to capture architectural decisions where
-                  they happen.
-                </p>
-              </div>
-              <div className="glass-card rounded-xl p-6">
-                <h3 className="mb-2 font-semibold">Clean Core</h3>
-                <p className="text-muted-foreground text-sm">
-                  Strict separation of standard and custom code. Extensions run Side-by-Side on BTP or via released APIs
-                  on-stack.
-                </p>
-              </div>
-              <div className="glass-card rounded-xl p-6">
-                <h3 className="mb-2 font-semibold">Automated Quality Gates</h3>
-                <p className="text-muted-foreground text-sm">
-                  CI/CD pipelines are mandatory. Static code analysis (ESLint, ABAP Test Cockpit) ensures consistent
-                  quality.
-                </p>
-              </div>
-              <div className="glass-card rounded-xl p-6">
-                <h3 className="mb-2 font-semibold">User Centricity</h3>
-                <p className="text-muted-foreground text-sm">
-                  Fiori Guidelines are there for a reason. Consistent UX reduces training costs and increases adoption.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Experience Section */}
-          <section className="space-y-8">
-            <h2 className="text-2xl font-bold tracking-tight">Experience</h2>
-            <div className="border-primary/20 relative ml-3 space-y-12 border-l">
-              {experience.map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="relative ml-8"
-                >
-                  <span className="border-background bg-primary absolute top-1 -left-[41px] h-5 w-5 rounded-full border-4" />
-                  <div className="glass-card rounded-xl p-6 transition-colors hover:bg-white/5">
-                    <div className="mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                      <h3 className="text-primary text-lg font-bold">{item.role}</h3>
-                      <span className="text-muted-foreground bg-secondary/50 rounded px-2 py-1 font-mono text-sm">
-                        {item.period}
-                      </span>
-                    </div>
-                    <p className="text-md text-foreground mb-2 font-semibold">{item.company}</p>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </section>
-
-          {/* Education Section */}
-          <section className="space-y-8">
-            <h2 className="text-2xl font-bold tracking-tight">Education</h2>
-            <div className="border-primary/20 relative ml-3 space-y-12 border-l">
-              {education.map((item, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="relative ml-8"
-                >
-                  <span className="border-background bg-primary absolute top-1 -left-[41px] h-5 w-5 rounded-full border-4" />
-                  <div className="glass-card rounded-xl p-6 transition-colors hover:bg-white/5">
-                    <div className="mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                      <h3 className="text-primary text-lg font-bold">{item.devgree}</h3>
-                      <span className="text-muted-foreground bg-secondary/50 rounded px-2 py-1 font-mono text-sm">
-                        {item.period}
-                      </span>
-                    </div>
-                    <p className="text-md text-foreground mb-1 font-semibold">{item.school}</p>
-                    <p className="text-foreground/80 mb-2 text-sm italic">{item.field}</p>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </section>
-        </div>
-      </main>
-      <Footer />
-    </>
+          ))}
+        </dl>
+        <a
+          href={profile.socials.community}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary mt-4 inline-block text-sm hover:underline"
+        >
+          SAP Community profile ↗
+        </a>
+      </section>
+    </PageMain>
   )
 }

@@ -1,71 +1,71 @@
 ---
-title: 'Modularisierung von CDS Annotations'
-summary: 'Strukturierte Organisation von CDS Annotations nach Concerns für wartbare SAP CAP-Anwendungen.'
+title: 'Modularizing CDS Annotations'
+summary: 'Organizing CDS annotations by concern for maintainable SAP CAP applications.'
 tags: ['CAP', 'CDS', 'Architecture', 'Best Practices']
 date: '2025-12-17'
 ---
 
-# Modularisierung von CDS Annotations
+# Modularizing CDS Annotations
 
-**CDS Annotations** sind das Herzstück von Fiori Elements Apps. Bei wachsender Komplexität wird eine strukturierte Organisation essentiell für die Wartbarkeit.
+**CDS annotations** are the heart of Fiori Elements apps. As complexity grows, a clear structure becomes essential for maintainability.
 
 ## Problem
 
-In kleinen Projekten werden alle Annotations in einer Datei definiert:
+In small projects all annotations live in one file:
 
 ```capcds
-// ❌ Anti-Pattern: Alles in einer Datei (annotations.cds)
+// ❌ Anti-pattern: everything in one file (annotations.cds)
 using TrackService from './track-service';
 
 annotate TrackService.TimeEntries with @(
-  // UI Annotations (300 Zeilen)
+  // UI Annotations (300 lines)
   UI.LineItem: [
     {Value: workDate, Label: '{i18n>date}'},
     {Value: startTime, Label: '{i18n>start}'},
-    // ...50 weitere Felder
+    // ...50 more fields
   ],
   UI.FieldGroup #Details: { /* ... */ },
   UI.HeaderInfo: { /* ... */ },
 
-  // Common Annotations (50 Zeilen)
+  // Common Annotations (50 lines)
   Common.Label: '{i18n>timeEntry}',
   Common.Text: workDate,
 
-  // Capabilities (30 Zeilen)
+  // Capabilities (30 lines)
   Capabilities.InsertRestrictions: { /* ... */ },
   Capabilities.UpdateRestrictions: { /* ... */ },
 
-  // Value Helps (80 Zeilen)
+  // Value Helps (80 lines)
   Common.ValueList #Project: { /* ... */ },
   Common.ValueList #EntryType: { /* ... */ },
 
-  // Authorization (40 Zeilen)
+  // Authorization (40 lines)
   @restrict: [ /* ... */ ],
 
-  // Field Controls (60 Zeilen)
+  // Field Controls (60 lines)
   @readonly, @mandatory, @UI.Hidden
 
-  // Analytics (30 Zeilen)
+  // Analytics (30 lines)
   Analytics.Measure: true,
 
-  // Search (20 Zeilen)
+  // Search (20 lines)
   Search.defaultSearchElement: true
 );
 
-// Weitere 5 Entitäten mit jeweils 200-500 Zeilen...
+// 5 more entities with 200-500 lines each...
 ```
 
-**Probleme:**
+**Problems:**
 
-- ❌ 600+ Zeilen pro Entität
-- ❌ Schwer zu navigieren (Ctrl+F nötig)
-- ❌ Merge-Konflikte häufig (mehrere Entwickler)
-- ❌ Keine klare Trennung der Concerns
-- ❌ Copy-Paste zwischen Entitäten
+- ❌ 600+ lines per entity
+- ❌ Hard to navigate (Ctrl+F required)
+- ❌ Frequent merge conflicts (several developers)
+- ❌ No clear separation of concerns
+- ❌ Copy-paste between entities
 
-## Lösung: Zwei-Ebenen-Struktur
+## Solution: A Two-Level Structure
 
-### Strukturierter Ansatz
+### Structured Approach
 
 ```
 srv/track-service/annotations/
@@ -92,7 +92,7 @@ srv/track-service/annotations/
 ### Master Import (annotations.cds)
 
 ```capcds
-// 1. Common Concerns (entity-übergreifend)
+// 1. Common concerns (across entities)
 using from './common/labels';
 using from './common/field-controls';
 using from './common/capabilities';
@@ -110,11 +110,11 @@ using from './ui/projects/basic';
 using from './ui/users/basic';
 ```
 
-## Detaillierte Struktur
+## Detailed Structure
 
 ### 1. Labels (common/labels.cds)
 
-**Zweck:** Texte, Übersetzungen, Titles
+**Purpose:** texts, translations, titles
 
 ```capcds
 using TrackService from '../../track-service';
@@ -143,30 +143,30 @@ annotate TrackService.TimeEntries with @(
   );
 }
 
-// Weitere Entitäten...
+// More entities...
 ```
 
 ### 2. Field Controls (common/field-controls.cds)
 
-**Zweck:** @readonly, @mandatory, @UI.Hidden
+**Purpose:** @readonly, @mandatory, @UI.Hidden
 
 ```capcds
 using TrackService from '../../track-service';
 
 annotate TrackService.TimeEntries with {
-  // Read-only Felder (berechnet)
+  // Read-only fields (calculated)
   durationHoursGross @readonly;
   durationHoursNet   @readonly;
   overtimeHours      @readonly;
   undertimeHours     @readonly;
 
-  // Pflichtfelder
+  // Mandatory fields
   user      @mandatory;
   workDate  @mandatory;
   startTime @mandatory;
   endTime   @mandatory;
 
-  // Versteckte technische Felder
+  // Hidden technical fields
   source    @UI.Hidden;
   createdAt @UI.Hidden;
   modifiedAt @UI.Hidden;
@@ -175,7 +175,7 @@ annotate TrackService.TimeEntries with {
 
 ### 3. Capabilities (common/capabilities.cds)
 
-**Zweck:** Insert/Update/Delete Restrictions
+**Purpose:** insert/update/delete restrictions
 
 ```capcds
 using TrackService from '../../track-service';
@@ -211,7 +211,7 @@ annotate TrackService.TimeEntries with @(
 
 ### 4. Value Helps (common/value-helps.cds)
 
-**Zweck:** Dropdowns, F4-Hilfen
+**Purpose:** dropdowns, F4 value helps
 
 ```capcds
 using TrackService from '../../track-service';
@@ -251,7 +251,7 @@ annotate TrackService.TimeEntries with {
 
 ### 5. UI List Report (ui/time-entries/list.cds)
 
-**Zweck:** List Report Table Configuration
+**Purpose:** List Report table configuration
 
 ```capcds
 using TrackService from '../../../track-service';
@@ -294,7 +294,7 @@ annotate TrackService.TimeEntries with @(
 
 ### 6. UI Object Page (ui/time-entries/object.cds)
 
-**Zweck:** Object Page Sections & Field Groups
+**Purpose:** Object Page sections & field groups
 
 ```capcds
 using TrackService from '../../../track-service';
@@ -357,38 +357,38 @@ annotate TrackService.TimeEntries with @(
 );
 ```
 
-## Vorteile
+## Benefits
 
-### 1. Übersichtlichkeit
+### 1. Clarity
 
 ```
-Vorher: 1 Datei × 2.500 Zeilen = ❌ unübersichtlich
-Nachher: 15 Dateien × ~150 Zeilen = ✅ navigierbar
+Before: 1 file × 2,500 lines = ❌ hard to follow
+After: 15 files × ~150 lines = ✅ navigable
 ```
 
-### 2. Klare Verantwortlichkeiten
+### 2. Clear Responsibilities
 
-Jede Datei hat **einen** Zweck:
+Each file has **one** purpose:
 
-- `labels.cds` → Texte
+- `labels.cds` → texts
 - `list.cds` → List Report
 - `object.cds` → Object Page
 
-### 3. Paralleles Arbeiten
+### 3. Working in Parallel
 
 ```
-👤 Developer A: Arbeitet an List Report (list.cds)
-👤 Developer B: Arbeitet an Object Page (object.cds)
-→ Keine Merge-Konflikte ✅
+👤 Developer A: works on the List Report (list.cds)
+👤 Developer B: works on the Object Page (object.cds)
+→ No merge conflicts ✅
 ```
 
-### 4. Wiederverwendung
+### 4. Reuse
 
 ```capcds
-// Shared Field Controls für alle Entitäten
+// Shared field controls for all entities
 using from './common/field-controls';
 
-// Spezifische UI nur wo benötigt
+// Specific UI only where needed
 using from './ui/time-entries/list';
 ```
 
@@ -397,129 +397,129 @@ using from './ui/time-entries/list';
 ### 1. Naming Conventions
 
 ```
-✅ Gut: labels.cds, list.cds, object.cds
-❌ Schlecht: anno1.cds, stuff.cds, temp.cds
+✅ Good: labels.cds, list.cds, object.cds
+❌ Bad: anno1.cds, stuff.cds, temp.cds
 ```
 
-### 2. Ein Concern pro Datei
+### 2. One Concern per File
 
 ```capcds
-// ✅ Gut: Nur Labels
+// ✅ Good: labels only
 annotate TimeEntries with {
   workDate @Common.Label: '{i18n>workDate}';
 }
 
-// ❌ Schlecht: Labels + UI gemischt
+// ❌ Bad: labels and UI mixed
 annotate TimeEntries with {
   workDate @Common.Label: '{i18n>workDate}'
-           @UI.LineItem;  // Falscher Concern!
+           @UI.LineItem;  // Wrong concern!
 }
 ```
 
 ### 3. Master Import
 
 ```capcds
-// annotations.cds als zentrale Import-Datei
+// annotations.cds as the central import file
 using from './common/labels';
 using from './common/capabilities';
 using from './ui/time-entries/list';
 ```
 
-### 4. Konsistente Struktur
+### 4. Consistent Structure
 
 ```
-Alle Entitäten folgen gleichem Muster:
+Every entity follows the same pattern:
   ui/entity-name/
     ├── list.cds
     ├── object.cds
     └── charts.cds (optional)
 ```
 
-## Implementierung in CAPture Time
+## Implementation in CAPture Time
 
-### Vollständige Struktur
+### Full Structure
 
 ```
 srv/track-service/annotations/
-├── annotations.cds           # Master Import (20 Zeilen)
+├── annotations.cds           # Master Import (20 lines)
 ├── common/
-│   ├── labels.cds            # 150 Zeilen
-│   ├── field-controls.cds    # 80 Zeilen
-│   ├── capabilities.cds      # 120 Zeilen
-│   ├── value-helps.cds       # 200 Zeilen
-│   ├── authorization.cds     # 100 Zeilen
-│   └── search.cds            # 50 Zeilen
+│   ├── labels.cds            # 150 lines
+│   ├── field-controls.cds    # 80 lines
+│   ├── capabilities.cds      # 120 lines
+│   ├── value-helps.cds       # 200 lines
+│   ├── authorization.cds     # 100 lines
+│   └── search.cds            # 50 lines
 └── ui/
     ├── time-entries/
-    │   ├── list.cds          # 150 Zeilen
-    │   ├── object.cds        # 200 Zeilen
-    │   ├── charts.cds        # 100 Zeilen
-    │   └── actions.cds       # 80 Zeilen
+    │   ├── list.cds          # 150 lines
+    │   ├── object.cds        # 200 lines
+    │   ├── charts.cds        # 100 lines
+    │   └── actions.cds       # 80 lines
     ├── projects/
-    │   └── basic.cds         # 100 Zeilen
+    │   └── basic.cds         # 100 lines
     └── users/
-        └── basic.cds         # 80 Zeilen
+        └── basic.cds         # 80 lines
 
-Gesamt: ~1.400 Zeilen in 14 Dateien
-Statt: 1.400 Zeilen in 1 Datei ❌
+Total: ~1,400 lines in 14 files
+Instead of: 1,400 lines in 1 file ❌
 ```
 
-## Alternativen
+## Alternatives
 
-### Option 1: Monolith (1 Datei)
+### Option 1: Monolith (1 File)
 
-❌ Unübersichtlich ab 500+ Zeilen
+❌ Hard to follow beyond 500+ lines
 
-### Option 2: Pro Entität (1 Datei pro Entity)
+### Option 2: Per Entity (1 File per Entity)
 
-⚠️ Besser, aber immer noch große Dateien
+⚠️ Better, but still large files
 
-### Option 3: Nach Concerns (gewählt)
+### Option 3: By Concern (chosen)
 
-✅ Maximale Modularität
+✅ Maximum modularity
 
 ## Trade-offs
 
-**Vorteile:**
+**Pros:**
 
-- ✅ Übersichtliche Dateien (< 200 Zeilen)
-- ✅ Klare Trennung der Concerns
-- ✅ Paralleles Arbeiten ohne Konflikte
-- ✅ Einfaches Finden von Annotations
+- ✅ Readable files (< 200 lines)
+- ✅ Clear separation of concerns
+- ✅ Parallel work without conflicts
+- ✅ Annotations are easy to find
 
-**Nachteile:**
+**Cons:**
 
-- ⚠️ Mehr Dateien (14 statt 1)
-- ⚠️ Mehr Navigationsaufwand zwischen Dateien
-- ⚠️ Initialer Setup-Aufwand
+- ⚠️ More files (14 instead of 1)
+- ⚠️ More navigation between files
+- ⚠️ Initial setup effort
 
-## Wann modularisieren?
+## When to Modularize
 
-**✅ Modularisieren wenn:**
+**✅ Modularize when:**
 
-- Annotations-Datei > 300 Zeilen
-- Mehrere Entwickler arbeiten an UI
-- Mehrere Fiori Apps (List Report, Analytical List)
-- Komplexe Object Pages mit vielen Facets
+- The annotation file exceeds 300 lines
+- Several developers work on the UI
+- There are several Fiori apps (List Report, Analytical List Page)
+- Object Pages are complex, with many facets
 
-**❌ Nicht modularisieren wenn:**
+**❌ Don't modularize when:**
 
-- Nur 1-2 Entitäten
-- Sehr einfache CRUD-UI
-- Team < 2 Entwickler
-- Annotations < 200 Zeilen
+- There are only 1-2 entities
+- The CRUD UI is very simple
+- The team has fewer than 2 developers
+- Annotations stay under 200 lines
 
-## Fazit
+## Conclusion
 
-Die **Modularisierung nach Concerns** ist essentiell für wartbare Fiori Elements Apps. Sie ermöglicht:
+**Modularizing by concern** is essential for maintainable Fiori Elements apps. It enables:
 
-- **Übersichtlichen Code** durch kleine Dateien
-- **Paralleles Arbeiten** ohne Merge-Konflikte
-- **Klare Verantwortlichkeiten** pro Datei
-- **Einfache Navigation** durch logische Struktur
+- **Readable code** through small files
+- **Parallel work** without merge conflicts
+- **Clear responsibilities** per file
+- **Easy navigation** through a logical structure
 
-## Siehe auch
+## See Also
 
 - [Fiori Elements Documentation](https://ui5.sap.com/test-resources/sap/fe/core/fpmExplorer/index.html)
 - [CDS Annotations Reference](https://cap.cloud.sap/docs/advanced/odata#annotations)
-- [ADR 0006: CDS Annotations](https://github.com/nimble-123/cap-fiori-timetracking/blob/main/docs/ADR/0006-modularisierung-cds-annotationen.md) im Original-Projekt
+- [ADR 0006: CDS Annotations](https://github.com/nimble-123/cap-fiori-timetracking/blob/main/docs/ADR/0006-modularisierung-cds-annotationen.md) in the original project

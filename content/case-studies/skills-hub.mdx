@@ -1,0 +1,32 @@
+---
+title: 'skills-hub: One Library for AI Coding Tools'
+summary: 'Manages the skills, agents, commands and rules scattered across AI coding tools, working on the real files those tools read, with tags that live in an Obsidian vault.'
+tags: ['Open Source', 'Tooling', 'AI', 'Rust']
+period: '2026'
+role: 'Creator & Maintainer'
+stack: ['Rust', 'Obsidian', 'Homebrew']
+featured: false
+metrics: ['Works on the real files, never a copy', 'Tags synced through Obsidian', 'Installs via Homebrew']
+links: { github: 'https://github.com/nimble-123/skills-hub' }
+---
+
+# Problem
+
+Every AI coding tool keeps its skills, agents, commands and rules in a folder of its own, some global, some per
+project, most both. Nothing shows all of it at once, the same prompt ends up pasted into three places and drifts
+apart, and a checkbox in a manager that never touches the file the tool reads has not disabled anything.
+
+# Solution
+
+skills-hub works on the folders those tools actually read.
+
+- **One library, real files**: every tool's items side by side, searchable and filterable by type, tool and workspace.
+  Disabling moves the file into a folder beside it, so the tool genuinely stops seeing it. Symlinks are handled.
+- **Tags that live in your vault**: one small markdown note per item, with frontmatter, in a folder you choose. In an
+  Obsidian vault, tags sync with everything else and stay queryable.
+- **Discover and install, diff first**: search a public skills registry or any git repository and review changes
+  before installing.
+
+# Result
+
+One place to see, organise and switch off what each AI tool loads, without fighting each tool's own conventions.

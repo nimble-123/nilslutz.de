@@ -13,42 +13,42 @@ metrics: ['-40% Maintenance Effort', '100% Core Clean', 'S/4HANA Upgrade Enabled
 
 ## Business Challenge
 
-Ein Energieversorgungsunternehmen stand vor der S/4HANA-Migration, aber eine geschäftskritische Z-Transaktion für **Complex Procurement Requests** (CPR) blockierte den Upgrade-Pfad. 450+ Anwender nutzten täglich dieses Custom Development für Beschaffungen mit Sondergenehmigungen (>€100k, strategische Lieferanten, Rahmenverträge).
+An energy utility was preparing its S/4HANA migration, but a business-critical Z transaction for **Complex Procurement Requests** (CPR) blocked the upgrade path. 450+ users relied on this custom development every day for purchases that needed special approval (>€100k, strategic suppliers, framework agreements).
 
 ## Technical Debt
 
-- **12 User Exits** tief integriert in Standard Purchase Requisition Logic
-- **3 Modifications** an SAP-Standard-Dynpro-Screens
-- **15.000 Lines of Code** in einer monolithischen Z-Transaction
-- **Zero Test Coverage**: Manuelle Tests für jedes Support Package
-- **Upgrade Blocker**: SAP Code Inspector zeigte 347 kritische Findings
+- **12 user exits** deeply woven into the standard purchase requisition logic
+- **3 modifications** to SAP standard Dynpro screens
+- **15,000 lines of code** in one monolithic Z transaction
+- **Zero test coverage**: manual tests for every support package
+- **Upgrade blocker**: SAP Code Inspector reported 347 critical findings
 
 ## Business Impact
 
-- **Stuck on ECC**: S/4HANA Upgrade seit 2 Jahren blockiert
-- **Rising Maintenance Costs**: 3x höhere Support-Kosten für alte ECC-Version
-- **Security Risks**: Veraltete System-Version ohne Security Patches
-- **Lost Innovation**: Neue S/4HANA Features (Embedded Analytics, ML) nicht verfügbar
-- **Cloud Transformation Blocked**: Private Cloud Transition nicht möglich
+- **Stuck on ECC**: the S/4HANA upgrade had been blocked for 2 years
+- **Rising maintenance costs**: 3x higher support cost for the old ECC release
+- **Security risks**: an outdated release without security patches
+- **Lost innovation**: new S/4HANA features (embedded analytics, ML) out of reach
+- **Cloud transformation blocked**: no path to Private Cloud
 
 # Solution
 
 ## Strategic Approach: Clean-Sheet Redesign
 
-Statt "Lift-and-Shift" entschieden wir uns für einen kompletten Neuaufbau mit **ABAP RESTful Application Programming Model (RAP)** und strikte Clean Core Compliance.
+Instead of lift-and-shift we chose a complete rebuild with the **ABAP RESTful Application Programming Model (RAP)** and strict Clean Core compliance.
 
 ### Architecture Principles
 
-1. **Zero Modifications Policy**: Kein Customizing am Standard SAP Code
-2. **Released APIs Only**: Ausschließlich freigegebene Interfaces (I_PurchaseRequisitionTP)
-3. **Tier 1 First**: Vorrangig Key User Extensibility, nur bei Unmöglichkeit auf Developer Extensibility
-4. **Fiori Elements**: Standard-Floorplan statt Custom UI Development
+1. **Zero modifications policy**: no changes to standard SAP code
+2. **Released APIs only**: only released interfaces (I_PurchaseRequisitionTP)
+3. **Tier 1 first**: key user extensibility by default, developer extensibility only where that is impossible
+4. **Fiori Elements**: standard floorplans instead of custom UI development
 
 ## Technical Solution
 
 ### RAP Business Object
 
-Wir erstellten ein Custom RAP Business Object `ZI_ComplexProcurementRequest`:
+We created a custom RAP business object, `ZI_ComplexProcurementRequest`:
 
 ```abap
 define behavior for ZI_ComplexProcurementRequest
@@ -72,8 +72,8 @@ lock master
 
 ### Integration with Standard
 
-**Vorher:** User Exits manipulierten Standard Purchase Requisition
-**Nachher:** RAP Business Object nutzt Released API
+**Before:** user exits manipulated the standard purchase requisition
+**After:** the RAP business object uses a released API
 
 ```abap
 " Integration via Released API
@@ -96,31 +96,31 @@ lo_pr->create_pr(
 
 ## UI Modernization
 
-**Vorher:** Dynpro Transaction mit 15 Subscreens
-**Nachher:** Fiori Elements List Report + Object Page
+**Before:** a Dynpro transaction with 15 subscreens
+**After:** Fiori Elements List Report + Object Page
 
-- **List Report**: Übersicht aller CPRs mit Faceted Search
-- **Object Page**: Multi-Tab Layout (Header, Items, Approvals, Attachments)
-- **Draft Pattern**: Automatisches Speichern während Bearbeitung
-- **Annotations**: 90% UI via CDS Annotations, 10% Extension Points
+- **List Report**: overview of all CPRs with faceted search
+- **Object Page**: multi-tab layout (header, items, approvals, attachments)
+- **Draft pattern**: automatic saving while editing
+- **Annotations**: 90% of the UI via CDS annotations, 10% via extension points
 
 # Result
 
 ## Business Outcomes
 
-- **S/4HANA Upgrade Enabled**: Upgrade erfolgreich durchgeführt (8 Monate nach Go-Live)
-- **40% Maintenance Cost Reduction**: Von 3 FTE auf 1.8 FTE für Support
-- **Private Cloud Ready**: Migration zu S/4HANA Private Cloud vorbereitet
-- **Future-Proof**: Vorbereitet für zukünftige Upgrades ohne Code-Anpassungen
-- **Innovation Unlocked**: Embedded Analytics, Fiori 3.0, SAP AI Business Services jetzt nutzbar
+- **S/4HANA upgrade enabled**: upgrade completed 8 months after go-live
+- **40% lower maintenance cost**: from 3 FTE to 1.8 FTE for support
+- **Private Cloud ready**: migration to S/4HANA Private Cloud prepared
+- **Future-proof**: ready for future upgrades without code changes
+- **Innovation unlocked**: embedded analytics, Fiori 3.0 and SAP AI Business Services now available
 
 ## Technical Achievements
 
-- **100% Clean Core Compliant**: Zero Modifications, Zero User Exits im Standard
-- **12.000 Lines of Code Eliminated**: Von 15k auf 3k LoC reduziert
-- **85% Code Coverage**: Vollständige Unit Tests für RAP Behavior
-- **&lt; 300ms Response Time**: Performante CDS Views mit HANA Optimization
-- **Zero Downtime Deployment**: Blue-Green Deployment für Updates
+- **100% Clean Core compliant**: zero modifications, zero user exits in the standard
+- **12,000 lines of code eliminated**: from 15k down to 3k LoC
+- **85% code coverage**: full unit tests for the RAP behavior
+- **&lt; 300ms response time**: fast CDS views with HANA optimization
+- **Zero-downtime deployment**: blue-green deployment for updates
 
 ## Quantifiable Impact
 
@@ -128,25 +128,25 @@ lo_pr->create_pr(
 | ------------------ | ---------------------- | ---------------------- | --------------- |
 | Maintenance FTE    | 3.0                    | 1.8                    | 40% reduction   |
 | Upgrade Readiness  | Blocked (347 Findings) | Ready (0 Findings)     | 100%            |
-| Code Volume        | 15.000 LoC             | 3.000 LoC              | 80% reduction   |
+| Code Volume        | 15,000 LoC             | 3,000 LoC              | 80% reduction   |
 | Test Coverage      | 0%                     | 85%                    | Full automation |
 | User Training Time | 2 days                 | 4 hours                | 75% faster      |
 | Response Time      | 800ms                  | &lt;300ms              | 62% faster      |
 
 ## User Experience Impact
 
-- **Modern UI**: Fiori 3.0 statt Dynpro - mobile-tauglich, responsive
-- **User Satisfaction**: NPS von 42 auf 78 gestiegen
-- **Training Effort**: Von 2 Tagen auf 4 Stunden reduziert (Fiori ist intuitiv)
-- **Mobile Access**: 30% der User nutzen jetzt iPad/Tablet für CPR-Genehmigungen
+- **Modern UI**: Fiori 3.0 instead of Dynpro, responsive and mobile-ready
+- **User satisfaction**: NPS rose from 42 to 78
+- **Training effort**: down from 2 days to 4 hours (Fiori is intuitive)
+- **Mobile access**: 30% of users now approve CPRs on an iPad or tablet
 
 ## Clean Core Benefits Realized
 
 ### Upgrade Path Cleared
 
-- **Before**: Jedes Support Package erforderte 40h Test-Aufwand
-- **After**: Upgrades ohne Custom Code Testing (nur Integrationstests)
-- **Result**: S/4HANA Upgrade von 2 Jahren Verzögerung auf On-Time
+- **Before**: every support package required 40h of testing
+- **After**: upgrades without custom code testing (integration tests only)
+- **Result**: the S/4HANA upgrade went from 2 years late to on time
 
 ### Reduced TCO
 
@@ -157,40 +157,40 @@ lo_pr->create_pr(
 | Upgrades      | €200k         | €80k         | €120k     |
 | **Total**     | **€500k**     | **€248k**    | **€252k** |
 
-**ROI**: Initial Investment €400k, Break-Even nach 19 Monaten
+**ROI**: initial investment €400k, break-even after 19 months
 
 ## Key Success Factors
 
 ### Change Management
 
-- **User Champions**: 5 Power User in Redesign-Prozess eingebunden
-- **Pilot Phase**: 2 Monate Beta mit 50 Early Adopters
-- **Communication**: Wöchentliche Updates an 450+ End User
+- **User champions**: 5 power users involved in the redesign
+- **Pilot phase**: a 2-month beta with 50 early adopters
+- **Communication**: weekly updates to 450+ end users
 
 ### Technical Excellence
 
-- **ABAP Unit Tests**: 85% Code Coverage verhindert Regressions
-- **CDS Performance**: HANA-optimierte Views (300ms statt 800ms)
-- **Documentation**: Arc42-Light Architektur-Dokumentation im Git
+- **ABAP Unit tests**: 85% code coverage prevents regressions
+- **CDS performance**: HANA-optimized views (300ms instead of 800ms)
+- **Documentation**: arc42 light architecture documentation in Git
 
 ## Lessons Learned
 
 ### Clean-Sheet vs. Lift-and-Shift
 
-Die Entscheidung, komplett neu zu bauen statt zu migrieren, war richtig. Alte Technical Debt mitzunehmen hätte Upgrade-Fähigkeit nicht gesichert.
+Rebuilding from scratch instead of migrating was the right call. Carrying the old technical debt along would not have secured upgradability.
 
-### Released APIs sind ausreichend
+### Released APIs Are Enough
 
-Vorbehalte, dass Released APIs nicht alle Anforderungen abdecken, haben sich nicht bestätigt. 95% der Use Cases waren abdeckbar.
+The concern that released APIs would not cover every requirement did not hold. 95% of the use cases were covered.
 
 ### Fiori Elements Adoption
 
-Anfängliche User-Skepsis ("Wir wollen unsere alte Transaktion") löste sich auf. Nach 2 Wochen Nutzung wollte niemand zurück zu Dynpro.
+Early user skepticism ("we want our old transaction back") faded. After 2 weeks of use, nobody wanted to go back to Dynpro.
 
 ### RAP Maturity
 
-RAP auf S/4HANA Private Cloud ist production-ready. Performance, Stabilität und Tooling-Support sind exzellent.
+RAP on S/4HANA Private Cloud is production-ready. Performance, stability and tooling support are excellent.
 
 ---
 
-_Diese Case Study zeigt, wie Clean Core Transformation echten ROI liefert: €252k jährliche TCO-Reduktion, S/4HANA Upgrade-Fähigkeit wiederhergestellt und moderne User Experience mit Fiori Elements._
+_This case study shows how a Clean Core transformation delivers real ROI: €252k lower TCO per year, S/4HANA upgradability restored and a modern user experience with Fiori Elements._
